@@ -21,7 +21,7 @@ El mundo gira alrededor de grandes dioses que conceden poderes. La inspiración 
 ## Por cerrar
 
 - Qué poderes hay, qué dioses comparten cada uno y en qué orden van en el anillo.
-- Cómo se reparten los poderes en la demo, que solo tiene dos dioses.
+- Qué dos dioses salen en la demo y si son vecinos en el anillo.
 - El aspecto y el carácter de cada dios.
 
 Los poderes que aparecen en el panel de diseño son ejemplos de Claude, no decisiones.

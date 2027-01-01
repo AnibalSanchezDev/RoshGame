@@ -9,13 +9,12 @@ Lo que falta por decidir. Cuando una se responde, se crea su nota en `decisiones
 
 ## Las que condicionan lo demás
 
-- **Poderes de la demo:** con dos dioses, el [reparto en anillo](decisiones/0006-poderes-en-anillo.md) les daría a los dos los mismos poderes. ¿Qué poderes lleva cada uno en la demo?
 - **Arma y poderes:** ¿el ataque del arma inicial va aparte de los dos poderes del dios? Ver [Combate](ideas/combate.md).
 - **Al morir:** ¿se conserva también lo desbloqueado, además de las monedas? Ver [Monedas de devoción](ideas/monedas-de-devocion.md).
 
 ## Dioses y combate
 
-- ¿Qué dos dioses salen en la demo?
+- ¿Qué dos dioses salen en la demo, y son vecinos en el [anillo](decisiones/0006-poderes-en-anillo.md)? De eso depende que compartan un poder.
 - ¿Qué poderes hay y qué dioses comparten cada uno? Ver [Dioses y poderes](ideas/dioses-y-poderes.md).
 - ¿Qué aspecto y carácter tiene cada dios, y qué culturas se mezclan?
 - ¿Qué arma da cada dios y cómo se modifica?

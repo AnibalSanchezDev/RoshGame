@@ -16,7 +16,7 @@ Es como funcionan las órdenes en Roshar, y todos los dioses quedan conectados.
 ## Qué implica
 
 - Hay tantos poderes como dioses: con [cuatro dioses](0008-cuatro-dioses.md), cuatro poderes.
-- Con solo dos dioses el anillo no funciona, porque los dos tendrían los mismos poderes. Afecta a la demo y está en las [preguntas abiertas](../preguntas-abiertas.md).
+- En la demo solo salen dos de los cuatro dioses. Si son vecinos en el anillo, comparten un poder y cada uno tiene otro: tres poderes en total. Si no son vecinos, no comparten ninguno: cuatro en total.
 
 ## Relacionado
 
