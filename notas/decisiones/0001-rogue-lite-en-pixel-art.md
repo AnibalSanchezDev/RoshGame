@@ -16,7 +16,7 @@ Es la idea de partida de Anibal.
 ## Qué implica
 
 - *Stardew Valley* y *Celeste* son referencias de aspecto, no de mecánicas.
-- Los colores son los de [noche de presagio](0033-noche-de-presagio.md). Los tamaños están por confirmar. Los dibujos de la sala de pruebas son provisionales.
+- Los colores, los tamaños y las reglas de dibujo están en [estilo noche de presagio](0033-noche-de-presagio.md). Los dibujos de la sala de pruebas son provisionales.
 
 ## Relacionado
 

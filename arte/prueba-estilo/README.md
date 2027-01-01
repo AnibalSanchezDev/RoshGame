@@ -9,4 +9,4 @@ Dibujos de la dirección de color elegida en la [decisión 33](../../notas/decis
 - `vista-presagio.png`: la sala completa ampliada cuatro veces.
 - `fuente/`: el código que genera los dibujos. `python3 exporta.py` los rehace y **sobrescribe los PNG**, así que no lo ejecutes si los has retocado a mano. Las paletas de las otras dos direcciones siguen en `base.py`.
 
-Propuestas de Claude pendientes de aprobar: sala visible de 320×180, suelos sobre rejilla de 16×16, personajes en cuadros de 24×32 y rojo fuerte reservado para la magia oscura.
+Los tamaños y las reglas de dibujo aprobados están en la decisión 33.
