@@ -1,0 +1,162 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/personaje.gd" id="1_5nfxw"]
+[ext_resource type="Texture2D" path="res://arte/personaje.png" id="2_mcw2a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40a7a"]
+atlas = ExtResource("2_mcw2a")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bg0f4"]
+atlas = ExtResource("2_mcw2a")
+region = Rect2(16, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jt8tj"]
+atlas = ExtResource("2_mcw2a")
+region = Rect2(32, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_im2y8"]
+atlas = ExtResource("2_mcw2a")
+region = Rect2(48, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h42ap"]
+atlas = ExtResource("2_mcw2a")
+region = Rect2(0, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57ngn"]
+atlas = ExtResource("2_mcw2a")
+region = Rect2(16, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tupa7"]
+atlas = ExtResource("2_mcw2a")
+region = Rect2(32, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmopf"]
+atlas = ExtResource("2_mcw2a")
+region = Rect2(48, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xrj8"]
+atlas = ExtResource("2_mcw2a")
+region = Rect2(0, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbkpf"]
+atlas = ExtResource("2_mcw2a")
+region = Rect2(16, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41mom"]
+atlas = ExtResource("2_mcw2a")
+region = Rect2(32, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rexvr"]
+atlas = ExtResource("2_mcw2a")
+region = Rect2(48, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjgqo"]
+atlas = ExtResource("2_mcw2a")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3s3u2"]
+atlas = ExtResource("2_mcw2a")
+region = Rect2(0, 48, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pes16"]
+atlas = ExtResource("2_mcw2a")
+region = Rect2(0, 24, 16, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3bdum"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40a7a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bg0f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jt8tj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_im2y8")
+}],
+"loop": 1,
+"name": &"andar_abajo",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h42ap")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_57ngn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tupa7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kmopf")
+}],
+"loop": 1,
+"name": &"andar_arriba",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xrj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbkpf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_41mom")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rexvr")
+}],
+"loop": 1,
+"name": &"andar_lado",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjgqo")
+}],
+"loop": 1,
+"name": &"quieto_abajo",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3s3u2")
+}],
+"loop": 1,
+"name": &"quieto_arriba",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pes16")
+}],
+"loop": 1,
+"name": &"quieto_lado",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_83hsl"]
+size = Vector2(10, 6)
+
+[node name="Personaje" type="CharacterBody2D" unique_id=433436205]
+motion_mode = 1
+script = ExtResource("1_5nfxw")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=102405278]
+position = Vector2(0, -12)
+sprite_frames = SubResource("SpriteFrames_3bdum")
+animation = &"quieto_abajo"
+
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=196034069]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_83hsl")
+
+[node name="Camara" type="Camera2D" parent="." unique_id=491606249]
+position = Vector2(0, -12)
+process_callback = 0
