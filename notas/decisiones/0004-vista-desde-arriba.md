@@ -22,4 +22,5 @@ Sin concretar. Se eligió entre la vista desde arriba y la lateral con plataform
 
 - [Rogue lite en pixel art](0001-rogue-lite-en-pixel-art.md)
 - [Combate](../ideas/combate.md)
+- [La taberna es el centro](0015-la-taberna-es-el-centro.md), con la idea de misiones vistas de frente
 - [Inicio](../inicio.md)

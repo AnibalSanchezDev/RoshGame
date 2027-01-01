@@ -7,18 +7,25 @@ tags: [idea, dioses, poderes]
 
 # Dioses y poderes
 
-El mundo gira alrededor de grandes dioses. Cada dios concede dos poderes distintos a los personajes, y uno de ellos lo comparte con otro dios. La inspiración son los heraldos y las órdenes de Roshar, de *El Archivo de las Tormentas*.
+El mundo gira alrededor de grandes dioses que conceden poderes. La inspiración son los heraldos y las órdenes de Roshar, de *El Archivo de las Tormentas*.
 
-El mundo debe tener estilo de dioses. La cultura está por elegir; la egipcia es una posibilidad que a Anibal no le disgusta.
+## Ya decidido
+
+- [Cuatro dioses para empezar](../decisiones/0008-cuatro-dioses.md) y, en la demo temprana, [Etilio y Posfacio](../decisiones/0022-dioses-de-la-demo.md).
+- [Sus nombres](../decisiones/0021-nombres-de-los-dioses.md): Etilio, Arista, Pongea y Posfacio.
+- [Poderes en anillo](../decisiones/0006-poderes-en-anillo.md): cada dios comparte sus dos poderes, cada uno con un vecino.
+- [Poderes modulares](../decisiones/0007-poderes-modulares.md), que se puedan juntar todos con todos.
+- [Un dios por partida](../decisiones/0009-un-dios-por-partida.md).
+- [Los cuatro primeros poderes](../decisiones/0023-primeros-poderes.md): Verbena, Recuerdo, Marea y Resaca.
+- [Solo los poderes de tu dios](../decisiones/0027-solo-los-poderes-de-tu-dios.md), sin conseguir los de otros.
+- [Aspecto de Etilio y Posfacio](../decisiones/0024-aspecto-de-etilio-y-posfacio.md).
+- [Mezcla de varias culturas](../decisiones/0020-mezcla-de-culturas.md).
 
 ## Por cerrar
 
-- El reparto exacto: un poder propio y otro compartido, o los dos compartidos.
-- Cuántos dioses hay y cómo se llaman.
-- Qué poderes da cada uno.
-- La cultura en la que se inspiran.
-
-Los dioses y poderes que aparecen en el panel de diseño son ejemplos de Claude, no decisiones.
+- Las mejoras de cada poder.
+- El aspecto y el carácter de Arista y Pongea.
+- Cómo se ven los dioses en la taberna.
 
 ## Relacionado
 

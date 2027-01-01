@@ -7,12 +7,22 @@ tags: [idea, combate]
 
 # Combate
 
-El combate es dinámico y depende de los [poderes que haya otorgado cada dios](dioses-y-poderes.md). Habrá muchos tipos de combate distintos.
+El combate es dinámico y depende de los [poderes que otorga cada dios](dioses-y-poderes.md).
+
+## Ya decidido
+
+- [Cinco formas de atacar](../decisiones/0016-formas-de-atacar.md), con un estilo que puede cambiar durante la partida.
+- [Cómo se apunta](../decisiones/0017-como-se-apunta.md).
+- [Ataque, esquiva y dos poderes](../decisiones/0030-acciones-del-jugador.md).
+- [Cómo se recargan los poderes](../decisiones/0031-recarga-de-los-poderes.md): con el tiempo y con energía al atacar.
+- [El dios da el arma inicial](../decisiones/0010-un-unico-personaje.md) y luego se puede modificar.
 
 ## Por cerrar
 
-- Cómo equilibrar los poderes, sobre todo los compartidos entre dioses.
-- Qué tipos de combate habrá.
+- Qué arma da cada dios.
+- Cómo se modifica el arma durante la partida.
+- Qué son en la práctica los estilos como druida, malabarista o *slasher*.
+- Cómo equilibrar los poderes.
 
 ## Relacionado
 
