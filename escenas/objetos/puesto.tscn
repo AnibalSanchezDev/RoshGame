@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://arte/objetos/puesto.png" id="1_duhsf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7yk7w"]
+size = Vector2(50, 18)
+
+[node name="Puesto" type="StaticBody2D" unique_id=1036348155]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1861827899]
+position = Vector2(0, -27)
+texture = ExtResource("1_duhsf")
+
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=980051789]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_7yk7w")

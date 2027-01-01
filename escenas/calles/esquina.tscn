@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/mapa/calle.gd" id="1_fcqei"]
+[ext_resource type="Texture2D" path="res://arte/calles/esquina_fondo.png" id="2_ap042"]
+[ext_resource type="Texture2D" path="res://arte/calles/esquina_luz.png" id="3_1ehiq"]
+[ext_resource type="PackedScene" path="res://escenas/calles/puerta_norte.tscn" id="4_whf17"]
+[ext_resource type="PackedScene" path="res://escenas/calles/puerta_este.tscn" id="5_ur8xu"]
+[ext_resource type="PackedScene" path="res://escenas/calles/puerta_sur.tscn" id="6_nkujc"]
+[ext_resource type="PackedScene" path="res://escenas/calles/puerta_oeste.tscn" id="7_tjcbk"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/farola.tscn" id="8_dnune"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/barril.tscn" id="9_v8jpt"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/cajas.tscn" id="10_r4d32"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/taburete.tscn" id="11_jb1r1"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_jnvhp"]
+blend_mode = 3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q85ut"]
+size = Vector2(176, 63)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8a8r8"]
+size = Vector2(176, 63)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_svcmr"]
+size = Vector2(176, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s5kx8"]
+size = Vector2(176, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s2rwg"]
+size = Vector2(16, 136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cav06"]
+size = Vector2(16, 86)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_agnfe"]
+size = Vector2(16, 136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_in8i2"]
+size = Vector2(16, 86)
+
+[node name="Esquina" type="Node2D" unique_id=712817027]
+y_sort_enabled = true
+script = ExtResource("1_fcqei")
+
+[node name="Fondo" type="Sprite2D" parent="." unique_id=1794593817]
+z_index = -10
+texture = ExtResource("2_ap042")
+centered = false
+
+[node name="Luz" type="Sprite2D" parent="." unique_id=1891768247]
+z_index = 50
+material = SubResource("CanvasItemMaterial_jnvhp")
+texture = ExtResource("3_1ehiq")
+centered = false
+
+[node name="Limites" type="StaticBody2D" parent="." unique_id=60748624]
+collision_mask = 0
+
+[node name="Arriba1" type="CollisionShape2D" parent="Limites" unique_id=195883211]
+position = Vector2(88, 31.5)
+shape = SubResource("RectangleShape2D_q85ut")
+
+[node name="Arriba2" type="CollisionShape2D" parent="Limites" unique_id=1698660617]
+position = Vector2(312, 31.5)
+shape = SubResource("RectangleShape2D_8a8r8")
+
+[node name="Abajo1" type="CollisionShape2D" parent="Limites" unique_id=1667801760]
+position = Vector2(88, 260)
+shape = SubResource("RectangleShape2D_svcmr")
+
+[node name="Abajo2" type="CollisionShape2D" parent="Limites" unique_id=1605428778]
+position = Vector2(312, 260)
+shape = SubResource("RectangleShape2D_s5kx8")
+
+[node name="Izquierda1" type="CollisionShape2D" parent="Limites" unique_id=315328956]
+position = Vector2(8, 68)
+shape = SubResource("RectangleShape2D_s2rwg")
+
+[node name="Izquierda2" type="CollisionShape2D" parent="Limites" unique_id=1401403776]
+position = Vector2(8, 227)
+shape = SubResource("RectangleShape2D_cav06")
+
+[node name="Derecha1" type="CollisionShape2D" parent="Limites" unique_id=1871037175]
+position = Vector2(392, 68)
+shape = SubResource("RectangleShape2D_agnfe")
+
+[node name="Derecha2" type="CollisionShape2D" parent="Limites" unique_id=2134416569]
+position = Vector2(392, 227)
+shape = SubResource("RectangleShape2D_in8i2")
+
+[node name="PuertaNorte" parent="." unique_id=1915619435 instance=ExtResource("4_whf17")]
+position = Vector2(200, 63)
+
+[node name="PuertaEste" parent="." unique_id=245831473 instance=ExtResource("5_ur8xu")]
+position = Vector2(384, 160)
+
+[node name="PuertaSur" parent="." unique_id=1594144272 instance=ExtResource("6_nkujc")]
+position = Vector2(200, 250)
+
+[node name="PuertaOeste" parent="." unique_id=960309481 instance=ExtResource("7_tjcbk")]
+position = Vector2(16, 160)
+
+[node name="Farola1" parent="." unique_id=184453284 instance=ExtResource("8_dnune")]
+position = Vector2(70, 100)
+
+[node name="Farola2" parent="." unique_id=47422331 instance=ExtResource("8_dnune")]
+position = Vector2(330, 100)
+
+[node name="Barril1" parent="." unique_id=1195997091 instance=ExtResource("9_v8jpt")]
+position = Vector2(32, 84)
+
+[node name="Cajas1" parent="." unique_id=476629277 instance=ExtResource("10_r4d32")]
+position = Vector2(362, 86)
+
+[node name="Taburete1" parent="." unique_id=604292479 instance=ExtResource("11_jb1r1")]
+position = Vector2(120, 222)
+
+[node name="Enemigos" type="Node2D" parent="." unique_id=1201216990]
+
+[node name="Punto1" type="Marker2D" parent="Enemigos" unique_id=1005659155]
+position = Vector2(90, 140)
+
+[node name="Punto2" type="Marker2D" parent="Enemigos" unique_id=1198928943]
+position = Vector2(310, 140)
+
+[node name="Punto3" type="Marker2D" parent="Enemigos" unique_id=869239468]
+position = Vector2(90, 220)
+
+[node name="Punto4" type="Marker2D" parent="Enemigos" unique_id=54891766]
+position = Vector2(310, 220)
+
+[node name="Punto5" type="Marker2D" parent="Enemigos" unique_id=1133236021]
+position = Vector2(200, 110)
+
+[node name="Inicio" type="Marker2D" parent="." unique_id=766720579]
+position = Vector2(200, 175)

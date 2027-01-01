@@ -12,7 +12,6 @@ const APUNTADOS := ["al más cercano", "con ratón o stick", "al frente"]
 ## A dónde lleva la tecla 4.
 @export_file("*.tscn") var otra_sala: String
 
-@onready var fondo: Sprite2D = $Fondo
 @onready var jugador: Jugador = $Jugador
 
 ## Lo elegido se mantiene al cambiar de sala.
@@ -24,17 +23,19 @@ var _inicio: Vector2
 
 func _ready() -> void:
 	_inicio = jugador.position
-	var medida := fondo.texture.get_size()
-	jugador.camara.limit_left = 0
-	jugador.camara.limit_top = 0
-	jugador.camara.limit_right = int(medida.x)
-	jugador.camara.limit_bottom = int(medida.y)
 	if _dios:
 		jugador.dios = _dios
 	jugador.apuntado = _apuntado
 	jugador.caido.connect(_al_caer)
 	$Interfaz.seguir(jugador)
 	_pintar_opciones()
+
+
+func limitar_camara(medida: Vector2) -> void:
+	jugador.camara.limit_left = 0
+	jugador.camara.limit_top = 0
+	jugador.camara.limit_right = int(medida.x)
+	jugador.camara.limit_bottom = int(medida.y)
 
 
 ## Solo para probar: 1 cambia de dios, 2 la forma de apuntar, 3 saca el bastón

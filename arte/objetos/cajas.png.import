@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cw5211w0ihhl6"
-path="res://.godot/imported/plaza_luz.png-3090e806902e1cc81c63c9251aa7f99b.ctex"
+uid="uid://gop0nwru65qp"
+path="res://.godot/imported/cajas.png-cfe9184e9816a9d0aa189b0348edb513.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/salas/plaza_luz.png"
-dest_files=["res://.godot/imported/plaza_luz.png-3090e806902e1cc81c63c9251aa7f99b.ctex"]
+source_file="res://arte/objetos/cajas.png"
+dest_files=["res://.godot/imported/cajas.png-cfe9184e9816a9d0aa189b0348edb513.ctex"]
 
 [params]
 

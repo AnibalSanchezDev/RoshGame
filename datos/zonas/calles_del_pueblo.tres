@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="Zona" format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/calles/mercado.tscn" id="1_hultj"]
+[ext_resource type="PackedScene" path="res://escenas/calles/plazuela.tscn" id="2_f0k7y"]
+[ext_resource type="PackedScene" path="res://escenas/calles/callejon.tscn" id="3_nudw6"]
+[ext_resource type="PackedScene" path="res://escenas/calles/calle_larga.tscn" id="4_65hf3"]
+[ext_resource type="PackedScene" path="res://escenas/calles/patio.tscn" id="5_n8ow6"]
+[ext_resource type="PackedScene" path="res://escenas/calles/verbena.tscn" id="6_4ffee"]
+[ext_resource type="Script" path="res://scripts/mapa/encuentro.gd" id="7_i5jn6"]
+[ext_resource type="PackedScene" path="res://escenas/enemigos/danzante.tscn" id="8_resjl"]
+[ext_resource type="PackedScene" path="res://escenas/enemigos/farolero.tscn" id="9_7fhcq"]
+[ext_resource type="PackedScene" path="res://escenas/enemigos/tamborilera.tscn" id="10_jkhyk"]
+[ext_resource type="PackedScene" path="res://escenas/calles/plaza.tscn" id="11_w77yc"]
+[ext_resource type="PackedScene" path="res://escenas/calles/esquina.tscn" id="12_evavn"]
+[ext_resource type="Script" path="res://scripts/mapa/zona.gd" id="13_ia4o7"]
+
+[sub_resource type="Resource" id="Resource_ni8mw"]
+script = ExtResource("7_i5jn6")
+primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl")])
+
+[sub_resource type="Resource" id="Resource_xltap"]
+script = ExtResource("7_i5jn6")
+primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("9_7fhcq")])
+
+[sub_resource type="Resource" id="Resource_xwxmc"]
+script = ExtResource("7_i5jn6")
+primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("10_jkhyk")])
+
+[sub_resource type="Resource" id="Resource_w77k6"]
+script = ExtResource("7_i5jn6")
+primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl"), ExtResource("9_7fhcq")])
+dificultad = 2
+
+[sub_resource type="Resource" id="Resource_brq5p"]
+script = ExtResource("7_i5jn6")
+primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("9_7fhcq")])
+segunda = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl")])
+dificultad = 2
+
+[sub_resource type="Resource" id="Resource_obn6f"]
+script = ExtResource("7_i5jn6")
+primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl"), ExtResource("10_jkhyk")])
+dificultad = 2
+
+[sub_resource type="Resource" id="Resource_1fi6a"]
+script = ExtResource("7_i5jn6")
+primera = Array[PackedScene]([ExtResource("9_7fhcq"), ExtResource("9_7fhcq"), ExtResource("10_jkhyk")])
+dificultad = 2
+
+[sub_resource type="Resource" id="Resource_c1u2i"]
+script = ExtResource("7_i5jn6")
+primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl"), ExtResource("9_7fhcq"), ExtResource("10_jkhyk")])
+dificultad = 3
+
+[sub_resource type="Resource" id="Resource_6kngs"]
+script = ExtResource("7_i5jn6")
+primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl")])
+segunda = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("9_7fhcq"), ExtResource("10_jkhyk")])
+dificultad = 3
+
+[sub_resource type="Resource" id="Resource_tew40"]
+script = ExtResource("7_i5jn6")
+primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("9_7fhcq"), ExtResource("9_7fhcq")])
+segunda = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl")])
+dificultad = 3
+
+[sub_resource type="Resource" id="Resource_8pvab"]
+script = ExtResource("7_i5jn6")
+primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl"), ExtResource("8_resjl"), ExtResource("10_jkhyk")])
+dificultad = 3
+
+[resource]
+script = ExtResource("13_ia4o7")
+nombre = "Calles del pueblo"
+inicio = ExtResource("12_evavn")
+calles = Array[PackedScene]([ExtResource("1_hultj"), ExtResource("2_f0k7y"), ExtResource("3_nudw6"), ExtResource("4_65hf3"), ExtResource("5_n8ow6"), ExtResource("6_4ffee")])
+final = ExtResource("11_w77yc")
+encuentros = Array[ExtResource("7_i5jn6")]([SubResource("Resource_ni8mw"), SubResource("Resource_xltap"), SubResource("Resource_xwxmc"), SubResource("Resource_w77k6"), SubResource("Resource_brq5p"), SubResource("Resource_obn6f"), SubResource("Resource_1fi6a"), SubResource("Resource_c1u2i"), SubResource("Resource_6kngs"), SubResource("Resource_tew40"), SubResource("Resource_8pvab")])

@@ -1,0 +1,132 @@
+class_name Partida
+extends Sala
+## Una partida por las calles del pueblo: monta el mapa y pasa de una calle a otra.
+
+signal calle_cambiada(calle: Calle)
+
+const FUNDIDO := 0.16
+## Vida que se recupera al dejar una calle tranquila.
+const CURA := 1
+
+@export var zona: Zona
+## Con 0, un mapa distinto cada vez. Con otro número, siempre el mismo.
+@export var semilla := 0
+
+@onready var minimapa: Minimapa = $Pruebas/Minimapa
+@onready var barra_jefe: BarraJefe = $Pruebas/BarraJefe
+@onready var aviso: Label = $Pruebas/Aviso
+@onready var telon: ColorRect = $Telon/Color
+
+var mapa: Mapa
+var calle: Calle
+var cambiando := false
+
+var _fijos: Array[Node] = []
+var _tween_aviso: Tween
+
+
+func _ready() -> void:
+	super()
+	_fijos = get_children()
+	nueva()
+
+
+## Además de las teclas comunes, 5 lleva a la puerta del jefe y 6 a un mapa nuevo.
+func _unhandled_key_input(evento: InputEvent) -> void:
+	super(evento)
+	var tecla := evento as InputEventKey
+	if not tecla.pressed or tecla.echo or cambiando:
+		return
+	match tecla.physical_keycode:
+		KEY_5:
+			_cambiar(mapa.jefe, mapa.jefe.puertas[0])
+		KEY_6:
+			_volver_a_empezar()
+
+
+func nueva() -> void:
+	mapa = Mapa.generar(zona, semilla if semilla else randi())
+	minimapa.mapa = mapa
+	_entrar(mapa.casillas[Vector2i.ZERO], Vector2i.ZERO)
+	avisar(zona.nombre)
+
+
+## Pone la calle de esa casilla, con el jugador en la puerta por la que llega.
+func _entrar(casilla: Mapa.Casilla, por: Vector2i) -> void:
+	for hijo in get_children():
+		if not hijo in _fijos:
+			# Fuera ya, para que la calle nueva no se mezcle con la vieja.
+			remove_child(hijo)
+			hijo.queue_free()
+	barra_jefe.hide()
+	jugador.corriente = Vector2.ZERO
+	calle = casilla.escena.instantiate()
+	var puerta: Puerta = null
+	for hija: Puerta in calle.find_children("*", "Puerta"):
+		if hija.direccion() == por:
+			puerta = hija
+	jugador.position = puerta.entrada() if puerta else (calle.get_node("Inicio") as Marker2D).position
+	calle.preparar(casilla, jugador)
+	calle.salida.connect(_al_salir)
+	calle.limpiada.connect(_al_limpiar)
+	calle.aviso.connect(avisar)
+	calle.jefe_presentado.connect(_presentar_jefe)
+	add_child(calle)
+	casilla.visitada = true
+	limitar_camara(calle.fondo.texture.get_size())
+	jugador.camara.reset_physics_interpolation()
+	minimapa.actual = casilla
+	calle_cambiada.emit(calle)
+
+
+func _al_salir(puerta: Puerta) -> void:
+	if cambiando or jugador.estado == Jugador.Estado.CAIDO:
+		return
+	var siguiente := mapa.vecina(calle.casilla, puerta.direccion())
+	_cambiar(siguiente, -puerta.direccion())
+
+
+func _cambiar(casilla: Mapa.Casilla, por: Vector2i) -> void:
+	cambiando = true
+	jugador.process_mode = Node.PROCESS_MODE_DISABLED
+	var fundido := create_tween()
+	fundido.tween_property(telon, "modulate:a", 1.0, FUNDIDO)
+	await fundido.finished
+	_entrar(casilla, por)
+	jugador.process_mode = Node.PROCESS_MODE_INHERIT
+	fundido = create_tween()
+	fundido.tween_property(telon, "modulate:a", 0.0, FUNDIDO)
+	cambiando = false
+
+
+func _al_limpiar() -> void:
+	jugador.vida.curar(CURA)
+	minimapa.queue_redraw()
+	if calle.casilla == mapa.jefe:
+		barra_jefe.hide()
+
+
+func _presentar_jefe(jefe: Pregonero) -> void:
+	barra_jefe.seguir(jefe.vida)
+	avisar("¡Oíd, oíd!")
+
+
+func _al_caer() -> void:
+	avisar("Te has quedado sin fuerzas", 2.0)
+	super()
+
+
+## Al caer se pierde el mapa y se empieza otro.
+func _volver_a_empezar() -> void:
+	jugador.revivir(_inicio)
+	nueva()
+
+
+func avisar(texto: String, segundos := 1.6) -> void:
+	aviso.text = texto
+	aviso.modulate.a = 1.0
+	if _tween_aviso:
+		_tween_aviso.kill()
+	_tween_aviso = create_tween()
+	_tween_aviso.tween_interval(segundos)
+	_tween_aviso.tween_property(aviso, "modulate:a", 0.0, 0.4)
