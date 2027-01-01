@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://arte/objetos/cajas.png" id="1_yx0ek"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1wd0g"]
+size = Vector2(26, 13)
+
+[node name="Cajas" type="StaticBody2D" unique_id=476629277]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1084219124]
+position = Vector2(0, -17)
+texture = ExtResource("1_yx0ek")
+
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=1833590858]
+position = Vector2(0, -6.5)
+shape = SubResource("RectangleShape2D_1wd0g")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c47ispgwc3l1u"
-path="res://.godot/imported/plaza_fondo.png-cac616bbb38f455e74f51dee48e00944.ctex"
+uid="uid://ci4ic0dws6qan"
+path="res://.godot/imported/plazuela_luz.png-1d78f174c76b945af3c980bf11458caf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/salas/plaza_fondo.png"
-dest_files=["res://.godot/imported/plaza_fondo.png-cac616bbb38f455e74f51dee48e00944.ctex"]
+source_file="res://arte/calles/plazuela_luz.png"
+dest_files=["res://.godot/imported/plazuela_luz.png-1d78f174c76b945af3c980bf11458caf.ctex"]
 
 [params]
 

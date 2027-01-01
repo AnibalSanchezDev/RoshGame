@@ -2,7 +2,7 @@
 
 Rogue lite en pixel art visto desde arriba, hecho con **Godot 4.8** (versión normal, sin .NET).
 
-Lo decidido está en las [notas](notas/inicio.md). El piloto va por el tercer paso: con los poderes de Etilio y Posfacio se pelea en la plaza contra tres rondas de vecinos sin memoria y contra el pregonero, el primer jefe.
+Lo decidido está en las [notas](notas/inicio.md). El piloto va por el cuarto paso: se empieza en una sala de entrenamiento y de ahí se sale a las calles del pueblo, un mapa distinto en cada partida con vecinos sin memoria y el pregonero al final.
 
 ## Abrirlo
 
@@ -19,7 +19,7 @@ Lo decidido está en las [notas](notas/inicio.md). El piloto va por el tercer pa
 | Segundo poder | E o I | B |
 | Apuntar, en modo libre | Ratón | Stick derecho |
 
-Teclas para probar: **1** cambia de dios, **2** cambia la forma de apuntar, **3** saca un bastón para golpes de cerca y **4** va de la sala de pruebas a la plaza y vuelve. En la plaza, **5** salta a la ronda siguiente.
+Teclas para probar: **1** cambia de dios, **2** cambia la forma de apuntar, **3** saca un bastón para golpes de cerca y **4** sale a las calles y vuelve. En las calles, **5** lleva al jefe y **6** monta otro mapa.
 
 Los poderes gastan energía (la barra naranja), que se gana acertando con el arma, y además tardan un rato en recargarse.
 
@@ -32,7 +32,7 @@ No hace falta tocar código: abre el archivo en Godot y cambia los valores en el
 - **Poderes:** `datos/poderes/`. Energía que gastan, recarga, duración y cuántos vecinos aparecen.
 - **Dioses:** `datos/dioses/`. Qué arma y qué dos poderes da cada uno.
 - **Enemigos y jefe:** `escenas/enemigos/`. Velocidad, aviso y duración de cada ataque en el nodo principal, y la vida en el nodo `Vida`.
-- **Rondas de la plaza:** la lista `RONDAS`, al principio de `scripts/salas/plaza.gd`.
+- **Mapa:** `datos/zonas/calles_del_pueblo.tres`. Cuántas calles hay, cuáles pueden salir y qué enemigos tocan según la dificultad. Para repetir siempre el mismo mapa, pon un número en **Semilla**, en `escenas/salas/partida.tscn`.
 - **Estafermo:** `escenas/entrenamiento/estafermo.tscn`. Cuánto avisa antes de girar.
 
 ## Cómo se crea un poder
@@ -43,6 +43,13 @@ No hace falta tocar código: abre el archivo en Godot y cambia los valores en el
 
 Solo hace falta código nuevo, en `scripts/acciones/`, si el poder hace algo que todavía no existe.
 
+## Cómo se crea una calle
+
+1. Duplica una escena de `escenas/calles/`, como `patio.tscn`, y cambia el fondo, la luz y los muebles.
+2. Coloca los puntos de **Enemigos**: cada uno es un sitio donde puede salir uno.
+3. Las puertas van en el borde del suelo. Una calle puede tener de una a cuatro, y las que no lleven a ningún sitio se tapian solas.
+4. Añádela a la lista **Calles** de `datos/zonas/calles_del_pueblo.tres`.
+
 ## Cambiar los dibujos de un enemigo
 
 Sustituye el PNG en `arte/enemigos/tiras/` por otro con el mismo nombre y el mismo tamaño. Si cambia el número de cuadros o la velocidad, ajústalo en su archivo de `arte/enemigos/animaciones/`, que se abre en Godot.
@@ -52,7 +59,7 @@ Sustituye el PNG en `arte/enemigos/tiras/` por otro con el mismo nombre y el mis
 | Carpeta | Qué hay |
 |---|---|
 | `arte/` | Dibujos en PNG |
-| `datos/` | Armas, poderes y dioses |
+| `datos/` | Armas, poderes, dioses y zonas |
 | `escenas/` | El jugador, los enemigos, las salas, los muebles y los muñecos |
 | `fuentes/` | Letra Silkscreen, con licencia libre OFL |
 | `notas/` | Decisiones e ideas |
@@ -66,4 +73,5 @@ Con el proyecto ya importado en Godot:
 ```
 godot --headless --fixed-fps 60 --path . --script tests/prueba_combate.gd
 godot --headless --fixed-fps 60 --path . --script tests/prueba_enemigos.gd
+godot --headless --fixed-fps 60 --path . --script tests/prueba_mapa.gd
 ```

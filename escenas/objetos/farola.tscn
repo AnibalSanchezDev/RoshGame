@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://arte/objetos/farola.png" id="1_26te8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3pvpj"]
+size = Vector2(6, 5)
+
+[node name="Farola" type="StaticBody2D" unique_id=184453284]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1806494160]
+position = Vector2(0, -31)
+texture = ExtResource("1_26te8")
+
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=538250712]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_3pvpj")

@@ -1,12 +1,13 @@
 extends SceneTree
-## Prueba automática de los enemigos, el jefe y las rondas de la plaza.
+## Prueba automática de los enemigos y el jefe, en la plaza.
 ## Uso: godot --headless --fixed-fps 60 --path . --script tests/prueba_enemigos.gd
 
 const ESCENAS := "res://escenas/enemigos/%s.tscn"
 const LEJOS := Vector2(60, 250)
 
 var fallos := 0
-var plaza: Plaza
+var partida: Partida
+var plaza: CalleJefe
 var pj: Jugador
 
 
@@ -15,10 +16,11 @@ func _initialize() -> void:
 
 
 func _probar() -> void:
-	plaza = load("res://escenas/salas/plaza.tscn").instantiate()
-	root.add_child(plaza)
+	partida = load("res://escenas/salas/partida.tscn").instantiate()
+	root.add_child(partida)
 	await _esperar(5)
-	pj = plaza.jugador
+	pj = partida.jugador
+	_ir_a_la_plaza(true)
 	await _probar_danzante()
 	await _probar_farolero()
 	await _probar_tamborilera()
@@ -27,7 +29,6 @@ func _probar() -> void:
 	await _probar_onda()
 	await _probar_jefe()
 	await _probar_campo()
-	await _probar_rondas()
 	print("TODO CORRECTO" if fallos == 0 else "FALLOS: %d" % fallos)
 	quit(mini(fallos, 1))
 
@@ -43,8 +44,8 @@ func _probar_danzante() -> void:
 	_comprobar(danzante.estado == Danzante.Estado.GIRO and pj.vida.actual == 4, "girando quita 1 de vida")
 
 	# Contra la pared de la izquierda, sin nadie en medio.
-	await _vaciar(Vector2(24, 180))
-	danzante = _sacar("danzante", Vector2(90, 180))
+	await _vaciar(Vector2(28, 150))
+	danzante = _sacar("danzante", Vector2(94, 150))
 	await _hasta(func() -> bool: return danzante.estado == Danzante.Estado.GIRO, 150)
 	pj.position = Vector2(240, 270)
 	await _hasta(func() -> bool: return danzante.estado == Danzante.Estado.ATURDIDO, 90)
@@ -140,11 +141,12 @@ func _probar_onda() -> void:
 
 
 func _probar_jefe() -> void:
-	await _vaciar(Vector2(240, 280))
-	plaza._empezar(3)
-	await _esperar(65)
+	await _vaciar(Vector2(240, 290))
+	_ir_a_la_plaza(false)
+	pj.position = Vector2(240, 290)
+	await _esperar(35)
 	var jefe := plaza.jefe
-	_comprobar(jefe != null and plaza.barra_jefe.visible, "el pregonero sale con su barra de vida")
+	_comprobar(jefe != null and partida.barra_jefe.visible, "el pregonero sale con su barra de vida")
 	pj.vida.invulnerable = true
 	var hace := {}
 	for i in 600:
@@ -176,11 +178,12 @@ func _probar_jefe() -> void:
 	_comprobar(not plaza.campo.activo and pj.corriente == Vector2.ZERO, "y el campo se apaga")
 	await _esperar(240)
 	_comprobar(is_instance_valid(jefe) and jefe.sprite.animation == "despierto", "el pregonero se queda en la plaza")
-	_comprobar(plaza.ronda == 3, "y no empieza otra ronda")
+	_comprobar(plaza.casilla.limpia and not partida.barra_jefe.visible, "y la plaza queda tranquila")
 
 
 func _probar_campo() -> void:
-	await _vaciar(Vector2(330, 194))
+	await _vaciar(Vector2(330, 204))
+	plaza.campo.encender()
 	plaza.campo.tirar(true, 0.5)
 	await _esperar(20)
 	_comprobar(pj.position.x < 325.0, "atrae al jugador")
@@ -191,7 +194,8 @@ func _probar_campo() -> void:
 	plaza.campo.tirar(false, 0.5)
 	await _esperar(20)
 	_comprobar(pj.position.x > donde.x + 5.0, "empuja al jugador")
-	await _vaciar(Vector2(262, 194))
+	await _vaciar(Vector2(264, 204))
+	plaza.campo.encender()
 	await _esperar(5)
 	Input.action_press("mover_izquierda")
 	await _esperar(20)
@@ -199,30 +203,21 @@ func _probar_campo() -> void:
 	_comprobar(pj.vida.actual == 4, "tocarlo quema")
 
 
-func _probar_rondas() -> void:
-	plaza._empezar(0)
-	await _esperar(70)
-	_comprobar(plaza.enemigos().size() == 2, "la primera ronda trae dos danzantes")
-	pj.vida.invulnerable = false
-	pj._inmune = 0.0
-	pj.vida.recibir(_golpe(99), Vector2.RIGHT)
-	await _esperar(135)
-	_comprobar(plaza.ronda == 0 and plaza.enemigos().size() == 2 and pj.vida.actual == 5, "si caes, repites la ronda")
-	for numero in 3:
-		await _esperar(35)
-		for enemigo in plaza.enemigos():
-			enemigo.vida.recibir(_golpe(99), Vector2.RIGHT)
-		pj._inmune = 9.0
-		await _esperar(175)
-	_comprobar(plaza.ronda == 3 and plaza.jefe != null, "tras tres rondas sale el pregonero")
-
-
 # --- Ayudas ---
 
-## Quita las rondas y los ataques, y deja al jugador entero en ese punto.
+## Con calma, sin jefe y con el campo apagado.
+func _ir_a_la_plaza(calma: bool) -> void:
+	partida.mapa.jefe.limpia = calma
+	partida._entrar(partida.mapa.jefe, Vector2i.DOWN)
+	plaza = partida.calle
+
+
+## Quita a los enemigos y los ataques, y deja al jugador entero en ese punto.
 func _vaciar(punto: Vector2) -> void:
-	plaza._vuelta += 1
-	plaza._limpiar()
+	for nodo in get_nodes_in_group("enemigos"):
+		nodo.queue_free()
+	plaza.quitar_ataques()
+	plaza.campo.apagar()
 	await _esperar(75)
 	pj.revivir(punto)
 	pj._inmune = 0.0

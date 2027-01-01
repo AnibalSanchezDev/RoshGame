@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/mapa/puerta.gd" id="1_mmnq6"]
+[ext_resource type="Texture2D" path="res://arte/calles/tapa_lado.png" id="2_eolnn"]
+[ext_resource type="Texture2D" path="res://arte/calles/barrera_v.png" id="3_58t5k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6qcbf"]
+atlas = ExtResource("3_58t5k")
+region = Rect2(0, 0, 16, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g601k"]
+atlas = ExtResource("3_58t5k")
+region = Rect2(16, 0, 16, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wckxw"]
+atlas = ExtResource("3_58t5k")
+region = Rect2(32, 0, 16, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssgih"]
+atlas = ExtResource("3_58t5k")
+region = Rect2(48, 0, 16, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chool"]
+atlas = ExtResource("3_58t5k")
+region = Rect2(64, 0, 16, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqw0w"]
+atlas = ExtResource("3_58t5k")
+region = Rect2(80, 0, 16, 56)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dqvg5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6qcbf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g601k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wckxw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssgih")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_chool")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqw0w")
+}],
+"loop": 1,
+"name": &"ondular",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oh1j3"]
+size = Vector2(10, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c230d"]
+size = Vector2(8, 48)
+
+[node name="PuertaEste" type="StaticBody2D" unique_id=245831473]
+collision_mask = 0
+script = ExtResource("1_mmnq6")
+lado = 1
+
+[node name="Tapa" type="Sprite2D" parent="." unique_id=6224129]
+visible = false
+z_index = -9
+position = Vector2(8, 0)
+texture = ExtResource("2_eolnn")
+flip_h = true
+
+[node name="Barrera" type="AnimatedSprite2D" parent="." unique_id=143169177]
+z_index = 51
+position = Vector2(5, 0)
+sprite_frames = SubResource("SpriteFrames_dqvg5")
+animation = &"ondular"
+autoplay = "ondular"
+
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=1763120916]
+position = Vector2(5, 0)
+shape = SubResource("RectangleShape2D_oh1j3")
+
+[node name="Salida" type="Area2D" parent="." unique_id=1991650999]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="Forma" type="CollisionShape2D" parent="Salida" unique_id=1955635055]
+position = Vector2(12, 0)
+shape = SubResource("RectangleShape2D_c230d")

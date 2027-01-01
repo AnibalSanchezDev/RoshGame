@@ -30,3 +30,9 @@ func recibir(golpe: Golpe, direccion: Vector2) -> bool:
 func llenar() -> void:
 	actual = maxima
 	cambiada.emit(actual, maxima)
+
+
+func curar(cuanto: int) -> void:
+	if actual > 0:
+		actual = mini(actual + cuanto, maxima)
+		cambiada.emit(actual, maxima)
