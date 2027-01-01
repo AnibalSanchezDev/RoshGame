@@ -15,7 +15,7 @@ enum Apuntado { MAS_CERCANO, LIBRE, AL_FRENTE }
 	set(nuevo):
 		dios = nuevo
 		if is_node_ready():
-			_recibir_dones()
+			recibir_dones()
 @export var arma: Arma:
 	set(nueva):
 		arma = nueva
@@ -49,6 +49,10 @@ var frente := Vector2.DOWN
 var corriente := Vector2.ZERO
 ## Lo último que ha lanzado, para el poder Recuerdo.
 var ultimo: Repeticion
+## Las que lleva en esta partida, una por poder como mucho.
+var mejoras: Array[Mejora] = []
+## Si hay algo delante con lo que tratar, el botón de atacar lo usa.
+var interactuar := Callable()
 
 var _tiempo := 0.0
 var _ataque: Ataque
@@ -65,6 +69,7 @@ var _poder_pedido := 0
 var _proxima_estela := 0.0
 var _temblor := 0.0
 var _usa_mando := false
+var _sordo := 0.0
 
 @onready var vida: Vida = $Vida
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -78,16 +83,38 @@ func _ready() -> void:
 	en_mano.hide()
 	vida.golpeada.connect(_al_recibir_golpe)
 	vida.agotada.connect(_al_agotarse)
+	vida.parar_golpe = _parar_golpe
 	golpe_cuerpo.acertado.connect(func(_zona: ZonaDano) -> void:
 		_al_acertar(_ataque.golpe, true, _ataque.energia))
 	if dios:
-		_recibir_dones()
+		recibir_dones()
 
 
-func _recibir_dones() -> void:
+## Vuelve al arma y los poderes de su dios, sin mejoras.
+func recibir_dones() -> void:
 	arma = dios.arma
 	carga.poner(dios.poderes)
+	mejoras.clear()
 	ultimo = null
+
+
+func mejorar(mejora: Mejora) -> void:
+	mejoras.append(mejora)
+	carga.cambiar(dios.poderes.find(mejora.poder), mejora.aplicada())
+
+
+## Las de su dios para los poderes que aún no ha mejorado.
+func mejoras_posibles() -> Array[Mejora]:
+	return dios.mejoras.filter(func(mejora: Mejora) -> bool:
+		return not mejoras.any(func(puesta: Mejora) -> bool: return puesta.poder == mejora.poder))
+
+
+## Olvida los botones recién pulsados, por ejemplo al cerrar un menú.
+func olvidar_botones() -> void:
+	_sordo = 0.15
+	_quiere_atacar = 0.0
+	_quiere_esquivar = 0.0
+	_quiere_poder = 0.0
 
 
 func _input(evento: InputEvent) -> void:
@@ -147,7 +174,13 @@ func _leer_botones(delta: float) -> void:
 	_quiere_atacar -= delta
 	_quiere_esquivar -= delta
 	_quiere_poder -= delta
+	_sordo -= delta
+	if _sordo > 0.0:
+		return
 	if Input.is_action_just_pressed("atacar"):
+		if interactuar.is_valid() and estado == Estado.LIBRE:
+			interactuar.call()
+			return
 		_quiere_atacar = MEMORIA_BOTON
 	if Input.is_action_just_pressed("esquivar"):
 		_quiere_esquivar = MEMORIA_BOTON
@@ -291,7 +324,7 @@ func _intentar_poder() -> bool:
 		carga.fallido.emit(_poder_pedido)
 		return false
 	_mirar_hacia(_direccion_pulsada())
-	var hacia := _apuntar() if poder.accion is AccionZona else frente
+	var hacia := _apuntar() if poder.accion is AccionZona or poder.accion is AccionProyectil else frente
 	_mirar_hacia(hacia)
 	carga.gastar(_poder_pedido)
 	_cambiar(Estado.PODER)
@@ -354,6 +387,17 @@ func _al_recibir_golpe(golpe: Golpe, direccion: Vector2) -> void:
 	_cambiar(Estado.HERIDO)
 	velocity = direccion * golpe.empuje
 	_congelar(0.07)
+
+
+## Un vecino de guardia se lleva el golpe y se va.
+func _parar_golpe() -> bool:
+	for nodo in get_tree().get_nodes_in_group("vecinos_aliados"):
+		var vecino := nodo as Vecino
+		if vecino.guardia and not vecino.se_va:
+			vecino.irse()
+			_inmune = 0.5
+			return true
+	return false
 
 
 func _al_agotarse() -> void:

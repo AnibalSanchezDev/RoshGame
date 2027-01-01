@@ -8,3 +8,10 @@ extends Resource
 @export var empuje := 0.0
 ## Etiquetas como "empujar" o "marear", para que unos efectos reaccionen a otros.
 @export var etiquetas: Array[StringName] = []
+
+
+func potenciado(veces: float) -> Golpe:
+	var copia: Golpe = duplicate()
+	copia.dano = roundi(dano * veces)
+	copia.empuje = empuje * veces
+	return copia

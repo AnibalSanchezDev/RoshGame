@@ -25,10 +25,17 @@ func _physics_process(delta: float) -> void:
 
 
 func poner(nuevos: Array[Poder]) -> void:
-	poderes = nuevos
+	# Copia, para que las mejoras no toquen los de su dios.
+	poderes = nuevos.duplicate()
 	esperas.clear()
 	for i in nuevos.size():
 		esperas.append(0.0)
+	poderes_cambiados.emit()
+
+
+## Cambia un poder por su versión mejorada sin tocar su recarga.
+func cambiar(indice: int, nuevo: Poder) -> void:
+	poderes[indice] = nuevo
 	poderes_cambiados.emit()
 
 

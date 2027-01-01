@@ -15,6 +15,7 @@ const CURA := 1
 @onready var minimapa: Minimapa = $Pruebas/Minimapa
 @onready var barra_jefe: BarraJefe = $Pruebas/BarraJefe
 @onready var aviso: Label = $Pruebas/Aviso
+@onready var panel: PanelMejoras = $PanelMejoras
 @onready var telon: ColorRect = $Telon/Color
 
 var mapa: Mapa
@@ -45,6 +46,7 @@ func _unhandled_key_input(evento: InputEvent) -> void:
 
 
 func nueva() -> void:
+	jugador.recibir_dones()
 	mapa = Mapa.generar(zona, semilla if semilla else randi())
 	minimapa.mapa = mapa
 	_entrar(mapa.casillas[Vector2i.ZERO], Vector2i.ZERO)
@@ -60,6 +62,7 @@ func _entrar(casilla: Mapa.Casilla, por: Vector2i) -> void:
 			hijo.queue_free()
 	barra_jefe.hide()
 	jugador.corriente = Vector2.ZERO
+	jugador.interactuar = Callable()
 	calle = casilla.escena.instantiate()
 	var puerta: Puerta = null
 	for hija: Puerta in calle.find_children("*", "Puerta"):
@@ -71,6 +74,7 @@ func _entrar(casilla: Mapa.Casilla, por: Vector2i) -> void:
 	calle.limpiada.connect(_al_limpiar)
 	calle.aviso.connect(avisar)
 	calle.jefe_presentado.connect(_presentar_jefe)
+	calle.oferta_abierta.connect(_abrir_oferta)
 	add_child(calle)
 	casilla.visitada = true
 	limitar_camara(calle.fondo.texture.get_size())
@@ -109,6 +113,28 @@ func _al_limpiar() -> void:
 func _presentar_jefe(jefe: Pregonero) -> void:
 	barra_jefe.seguir(jefe.vida)
 	avisar("¡Oíd, oíd!")
+
+
+func _abrir_oferta(evento: Evento) -> void:
+	var casilla := calle.casilla
+	if casilla.oferta.is_empty():
+		casilla.oferta.assign(mapa.sortear(jugador.mejoras_posibles(), evento.opciones))
+	if casilla.oferta.is_empty():
+		avisar("Tus poderes ya están mejorados")
+		return
+	if jugador.vida.actual <= evento.coste_vida:
+		avisar("No te queda vida para pagar")
+		return
+	var elegida: Mejora = await panel.ofrecer(evento, casilla.oferta)
+	jugador.olvidar_botones()
+	if elegida == null:
+		return
+	if evento.coste_vida > 0:
+		jugador.vida.pagar(evento.coste_vida)
+	jugador.mejorar(elegida)
+	evento.terminar()
+	minimapa.queue_redraw()
+	avisar("%s: %s" % [elegida.poder.nombre, elegida.nombre], 2.5)
 
 
 func _al_caer() -> void:

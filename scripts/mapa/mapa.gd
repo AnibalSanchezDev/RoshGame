@@ -3,7 +3,7 @@ extends RefCounted
 ## Mapa de una partida: casillas unidas por puertas, sacadas al azar de una zona.
 ## La misma semilla da siempre el mismo mapa.
 
-enum Tipo { INICIO, CALLE, JEFE }
+enum Tipo { INICIO, CALLE, EVENTO, JEFE }
 
 
 class Casilla:
@@ -11,6 +11,10 @@ class Casilla:
 	var tipo := Tipo.CALLE
 	var escena: PackedScene
 	var encuentro: Encuentro
+	var evento: PackedScene
+	## Las mejoras que ofrece su evento. Se sortean la primera vez que se mira.
+	var oferta: Array[Mejora] = []
+	var evento_hecho := false
 	## Direcciones hacia las casillas con las que se une.
 	var puertas: Array[Vector2i] = []
 	## Cuántas puertas hay que cruzar desde el inicio.
@@ -32,6 +36,7 @@ static func generar(zona: Zona, semilla: int) -> Mapa:
 	# Alguna forma puede no tener una calle que encaje: se prueba con otra.
 	for intento in 100:
 		mapa._trazar(zona.cuantas)
+		mapa._repartir_eventos(zona)
 		if mapa._repartir_calles(zona):
 			mapa._repartir_encuentros(zona)
 			return mapa
@@ -41,6 +46,15 @@ static func generar(zona: Zona, semilla: int) -> Mapa:
 
 func vecina(casilla: Casilla, direccion: Vector2i) -> Casilla:
 	return casillas.get(casilla.sitio + direccion) if direccion in casilla.puertas else null
+
+
+## Saca unas cuantas al azar, sin repetir.
+func sortear(lista: Array, cuantas: int) -> Array:
+	var quedan := lista.duplicate()
+	var sacadas := []
+	while not quedan.is_empty() and sacadas.size() < cuantas:
+		sacadas.append(quedan.pop_at(_azar.randi_range(0, quedan.size() - 1)))
+	return sacadas
 
 
 func _trazar(cuantas: int) -> void:
@@ -100,6 +114,16 @@ func _medir() -> void:
 				vistas[otra.sitio] = true
 				otra.distancia = casilla.distancia + 1
 				pendientes.append(otra)
+
+
+## Los eventos no salen junto al inicio, para que antes haya algo de pelea.
+func _repartir_eventos(zona: Zona) -> void:
+	var sitios := casillas.values().filter(func(c: Casilla) -> bool:
+		return c.tipo == Tipo.CALLE and c.distancia > 1)
+	var tipos := sortear(zona.eventos, zona.cuantos_eventos)
+	for casilla: Casilla in sortear(sitios, zona.cuantos_eventos):
+		casilla.tipo = Tipo.EVENTO
+		casilla.evento = tipos.pop_back()
 
 
 func _repartir_calles(zona: Zona) -> bool:

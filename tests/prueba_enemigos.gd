@@ -38,7 +38,7 @@ func _probar_danzante() -> void:
 	var danzante: Danzante = _sacar("danzante", Vector2(130, 130))
 	_comprobar(not danzante.vida.recibir(_golpe(1), Vector2.LEFT), "recién aparecido no recibe golpes")
 	await _hasta(func() -> bool: return danzante.estado == Danzante.Estado.AVISO, 120)
-	_comprobar(danzante.sprite.animation == "reverencia", "el danzante avisa con una reverencia")
+	_comprobar(danzante.gesto == "reverencia", "el danzante avisa con una reverencia")
 	_comprobar(pj.vida.actual == 5, "y no hace daño mientras avisa")
 	await _hasta(func() -> bool: return pj.vida.actual < 5, 90)
 	_comprobar(danzante.estado == Danzante.Estado.GIRO and pj.vida.actual == 4, "girando quita 1 de vida")
@@ -49,13 +49,13 @@ func _probar_danzante() -> void:
 	await _hasta(func() -> bool: return danzante.estado == Danzante.Estado.GIRO, 150)
 	pj.position = Vector2(240, 270)
 	await _hasta(func() -> bool: return danzante.estado == Danzante.Estado.ATURDIDO, 90)
-	_comprobar(danzante.sprite.animation == "mareo", "si choca con la pared, se aturde")
+	_comprobar(danzante.gesto == "mareo", "si choca con la pared, se aturde")
 	_comprobar(danzante.zona_golpe.esta_libre(), "aturdido no golpea")
 	danzante.vida.recibir(_golpe(99), Vector2.RIGHT)
-	_comprobar(danzante.despierto and danzante.sprite.animation == "despertar", "al vencerlo despierta")
+	_comprobar(danzante.despierto and danzante.gesto == "despertar", "al vencerlo despierta")
 	_comprobar(not danzante.zona_dano.is_in_group("objetivos"), "y nadie le apunta")
 	await _esperar(90)
-	_comprobar(danzante.sprite.animation == "despierto", "se queda despierto un momento")
+	_comprobar(danzante.gesto == "despierto", "se queda despierto un momento")
 	await _esperar(90)
 	_comprobar(not is_instance_valid(danzante), "y se marcha")
 
@@ -151,7 +151,7 @@ func _probar_jefe() -> void:
 	var hace := {}
 	for i in 600:
 		pj._inmune = 1.0
-		hace[jefe.sprite.animation] = true
+		hace[jefe.gesto] = true
 		if not plaza.find_children("*", "Onda", false, false).is_empty():
 			hace["onda"] = true
 		await physics_frame
@@ -177,7 +177,7 @@ func _probar_jefe() -> void:
 	_comprobar(plaza.enemigos().is_empty(), "al vencerlo despiertan todos")
 	_comprobar(not plaza.campo.activo and pj.corriente == Vector2.ZERO, "y el campo se apaga")
 	await _esperar(240)
-	_comprobar(is_instance_valid(jefe) and jefe.sprite.animation == "despierto", "el pregonero se queda en la plaza")
+	_comprobar(is_instance_valid(jefe) and jefe.gesto == "despierto", "el pregonero se queda en la plaza")
 	_comprobar(plaza.casilla.limpia and not partida.barra_jefe.visible, "y la plaza queda tranquila")
 
 

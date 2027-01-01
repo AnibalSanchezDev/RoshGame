@@ -20,3 +20,10 @@ Los cuadros se cuentan desde 0 y las posiciones desde la esquina de arriba a la 
 - **Pregonero, campana:** en `campana`, el aviso son los cuadros 0 a 9 y la onda sale en el 11. La onda la dibuja `scripts/enemigos/onda.gd`.
 - **Pregonero, embestida:** `preparar` es el aviso, `embestida` daña en bucle y `freno` la remata.
 - **Todos:** `golpeado` al recibir un golpe, `despertar` una vez al vencerlos y después `despierto` en bucle.
+
+## Vistas de lado y de espaldas
+
+- `tiras/<personaje>_<animación>_lado.png` mira a la derecha. Para la izquierda se voltea.
+- `tiras/<personaje>_<animación>_espaldas.png` mira hacia arriba.
+- Cada tira tiene el mismo cuadro, número de cuadros, fps, pies, aviso y golpe que la de frente. El farolillo también sale en el mismo punto; al voltear la vista de lado, pasa a (−22, −7).
+- Solo de frente: `giro`, que ya da la vuelta entera, y `mareo`, `sin_ritmo`, `despertar` y `despierto`, en los que se giran hacia el jugador.

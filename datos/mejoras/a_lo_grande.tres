@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Mejora" format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/poderes/eco.tscn" id="1_8jioi"]
+[ext_resource type="Script" path="res://scripts/acciones/accion_repetir.gd" id="2_hor21"]
+[ext_resource type="Texture2D" path="res://arte/poderes/iconos_mejoras.png" id="3_63eho"]
+[ext_resource type="Resource" path="res://datos/poderes/recuerdo.tres" id="4_bxohr"]
+[ext_resource type="Script" path="res://scripts/poderes/mejora.gd" id="5_ux6qb"]
+
+[sub_resource type="Resource" id="Resource_uhp0j"]
+script = ExtResource("2_hor21")
+escena = ExtResource("1_8jioi")
+potencia = 2.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n78uw"]
+atlas = ExtResource("3_63eho")
+region = Rect2(64, 0, 16, 16)
+
+[resource]
+script = ExtResource("5_ux6qb")
+nombre = "A lo grande"
+descripcion = "Tu último ataque se repite con el doble de fuerza."
+estilo = "Cuerpo a cuerpo"
+icono = SubResource("AtlasTexture_n78uw")
+poder = ExtResource("4_bxohr")
+accion = SubResource("Resource_uhp0j")

@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/eventos/evento.gd" id="1_x0pxl"]
+[ext_resource type="PackedScene" path="res://escenas/enemigos/danzante.tscn" id="2_pr0rm"]
+[ext_resource type="Script" path="res://scripts/mapa/encuentro.gd" id="3_qaiat"]
+[ext_resource type="PackedScene" path="res://escenas/enemigos/tamborilera.tscn" id="4_nu53r"]
+[ext_resource type="Texture2D" path="res://arte/eventos/copa.png" id="5_c311v"]
+[ext_resource type="Texture2D" path="res://arte/eventos/aviso.png" id="6_j75tf"]
+[ext_resource type="FontFile" path="res://fuentes/silkscreen.woff2" id="7_5jeyq"]
+
+[sub_resource type="Resource" id="Resource_af2pl"]
+script = ExtResource("3_qaiat")
+primera = Array[PackedScene]([ExtResource("2_pr0rm"), ExtResource("2_pr0rm")])
+segunda = Array[PackedScene]([ExtResource("2_pr0rm"), ExtResource("2_pr0rm"), ExtResource("4_nu53r")])
+dificultad = 3
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ux47g"]
+atlas = ExtResource("5_c311v")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5vg7"]
+atlas = ExtResource("5_c311v")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bimml"]
+atlas = ExtResource("5_c311v")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dc3xp"]
+atlas = ExtResource("5_c311v")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fbnin"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ux47g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5vg7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bimml")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dc3xp")
+}],
+"loop": 1,
+"name": &"estar",
+"speed": 6.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxn5e"]
+atlas = ExtResource("6_j75tf")
+region = Rect2(0, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uupj4"]
+atlas = ExtResource("6_j75tf")
+region = Rect2(16, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osi5l"]
+atlas = ExtResource("6_j75tf")
+region = Rect2(32, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhml5"]
+atlas = ExtResource("6_j75tf")
+region = Rect2(48, 0, 16, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y3g4m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxn5e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uupj4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osi5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhml5")
+}],
+"loop": 1,
+"name": &"flotar",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xgstw"]
+size = Vector2(36, 13)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5ud88"]
+radius = 38.0
+
+[node name="Reto" type="StaticBody2D" unique_id=1066839754]
+collision_mask = 0
+script = ExtResource("1_x0pxl")
+nombre = "Reto de la verbena"
+texto = "Has ganado. Elige tu premio."
+opciones = 3
+reto = SubResource("Resource_af2pl")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1075934478]
+position = Vector2(0, -21)
+sprite_frames = SubResource("SpriteFrames_fbnin")
+animation = &"estar"
+autoplay = "estar"
+
+[node name="Marca" type="AnimatedSprite2D" parent="." unique_id=529512362]
+z_index = 52
+position = Vector2(0, -56)
+sprite_frames = SubResource("SpriteFrames_y3g4m")
+animation = &"flotar"
+autoplay = "flotar"
+
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=1095807228]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_xgstw")
+
+[node name="Cerca" type="Area2D" parent="." unique_id=1220435356]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Forma" type="CollisionShape2D" parent="Cerca" unique_id=1668948080]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_5ud88")
+
+[node name="Cartel" type="Label" parent="." unique_id=1800540621]
+z_index = 52
+offset_left = -80.0
+offset_top = 8.0
+offset_right = 80.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("7_5jeyq")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "J"
+horizontal_alignment = 1

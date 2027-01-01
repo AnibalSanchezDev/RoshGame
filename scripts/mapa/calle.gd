@@ -8,6 +8,7 @@ signal limpiada
 signal salida(puerta: Puerta)
 signal aviso(texto: String, segundos: float)
 signal jefe_presentado(jefe: Pregonero)
+signal oferta_abierta(evento: Evento)
 
 const ENTRE_TANDAS := 1.0
 
@@ -28,11 +29,12 @@ func _ready() -> void:
 	puertas.assign(find_children("*", "Puerta"))
 	for puerta in puertas:
 		puerta.cruzada.connect(salida.emit)
-	if casilla.limpia or casilla.tipo == Mapa.Tipo.INICIO:
+	if casilla.tipo == Mapa.Tipo.EVENTO:
+		_poner_evento()
+	if casilla.limpia or casilla.tipo in [Mapa.Tipo.INICIO, Mapa.Tipo.EVENTO]:
 		casilla.limpia = true
 		_poner_puertas(Puerta.Estado.ABIERTA)
 	else:
-		_poner_puertas(Puerta.Estado.CERRADA)
 		_empezar()
 
 
@@ -60,8 +62,22 @@ func sacar(escena: PackedScene, sitio: Vector2) -> Enemigo:
 
 
 func _empezar() -> void:
-	_tandas = casilla.encuentro.tandas()
+	pelear(casilla.encuentro)
+
+
+## Cierra las salidas y saca a los enemigos.
+func pelear(encuentro: Encuentro) -> void:
+	casilla.limpia = false
+	_poner_puertas(Puerta.Estado.CERRADA)
+	_tandas = encuentro.tandas()
 	_siguiente_tanda()
+
+
+func _poner_evento() -> void:
+	var evento: Evento = casilla.evento.instantiate()
+	evento.position = ($Evento as Marker2D).position
+	evento.calle = self
+	add_child(evento)
 
 
 func _siguiente_tanda() -> void:

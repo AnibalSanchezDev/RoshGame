@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="Mejora" format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/vecinos/vecino.tscn" id="1_qlswl"]
+[ext_resource type="PackedScene" path="res://escenas/poderes/estallido.tscn" id="2_ijnj7"]
+[ext_resource type="Script" path="res://scripts/combate/golpe.gd" id="3_oi3wr"]
+[ext_resource type="Script" path="res://scripts/acciones/accion_invocar.gd" id="4_sxp6i"]
+[ext_resource type="Texture2D" path="res://arte/poderes/iconos_mejoras.png" id="5_nlc5y"]
+[ext_resource type="Resource" path="res://datos/poderes/verbena.tres" id="6_qd8dr"]
+[ext_resource type="Script" path="res://scripts/poderes/mejora.gd" id="7_l2ep3"]
+
+[sub_resource type="Resource" id="Resource_gqhc5"]
+script = ExtResource("3_oi3wr")
+empuje = 40.0
+etiquetas = Array[StringName]([&"invocado"])
+
+[sub_resource type="Resource" id="Resource_hhy34"]
+script = ExtResource("3_oi3wr")
+dano = 2
+empuje = 150.0
+etiquetas = Array[StringName]([&"empujar"])
+
+[sub_resource type="Resource" id="Resource_vp5v1"]
+script = ExtResource("4_sxp6i")
+escena = ExtResource("1_qlswl")
+golpe = SubResource("Resource_gqhc5")
+cantidad = 4
+duracion = 6.0
+distancia = 24.0
+golpe_al_irse = SubResource("Resource_hhy34")
+estallido = ExtResource("2_ijnj7")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nf1gg"]
+atlas = ExtResource("5_nlc5y")
+region = Rect2(0, 0, 16, 16)
+
+[resource]
+script = ExtResource("7_l2ep3")
+nombre = "Traca final"
+descripcion = "Cada vecino estalla al irse y hace daño alrededor."
+estilo = "Trampas"
+icono = SubResource("AtlasTexture_nf1gg")
+poder = ExtResource("6_qd8dr")
+accion = SubResource("Resource_vp5v1")

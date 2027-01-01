@@ -29,6 +29,7 @@ func _pensar(_delta: float) -> void:
 			# Apunta al principio y fija la dirección un poco antes de salir.
 			if _tiempo < aviso_duracion * 0.65:
 				_direccion = global_position.direction_to(punto_objetivo())
+				encarar(_direccion)
 			if _tiempo >= aviso_duracion:
 				_cambiar(Estado.GIRO, "giro")
 				zona_golpe.activar(golpe)
@@ -62,4 +63,4 @@ func _parar(nuevo: Estado, animacion: StringName) -> void:
 func _cambiar(nuevo: Estado, animacion: StringName) -> void:
 	estado = nuevo
 	_tiempo = 0.0
-	sprite.play(animacion)
+	hacer(animacion)

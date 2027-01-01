@@ -39,53 +39,53 @@ size = Vector2(16, 176)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4uhmn"]
 size = Vector2(16, 106)
 
-[node name="Plazuela" type="Node2D" unique_id=1150457078]
+[node name="Plazuela" type="Node2D" unique_id=637971757]
 y_sort_enabled = true
 script = ExtResource("1_8rmgx")
 
-[node name="Fondo" type="Sprite2D" parent="." unique_id=1310753601]
+[node name="Fondo" type="Sprite2D" parent="." unique_id=1097346383]
 z_index = -10
 texture = ExtResource("2_82nbe")
 centered = false
 
-[node name="Luz" type="Sprite2D" parent="." unique_id=2091830638]
+[node name="Luz" type="Sprite2D" parent="." unique_id=1856329652]
 z_index = 50
 material = SubResource("CanvasItemMaterial_kmyji")
 texture = ExtResource("3_1nwku")
 centered = false
 
-[node name="Limites" type="StaticBody2D" parent="." unique_id=632794904]
+[node name="Limites" type="StaticBody2D" parent="." unique_id=1332890431]
 collision_mask = 0
 
-[node name="Arriba1" type="CollisionShape2D" parent="Limites" unique_id=2123242934]
+[node name="Arriba1" type="CollisionShape2D" parent="Limites" unique_id=2064541059]
 position = Vector2(108, 31.5)
 shape = SubResource("RectangleShape2D_5h3jf")
 
-[node name="Arriba2" type="CollisionShape2D" parent="Limites" unique_id=756506739]
+[node name="Arriba2" type="CollisionShape2D" parent="Limites" unique_id=1239576521]
 position = Vector2(372, 31.5)
 shape = SubResource("RectangleShape2D_usmsm")
 
-[node name="Abajo1" type="CollisionShape2D" parent="Limites" unique_id=1100609820]
+[node name="Abajo1" type="CollisionShape2D" parent="Limites" unique_id=2105861548]
 position = Vector2(108, 320)
 shape = SubResource("RectangleShape2D_iqnbk")
 
-[node name="Abajo2" type="CollisionShape2D" parent="Limites" unique_id=497346946]
+[node name="Abajo2" type="CollisionShape2D" parent="Limites" unique_id=664492381]
 position = Vector2(372, 320)
 shape = SubResource("RectangleShape2D_vhhna")
 
-[node name="Izquierda1" type="CollisionShape2D" parent="Limites" unique_id=1651137384]
+[node name="Izquierda1" type="CollisionShape2D" parent="Limites" unique_id=696836631]
 position = Vector2(8, 88)
 shape = SubResource("RectangleShape2D_mnj3w")
 
-[node name="Izquierda2" type="CollisionShape2D" parent="Limites" unique_id=688299015]
+[node name="Izquierda2" type="CollisionShape2D" parent="Limites" unique_id=152089926]
 position = Vector2(8, 277)
 shape = SubResource("RectangleShape2D_17tlb")
 
-[node name="Derecha1" type="CollisionShape2D" parent="Limites" unique_id=369892610]
+[node name="Derecha1" type="CollisionShape2D" parent="Limites" unique_id=2083836394]
 position = Vector2(472, 88)
 shape = SubResource("RectangleShape2D_ysx0g")
 
-[node name="Derecha2" type="CollisionShape2D" parent="Limites" unique_id=1082098084]
+[node name="Derecha2" type="CollisionShape2D" parent="Limites" unique_id=1278938453]
 position = Vector2(472, 277)
 shape = SubResource("RectangleShape2D_4uhmn")
 
@@ -107,13 +107,13 @@ position = Vector2(240, 212)
 [node name="Farola1" parent="." unique_id=184453284 instance=ExtResource("9_1707y")]
 position = Vector2(100, 120)
 
-[node name="Farola2" parent="." unique_id=1350577222 instance=ExtResource("9_1707y")]
+[node name="Farola2" parent="." unique_id=2041277342 instance=ExtResource("9_1707y")]
 position = Vector2(380, 120)
 
-[node name="Farola3" parent="." unique_id=964427966 instance=ExtResource("9_1707y")]
+[node name="Farola3" parent="." unique_id=64373127 instance=ExtResource("9_1707y")]
 position = Vector2(100, 280)
 
-[node name="Farola4" parent="." unique_id=801730582 instance=ExtResource("9_1707y")]
+[node name="Farola4" parent="." unique_id=245410369 instance=ExtResource("9_1707y")]
 position = Vector2(380, 280)
 
 [node name="Barril1" parent="." unique_id=1195997091 instance=ExtResource("10_xflus")]
@@ -122,22 +122,25 @@ position = Vector2(32, 86)
 [node name="Anfora1" parent="." unique_id=1504546821 instance=ExtResource("11_1jbc3")]
 position = Vector2(448, 86)
 
-[node name="Enemigos" type="Node2D" parent="." unique_id=1935115978]
+[node name="Enemigos" type="Node2D" parent="." unique_id=1555978598]
 
-[node name="Punto1" type="Marker2D" parent="Enemigos" unique_id=896700038]
+[node name="Punto1" type="Marker2D" parent="Enemigos" unique_id=707748125]
 position = Vector2(120, 160)
 
-[node name="Punto2" type="Marker2D" parent="Enemigos" unique_id=1512901178]
+[node name="Punto2" type="Marker2D" parent="Enemigos" unique_id=8622336]
 position = Vector2(360, 160)
 
-[node name="Punto3" type="Marker2D" parent="Enemigos" unique_id=1761538745]
+[node name="Punto3" type="Marker2D" parent="Enemigos" unique_id=491768127]
 position = Vector2(120, 250)
 
-[node name="Punto4" type="Marker2D" parent="Enemigos" unique_id=466231475]
+[node name="Punto4" type="Marker2D" parent="Enemigos" unique_id=608146682]
 position = Vector2(360, 250)
 
-[node name="Punto5" type="Marker2D" parent="Enemigos" unique_id=1506454571]
+[node name="Punto5" type="Marker2D" parent="Enemigos" unique_id=170943884]
 position = Vector2(240, 120)
 
-[node name="Punto6" type="Marker2D" parent="Enemigos" unique_id=407773813]
+[node name="Punto6" type="Marker2D" parent="Enemigos" unique_id=1618995860]
 position = Vector2(240, 280)
+
+[node name="Evento" type="Marker2D" parent="." unique_id=1016341502]
+position = Vector2(330, 140)

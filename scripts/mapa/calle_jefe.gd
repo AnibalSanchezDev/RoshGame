@@ -18,6 +18,7 @@ func _ready() -> void:
 
 
 func _empezar() -> void:
+	_poner_puertas(Puerta.Estado.CERRADA)
 	jefe = sacar(escena_jefe, ($Enemigos.get_child(0) as Marker2D).position)
 	jefe.campo = campo
 	jefe.pide_ayuda.connect(_mandar_ayuda)

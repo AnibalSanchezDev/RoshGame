@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/poderes/estallido.gd" id="1_evee5"]
+[ext_resource type="Texture2D" path="res://arte/poderes/traca.png" id="2_drpdx"]
+[ext_resource type="Script" path="res://scripts/combate/zona_golpe.gd" id="3_qi12j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jt128"]
+atlas = ExtResource("2_drpdx")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plne5"]
+atlas = ExtResource("2_drpdx")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlgb8"]
+atlas = ExtResource("2_drpdx")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjjal"]
+atlas = ExtResource("2_drpdx")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ky2eo"]
+atlas = ExtResource("2_drpdx")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c43nv"]
+atlas = ExtResource("2_drpdx")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1yob"]
+atlas = ExtResource("2_drpdx")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f7m2r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jt128")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_plne5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlgb8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjjal")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ky2eo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c43nv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1yob")
+}],
+"loop": 0,
+"name": &"estallar",
+"speed": 16.0
+}]
+
+[node name="Estallido" type="Node2D" unique_id=204986032]
+script = ExtResource("1_evee5")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=71952397]
+z_index = 2
+position = Vector2(0, -4)
+sprite_frames = SubResource("SpriteFrames_f7m2r")
+animation = &"estallar"
+
+[node name="ZonaGolpe" type="Area2D" parent="." unique_id=23306777]
+position = Vector2(0, -4)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("3_qi12j")
+
+[node name="Forma" type="CollisionPolygon2D" parent="ZonaGolpe" unique_id=2045855038]
+polygon = PackedVector2Array(28, 0, 26, 8, 20, 14, 11, 18, 0, 20, -11, 18, -20, 14, -26, 8, -28, 0, -26, -8, -20, -14, -11, -18, 0, -20, 11, -18, 20, -14, 26, -8)

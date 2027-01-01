@@ -1,78 +1,82 @@
 [gd_resource type="Resource" script_class="Zona" format=3]
 
-[ext_resource type="PackedScene" path="res://escenas/calles/mercado.tscn" id="1_hultj"]
-[ext_resource type="PackedScene" path="res://escenas/calles/plazuela.tscn" id="2_f0k7y"]
-[ext_resource type="PackedScene" path="res://escenas/calles/callejon.tscn" id="3_nudw6"]
-[ext_resource type="PackedScene" path="res://escenas/calles/calle_larga.tscn" id="4_65hf3"]
-[ext_resource type="PackedScene" path="res://escenas/calles/patio.tscn" id="5_n8ow6"]
-[ext_resource type="PackedScene" path="res://escenas/calles/verbena.tscn" id="6_4ffee"]
-[ext_resource type="Script" path="res://scripts/mapa/encuentro.gd" id="7_i5jn6"]
-[ext_resource type="PackedScene" path="res://escenas/enemigos/danzante.tscn" id="8_resjl"]
-[ext_resource type="PackedScene" path="res://escenas/enemigos/farolero.tscn" id="9_7fhcq"]
-[ext_resource type="PackedScene" path="res://escenas/enemigos/tamborilera.tscn" id="10_jkhyk"]
-[ext_resource type="PackedScene" path="res://escenas/calles/plaza.tscn" id="11_w77yc"]
-[ext_resource type="PackedScene" path="res://escenas/calles/esquina.tscn" id="12_evavn"]
-[ext_resource type="Script" path="res://scripts/mapa/zona.gd" id="13_ia4o7"]
-
-[sub_resource type="Resource" id="Resource_ni8mw"]
-script = ExtResource("7_i5jn6")
-primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl")])
-
-[sub_resource type="Resource" id="Resource_xltap"]
-script = ExtResource("7_i5jn6")
-primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("9_7fhcq")])
-
-[sub_resource type="Resource" id="Resource_xwxmc"]
-script = ExtResource("7_i5jn6")
-primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("10_jkhyk")])
-
-[sub_resource type="Resource" id="Resource_w77k6"]
-script = ExtResource("7_i5jn6")
-primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl"), ExtResource("9_7fhcq")])
-dificultad = 2
-
-[sub_resource type="Resource" id="Resource_brq5p"]
-script = ExtResource("7_i5jn6")
-primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("9_7fhcq")])
-segunda = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl")])
-dificultad = 2
-
-[sub_resource type="Resource" id="Resource_obn6f"]
-script = ExtResource("7_i5jn6")
-primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl"), ExtResource("10_jkhyk")])
-dificultad = 2
+[ext_resource type="PackedScene" path="res://escenas/calles/mercado.tscn" id="1_65hf3"]
+[ext_resource type="PackedScene" path="res://escenas/calles/plazuela.tscn" id="2_n8ow6"]
+[ext_resource type="PackedScene" path="res://escenas/calles/callejon.tscn" id="3_4ffee"]
+[ext_resource type="PackedScene" path="res://escenas/calles/calle_larga.tscn" id="4_i5jn6"]
+[ext_resource type="PackedScene" path="res://escenas/calles/patio.tscn" id="5_resjl"]
+[ext_resource type="PackedScene" path="res://escenas/calles/verbena.tscn" id="6_7fhcq"]
+[ext_resource type="Script" path="res://scripts/mapa/encuentro.gd" id="7_jkhyk"]
+[ext_resource type="PackedScene" path="res://escenas/enemigos/danzante.tscn" id="8_w77yc"]
+[ext_resource type="PackedScene" path="res://escenas/enemigos/farolero.tscn" id="9_evavn"]
+[ext_resource type="PackedScene" path="res://escenas/enemigos/tamborilera.tscn" id="10_ia4o7"]
+[ext_resource type="PackedScene" path="res://escenas/eventos/altar.tscn" id="11_ni8mw"]
+[ext_resource type="PackedScene" path="res://escenas/eventos/adivina.tscn" id="12_xltap"]
+[ext_resource type="PackedScene" path="res://escenas/eventos/reto.tscn" id="13_xwxmc"]
+[ext_resource type="PackedScene" path="res://escenas/calles/plaza.tscn" id="14_w77k6"]
+[ext_resource type="PackedScene" path="res://escenas/calles/esquina.tscn" id="15_brq5p"]
+[ext_resource type="Script" path="res://scripts/mapa/zona.gd" id="16_obn6f"]
 
 [sub_resource type="Resource" id="Resource_1fi6a"]
-script = ExtResource("7_i5jn6")
-primera = Array[PackedScene]([ExtResource("9_7fhcq"), ExtResource("9_7fhcq"), ExtResource("10_jkhyk")])
-dificultad = 2
+script = ExtResource("7_jkhyk")
+primera = Array[PackedScene]([ExtResource("8_w77yc"), ExtResource("8_w77yc")])
 
 [sub_resource type="Resource" id="Resource_c1u2i"]
-script = ExtResource("7_i5jn6")
-primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl"), ExtResource("9_7fhcq"), ExtResource("10_jkhyk")])
-dificultad = 3
+script = ExtResource("7_jkhyk")
+primera = Array[PackedScene]([ExtResource("8_w77yc"), ExtResource("9_evavn")])
 
 [sub_resource type="Resource" id="Resource_6kngs"]
-script = ExtResource("7_i5jn6")
-primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl")])
-segunda = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("9_7fhcq"), ExtResource("10_jkhyk")])
-dificultad = 3
+script = ExtResource("7_jkhyk")
+primera = Array[PackedScene]([ExtResource("8_w77yc"), ExtResource("10_ia4o7")])
 
 [sub_resource type="Resource" id="Resource_tew40"]
-script = ExtResource("7_i5jn6")
-primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("9_7fhcq"), ExtResource("9_7fhcq")])
-segunda = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl")])
-dificultad = 3
+script = ExtResource("7_jkhyk")
+primera = Array[PackedScene]([ExtResource("8_w77yc"), ExtResource("8_w77yc"), ExtResource("9_evavn")])
+dificultad = 2
 
 [sub_resource type="Resource" id="Resource_8pvab"]
-script = ExtResource("7_i5jn6")
-primera = Array[PackedScene]([ExtResource("8_resjl"), ExtResource("8_resjl"), ExtResource("8_resjl"), ExtResource("10_jkhyk")])
+script = ExtResource("7_jkhyk")
+primera = Array[PackedScene]([ExtResource("8_w77yc"), ExtResource("9_evavn")])
+segunda = Array[PackedScene]([ExtResource("8_w77yc"), ExtResource("8_w77yc")])
+dificultad = 2
+
+[sub_resource type="Resource" id="Resource_rllmj"]
+script = ExtResource("7_jkhyk")
+primera = Array[PackedScene]([ExtResource("8_w77yc"), ExtResource("8_w77yc"), ExtResource("10_ia4o7")])
+dificultad = 2
+
+[sub_resource type="Resource" id="Resource_aksfv"]
+script = ExtResource("7_jkhyk")
+primera = Array[PackedScene]([ExtResource("9_evavn"), ExtResource("9_evavn"), ExtResource("10_ia4o7")])
+dificultad = 2
+
+[sub_resource type="Resource" id="Resource_5njby"]
+script = ExtResource("7_jkhyk")
+primera = Array[PackedScene]([ExtResource("8_w77yc"), ExtResource("8_w77yc"), ExtResource("9_evavn"), ExtResource("10_ia4o7")])
+dificultad = 3
+
+[sub_resource type="Resource" id="Resource_q8an6"]
+script = ExtResource("7_jkhyk")
+primera = Array[PackedScene]([ExtResource("8_w77yc"), ExtResource("8_w77yc")])
+segunda = Array[PackedScene]([ExtResource("8_w77yc"), ExtResource("9_evavn"), ExtResource("10_ia4o7")])
+dificultad = 3
+
+[sub_resource type="Resource" id="Resource_pugwx"]
+script = ExtResource("7_jkhyk")
+primera = Array[PackedScene]([ExtResource("8_w77yc"), ExtResource("9_evavn"), ExtResource("9_evavn")])
+segunda = Array[PackedScene]([ExtResource("8_w77yc"), ExtResource("8_w77yc")])
+dificultad = 3
+
+[sub_resource type="Resource" id="Resource_lvsod"]
+script = ExtResource("7_jkhyk")
+primera = Array[PackedScene]([ExtResource("8_w77yc"), ExtResource("8_w77yc"), ExtResource("8_w77yc"), ExtResource("10_ia4o7")])
 dificultad = 3
 
 [resource]
-script = ExtResource("13_ia4o7")
+script = ExtResource("16_obn6f")
 nombre = "Calles del pueblo"
-inicio = ExtResource("12_evavn")
-calles = Array[PackedScene]([ExtResource("1_hultj"), ExtResource("2_f0k7y"), ExtResource("3_nudw6"), ExtResource("4_65hf3"), ExtResource("5_n8ow6"), ExtResource("6_4ffee")])
-final = ExtResource("11_w77yc")
-encuentros = Array[ExtResource("7_i5jn6")]([SubResource("Resource_ni8mw"), SubResource("Resource_xltap"), SubResource("Resource_xwxmc"), SubResource("Resource_w77k6"), SubResource("Resource_brq5p"), SubResource("Resource_obn6f"), SubResource("Resource_1fi6a"), SubResource("Resource_c1u2i"), SubResource("Resource_6kngs"), SubResource("Resource_tew40"), SubResource("Resource_8pvab")])
+inicio = ExtResource("15_brq5p")
+calles = Array[PackedScene]([ExtResource("1_65hf3"), ExtResource("2_n8ow6"), ExtResource("3_4ffee"), ExtResource("4_i5jn6"), ExtResource("5_resjl"), ExtResource("6_7fhcq")])
+final = ExtResource("14_w77k6")
+encuentros = Array[ExtResource("7_jkhyk")]([SubResource("Resource_1fi6a"), SubResource("Resource_c1u2i"), SubResource("Resource_6kngs"), SubResource("Resource_tew40"), SubResource("Resource_8pvab"), SubResource("Resource_rllmj"), SubResource("Resource_aksfv"), SubResource("Resource_5njby"), SubResource("Resource_q8an6"), SubResource("Resource_pugwx"), SubResource("Resource_lvsod")])
+eventos = Array[PackedScene]([ExtResource("11_ni8mw"), ExtResource("12_xltap"), ExtResource("13_xwxmc")])

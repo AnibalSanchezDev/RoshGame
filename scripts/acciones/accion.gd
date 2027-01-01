@@ -13,3 +13,11 @@ func ejecutar(_quien: Node2D, _origen: Vector2, _direccion: Vector2, _al_acertar
 ## Algunas acciones no siempre se pueden usar.
 func disponible(_quien: Node2D) -> bool:
 	return true
+
+
+## Copia con el golpe más fuerte. La usa Recuerdo.
+func potenciada(veces: float) -> Accion:
+	var copia: Accion = duplicate()
+	if "golpe" in copia and copia.golpe:
+		copia.golpe = copia.golpe.potenciado(veces)
+	return copia
