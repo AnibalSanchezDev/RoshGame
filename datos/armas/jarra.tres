@@ -1,24 +1,30 @@
 [gd_resource type="Resource" script_class="Arma" format=3]
 
-[ext_resource type="Script" path="res://scripts/combate/ataque.gd" id="1_sg0x0"]
-[ext_resource type="Script" path="res://scripts/combate/golpe.gd" id="2_a5a4m"]
-[ext_resource type="PackedScene" path="res://escenas/armas/jarra.tscn" id="3_u8mav"]
-[ext_resource type="Script" path="res://scripts/combate/arma.gd" id="4_1q5pi"]
+[ext_resource type="Script" path="res://scripts/combate/ataque.gd" id="1_a5a4m"]
+[ext_resource type="PackedScene" path="res://escenas/armas/jarra.tscn" id="2_u8mav"]
+[ext_resource type="Script" path="res://scripts/combate/golpe.gd" id="3_1q5pi"]
+[ext_resource type="Script" path="res://scripts/acciones/accion_proyectil.gd" id="4_qvqtq"]
+[ext_resource type="Script" path="res://scripts/combate/arma.gd" id="5_v4sq8"]
 
-[sub_resource type="Resource" id="Resource_qvqtq"]
-script = ExtResource("2_a5a4m")
+[sub_resource type="Resource" id="Resource_1rnr2"]
+script = ExtResource("3_1q5pi")
 empuje = 80.0
 etiquetas = Array[StringName]([&"empujar"])
 
-[sub_resource type="Resource" id="Resource_v4sq8"]
-script = ExtResource("1_sg0x0")
-golpe = SubResource("Resource_qvqtq")
-proyectil = ExtResource("3_u8mav")
+[sub_resource type="Resource" id="Resource_q3blc"]
+script = ExtResource("4_qvqtq")
+escena = ExtResource("2_u8mav")
+golpe = SubResource("Resource_1rnr2")
+
+[sub_resource type="Resource" id="Resource_mlhfv"]
+script = ExtResource("1_a5a4m")
 preparacion = 0.08
 activo = 0.04
 recuperacion = 0.2
+energia = 10.0
+accion = SubResource("Resource_q3blc")
 
 [resource]
-script = ExtResource("4_1q5pi")
+script = ExtResource("5_v4sq8")
 nombre = "Jarra"
-ataques = Array[ExtResource("1_sg0x0")]([SubResource("Resource_v4sq8")])
+ataques = Array[ExtResource("1_a5a4m")]([SubResource("Resource_mlhfv")])

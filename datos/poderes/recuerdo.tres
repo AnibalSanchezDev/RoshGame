@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Poder" format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/poderes/eco.tscn" id="1_s2wgy"]
+[ext_resource type="Script" path="res://scripts/acciones/accion_repetir.gd" id="2_70qhs"]
+[ext_resource type="Texture2D" path="res://arte/poderes/iconos.png" id="3_06gv6"]
+[ext_resource type="Script" path="res://scripts/poderes/poder.gd" id="4_4hga7"]
+
+[sub_resource type="Resource" id="Resource_phsk4"]
+script = ExtResource("2_70qhs")
+escena = ExtResource("1_s2wgy")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihv4w"]
+atlas = ExtResource("3_06gv6")
+region = Rect2(32, 0, 16, 16)
+
+[resource]
+script = ExtResource("4_4hga7")
+nombre = "Recuerdo"
+descripcion = "Tu último ataque se repite solo un segundo después."
+icono = SubResource("AtlasTexture_ihv4w")
+recarga = 5.0
+coste = 25.0
+accion = SubResource("Resource_phsk4")

@@ -5,13 +5,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3csko"]
 size = Vector2(10, 7)
 
-[node name="Taburete" type="StaticBody2D" unique_id=570278749]
+[node name="Taburete" type="StaticBody2D" unique_id=604292479]
 collision_mask = 0
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=95647413]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1236530904]
 position = Vector2(0, -8)
 texture = ExtResource("1_1t3k6")
 
-[node name="Colision" type="CollisionShape2D" parent="." unique_id=659446518]
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=331095149]
 position = Vector2(0, -3.5)
 shape = SubResource("RectangleShape2D_3csko")

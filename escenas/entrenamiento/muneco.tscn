@@ -1,59 +1,122 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/entrenamiento/muneco.gd" id="1_jlcke"]
-[ext_resource type="Shader" path="res://scripts/combate/destello.gdshader" id="2_sxu2v"]
-[ext_resource type="Texture2D" path="res://arte/entrenamiento/muneco.png" id="3_1nf2k"]
-[ext_resource type="Script" path="res://scripts/combate/vida.gd" id="4_b05xx"]
-[ext_resource type="Script" path="res://scripts/combate/zona_dano.gd" id="5_u0c62"]
-[ext_resource type="Texture2D" path="res://arte/entrenamiento/brizna.png" id="6_6h8ih"]
+[ext_resource type="Script" path="res://scripts/entrenamiento/muneco.gd" id="1_1nf2k"]
+[ext_resource type="Shader" path="res://scripts/combate/destello.gdshader" id="2_b05xx"]
+[ext_resource type="Texture2D" path="res://arte/entrenamiento/muneco.png" id="3_u0c62"]
+[ext_resource type="Script" path="res://scripts/combate/vida.gd" id="4_6h8ih"]
+[ext_resource type="Script" path="res://scripts/combate/zona_dano.gd" id="5_gvuxt"]
+[ext_resource type="Script" path="res://scripts/combate/mareo.gd" id="6_n1sxj"]
+[ext_resource type="Texture2D" path="res://arte/poderes/mareo.png" id="7_478y7"]
+[ext_resource type="Texture2D" path="res://arte/entrenamiento/brizna.png" id="8_ewoph"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gvuxt"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ca82h"]
 resource_local_to_scene = true
-shader = ExtResource("2_sxu2v")
+shader = ExtResource("2_b05xx")
 shader_parameter/color = null
 shader_parameter/cantidad = null
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1sxj"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_74pdl"]
 size = Vector2(12, 7)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_478y7"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yrgro"]
 size = Vector2(16, 16)
 
-[node name="Muneco" type="StaticBody2D" unique_id=492216480]
-collision_mask = 0
-script = ExtResource("1_jlcke")
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtn2v"]
+atlas = ExtResource("7_478y7")
+region = Rect2(0, 0, 20, 10)
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1303357536]
-material = SubResource("ShaderMaterial_gvuxt")
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4lw8"]
+atlas = ExtResource("7_478y7")
+region = Rect2(20, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8g2s"]
+atlas = ExtResource("7_478y7")
+region = Rect2(40, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tns6m"]
+atlas = ExtResource("7_478y7")
+region = Rect2(60, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgse7"]
+atlas = ExtResource("7_478y7")
+region = Rect2(80, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quc08"]
+atlas = ExtResource("7_478y7")
+region = Rect2(100, 0, 20, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1yc3t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtn2v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4lw8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d8g2s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tns6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgse7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_quc08")
+}],
+"loop": 1,
+"name": &"girar",
+"speed": 12.0
+}]
+
+[node name="Muneco" type="StaticBody2D" unique_id=695697711]
+collision_mask = 0
+script = ExtResource("1_1nf2k")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1817899652]
+material = SubResource("ShaderMaterial_ca82h")
 position = Vector2(0, -15)
-texture = ExtResource("3_1nf2k")
+texture = ExtResource("3_u0c62")
 hframes = 3
 
-[node name="Colision" type="CollisionShape2D" parent="." unique_id=165464084]
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=975868575]
 position = Vector2(0, -3.5)
-shape = SubResource("RectangleShape2D_n1sxj")
+shape = SubResource("RectangleShape2D_74pdl")
 
-[node name="Vida" type="Node" parent="." unique_id=536568104]
-script = ExtResource("4_b05xx")
+[node name="Vida" type="Node" parent="." unique_id=1037386061]
+script = ExtResource("4_6h8ih")
 maxima = 8
 
-[node name="ZonaDano" type="Area2D" parent="." unique_id=551157327 node_paths=PackedStringArray("vida") groups=["objetivos"]]
+[node name="ZonaDano" type="Area2D" parent="." unique_id=602550832 node_paths=PackedStringArray("vida") groups=["objetivos"]]
 collision_layer = 8
 collision_mask = 0
 monitoring = false
-script = ExtResource("5_u0c62")
+script = ExtResource("5_gvuxt")
 vida = NodePath("../Vida")
 
-[node name="Forma" type="CollisionShape2D" parent="ZonaDano" unique_id=501693979]
+[node name="Forma" type="CollisionShape2D" parent="ZonaDano" unique_id=84426589]
 position = Vector2(0, -9)
-shape = SubResource("RectangleShape2D_478y7")
+shape = SubResource("RectangleShape2D_yrgro")
 
-[node name="Briznas" type="CPUParticles2D" parent="." unique_id=266114940]
+[node name="Mareo" type="Node2D" parent="." unique_id=231071466 node_paths=PackedStringArray("vida")]
+z_index = 2
+position = Vector2(0, -32)
+script = ExtResource("6_n1sxj")
+vida = NodePath("../Vida")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Mareo" unique_id=713992830]
+sprite_frames = SubResource("SpriteFrames_1yc3t")
+animation = &"girar"
+autoplay = "girar"
+
+[node name="Briznas" type="CPUParticles2D" parent="." unique_id=59121586]
 z_index = 1
 position = Vector2(0, -14)
 emitting = false
 amount = 10
-texture = ExtResource("6_6h8ih")
+texture = ExtResource("8_ewoph")
 lifetime = 0.45
 one_shot = true
 explosiveness = 1.0

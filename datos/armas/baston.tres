@@ -11,9 +11,9 @@ etiquetas = Array[StringName]([&"empujar"])
 
 [sub_resource type="Resource" id="Resource_ue03n"]
 script = ExtResource("1_gqii8")
+recuperacion = 0.12
 golpe = SubResource("Resource_eo7nw")
 animacion = &"tajo"
-recuperacion = 0.12
 avance = 70.0
 radio = 15.0
 
@@ -24,10 +24,10 @@ etiquetas = Array[StringName]([&"empujar"])
 
 [sub_resource type="Resource" id="Resource_vm5lw"]
 script = ExtResource("1_gqii8")
-golpe = SubResource("Resource_ta6a5")
-animacion = &"reves"
 preparacion = 0.05
 recuperacion = 0.12
+golpe = SubResource("Resource_ta6a5")
+animacion = &"reves"
 avance = 70.0
 radio = 15.0
 
@@ -39,12 +39,12 @@ etiquetas = Array[StringName]([&"empujar"])
 
 [sub_resource type="Resource" id="Resource_7dh6q"]
 script = ExtResource("1_gqii8")
-golpe = SubResource("Resource_076st")
-animacion = &"giro"
-giro = true
 preparacion = 0.12
 activo = 0.16
 recuperacion = 0.22
+golpe = SubResource("Resource_076st")
+animacion = &"giro"
+giro = true
 avance = 40.0
 alcance = 0.0
 radio = 30.0

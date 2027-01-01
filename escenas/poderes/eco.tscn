@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/poderes/eco.gd" id="1_hqmh7"]
+[ext_resource type="Shader" path="res://scripts/combate/destello.gdshader" id="2_wjw5r"]
+[ext_resource type="PackedScene" path="res://escenas/jugador/golpe_cuerpo.tscn" id="3_pgjkq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uvyxu"]
+resource_local_to_scene = true
+shader = ExtResource("2_wjw5r")
+shader_parameter/color = Color(0.43529412, 0.8392157, 0.8117647, 1)
+shader_parameter/cantidad = 0.8
+
+[node name="Eco" type="Node2D" unique_id=433177227]
+script = ExtResource("1_hqmh7")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=476532755]
+material = SubResource("ShaderMaterial_uvyxu")
+position = Vector2(0, -15)
+
+[node name="GolpeCuerpo" parent="." unique_id=1861761065 instance=ExtResource("3_pgjkq")]
+position = Vector2(0, -8)

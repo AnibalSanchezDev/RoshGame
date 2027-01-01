@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Dios" format=3]
+
+[ext_resource type="Resource" path="res://datos/armas/baculo.tres" id="1_oefvo"]
+[ext_resource type="Script" path="res://scripts/poderes/poder.gd" id="2_kojsd"]
+[ext_resource type="Resource" path="res://datos/poderes/verbena.tres" id="3_3mr2f"]
+[ext_resource type="Resource" path="res://datos/poderes/recuerdo.tres" id="4_5ut33"]
+[ext_resource type="Script" path="res://scripts/dioses/dios.gd" id="5_nq016"]
+
+[resource]
+script = ExtResource("5_nq016")
+nombre = "Posfacio"
+color = Color(0.43529412, 0.8392157, 0.8117647, 1)
+arma = ExtResource("1_oefvo")
+poderes = Array[ExtResource("2_kojsd")]([ExtResource("3_3mr2f"), ExtResource("4_5ut33")])

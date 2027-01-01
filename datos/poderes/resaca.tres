@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Poder" format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/poderes/niebla.tscn" id="1_egdph"]
+[ext_resource type="Script" path="res://scripts/combate/golpe.gd" id="2_7gsix"]
+[ext_resource type="Script" path="res://scripts/acciones/accion_zona.gd" id="3_i0a0l"]
+[ext_resource type="Texture2D" path="res://arte/poderes/iconos.png" id="4_u4kp3"]
+[ext_resource type="Script" path="res://scripts/poderes/poder.gd" id="5_hh5hg"]
+
+[sub_resource type="Resource" id="Resource_vmgf7"]
+script = ExtResource("2_7gsix")
+dano = 0
+etiquetas = Array[StringName]([&"marear"])
+
+[sub_resource type="Resource" id="Resource_y8y47"]
+script = ExtResource("3_i0a0l")
+escena = ExtResource("1_egdph")
+golpe = SubResource("Resource_vmgf7")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s81op"]
+atlas = ExtResource("4_u4kp3")
+region = Rect2(16, 0, 16, 16)
+
+[resource]
+script = ExtResource("5_hh5hg")
+nombre = "Resaca"
+descripcion = "Una niebla marea a los enemigos, que se pegan entre ellos."
+icono = SubResource("AtlasTexture_s81op")
+recarga = 9.0
+coste = 35.0
+accion = SubResource("Resource_y8y47")

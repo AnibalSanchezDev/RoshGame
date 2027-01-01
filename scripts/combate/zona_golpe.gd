@@ -6,6 +6,11 @@ signal acertado(zona: ZonaDano)
 
 ## Desde dónde empuja. Si no se indica, desde el centro de esta zona.
 @export var origen: Node2D
+## La zona de daño de su propio dueño, para no golpearse a sí mismo.
+@export var ignorar: ZonaDano
+
+## De todo lo que detecta, a qué capas golpea. Cambia cuando alguien se marea.
+var capas := 0xFFFFFFFF
 
 var _golpe: Golpe
 var _ya_golpeadas: Array[ZonaDano] = []
@@ -30,7 +35,7 @@ func _physics_process(_delta: float) -> void:
 	var desde := origen.global_position if origen else global_position
 	for area in get_overlapping_areas():
 		var zona := area as ZonaDano
-		if zona == null or zona in _ya_golpeadas:
+		if zona == null or zona == ignorar or zona in _ya_golpeadas or not zona.collision_layer & capas:
 			continue
 		# Si lo ha esquivado no se apunta: le dará si sigue dentro al terminar.
 		if zona.recibir(_golpe, desde):

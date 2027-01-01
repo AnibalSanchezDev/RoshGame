@@ -2,7 +2,7 @@
 
 Rogue lite en pixel art visto desde arriba, hecho con **Godot 4.8** (versión normal, sin .NET).
 
-Lo decidido está en las [notas](notas/inicio.md). El piloto va por el primer paso: moverse, esquivar y atacar en una sala de pruebas.
+Lo decidido está en las [notas](notas/inicio.md). El piloto va por el segundo paso: moverse, esquivar, atacar y usar los poderes de Etilio y Posfacio en una sala de pruebas.
 
 ## Abrirlo
 
@@ -15,9 +15,13 @@ Lo decidido está en las [notas](notas/inicio.md). El piloto va por el primer pa
 | Moverse | WASD o flechas | Stick izquierdo o cruceta |
 | Atacar | J o clic izquierdo | X |
 | Esquivar | Espacio o K | A |
+| Primer poder | Q o U | Y |
+| Segundo poder | E o I | B |
 | Apuntar, en modo libre | Ratón | Stick derecho |
 
-Solo en la sala de pruebas: **1** cambia entre la jarra y el bastón, y **2** cambia la forma de apuntar.
+Solo en la sala de pruebas: **1** cambia de dios, **2** cambia la forma de apuntar y **3** saca un bastón para probar golpes de cerca.
+
+Los poderes gastan energía (la barra naranja), que se gana acertando con el arma, y además tardan un rato en recargarse.
 
 ## Ajustar cómo se siente
 
@@ -25,14 +29,24 @@ No hace falta tocar código: abre el archivo en Godot y cambia los valores en el
 
 - **Personaje:** `escenas/jugador/jugador.tscn`. Velocidad, distancia de la esquiva y tiempo sin recibir daño.
 - **Armas:** `datos/armas/`. Daño, empuje y duración de cada ataque. El vuelo de la jarra está en `escenas/armas/jarra.tscn`.
+- **Poderes:** `datos/poderes/`. Energía que gastan, recarga, duración y cuántos vecinos aparecen.
+- **Dioses:** `datos/dioses/`. Qué arma y qué dos poderes da cada uno.
 - **Estafermo:** `escenas/entrenamiento/estafermo.tscn`. Cuánto avisa antes de girar.
+
+## Cómo se crea un poder
+
+1. Duplica un archivo de `datos/poderes/` y cámbiale el nombre, el icono, el coste y la recarga.
+2. En **Accion**, elige qué hace: lanzar un proyectil, llamar vecinos, dejar una zona en el suelo o repetir lo último.
+3. Añádelo a un dios en `datos/dioses/`.
+
+Solo hace falta código nuevo, en `scripts/acciones/`, si el poder hace algo que todavía no existe.
 
 ## Carpetas
 
 | Carpeta | Qué hay |
 |---|---|
 | `arte/` | Dibujos en PNG |
-| `datos/` | Armas y, más adelante, poderes y dioses |
+| `datos/` | Armas, poderes y dioses |
 | `escenas/` | El jugador, las salas, los muebles y los muñecos |
 | `fuentes/` | Letra Silkscreen, con licencia libre OFL |
 | `notas/` | Decisiones e ideas |

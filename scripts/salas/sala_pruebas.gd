@@ -1,15 +1,15 @@
 extends Node2D
-## Sala para probar el movimiento y el combate.
+## Sala para probar el movimiento, el combate y los poderes.
 
-const ARMAS: Array[Arma] = [
-	preload("res://datos/armas/jarra.tres"),
-	preload("res://datos/armas/baston.tres"),
+const DIOSES: Array[Dios] = [
+	preload("res://datos/dioses/etilio.tres"),
+	preload("res://datos/dioses/posfacio.tres"),
 ]
+const BASTON: Arma = preload("res://datos/armas/baston.tres")
 const APUNTADOS := ["al más cercano", "con ratón o stick", "al frente"]
 
 @onready var fondo: Sprite2D = $Fondo
 @onready var jugador: Jugador = $Jugador
-@onready var gotas: HBoxContainer = $Interfaz/Vida
 
 var _inicio: Vector2
 
@@ -21,43 +21,33 @@ func _ready() -> void:
 	jugador.camara.limit_top = 0
 	jugador.camara.limit_right = int(medida.x)
 	jugador.camara.limit_bottom = int(medida.y)
-	jugador.vida.cambiada.connect(_pintar_vida)
 	jugador.caido.connect(_al_caer)
+	$Interfaz.seguir(jugador)
 	# Cada ayuda desaparece cuando ya se ha usado.
-	jugador.ha_atacado.connect($Interfaz/Ayuda/Atacar.hide)
-	jugador.ha_esquivado.connect($Interfaz/Ayuda/Esquivar.hide)
-	_pintar_vida(jugador.vida.actual, jugador.vida.maxima)
+	jugador.ha_atacado.connect($Pruebas/Ayuda/Atacar.hide)
+	jugador.ha_esquivado.connect($Pruebas/Ayuda/Esquivar.hide)
+	jugador.carga.usado.connect(func(_indice: int) -> void: $Pruebas/Ayuda/Poderes.hide())
 	_pintar_opciones()
 
 
-## Solo en esta sala: 1 cambia de arma y 2 cambia la forma de apuntar.
+## Solo en esta sala: 1 cambia de dios, 2 la forma de apuntar y 3 saca el bastón.
 func _unhandled_key_input(evento: InputEvent) -> void:
 	var tecla := evento as InputEventKey
 	if not tecla.pressed or tecla.echo:
 		return
 	match tecla.physical_keycode:
 		KEY_1:
-			jugador.arma = ARMAS[(ARMAS.find(jugador.arma) + 1) % ARMAS.size()]
+			jugador.dios = DIOSES[(DIOSES.find(jugador.dios) + 1) % DIOSES.size()]
 		KEY_2:
 			jugador.apuntado = ((jugador.apuntado + 1) % APUNTADOS.size()) as Jugador.Apuntado
+		KEY_3:
+			jugador.arma = jugador.dios.arma if jugador.arma == BASTON else BASTON
 	_pintar_opciones()
 
 
 func _pintar_opciones() -> void:
-	$Interfaz/Opciones/Arma.text = "1 Arma: " + jugador.arma.nombre
-	$Interfaz/Opciones/Apuntado.text = "2 Apunta " + APUNTADOS[jugador.apuntado]
-	$Interfaz/Opciones/Apuntado.visible = jugador.arma.ataques[0].proyectil != null
-
-
-func _process(_delta: float) -> void:
-	if jugador.position.distance_to(_inicio) > 30.0:
-		$Interfaz/Ayuda/Mover.hide()
-
-
-func _pintar_vida(actual: int, _maxima: int) -> void:
-	for i in gotas.get_child_count():
-		var textura: AtlasTexture = gotas.get_child(i).texture
-		textura.region.position.x = 0.0 if i < actual else 9.0
+	$Pruebas/Opciones/Dios.text = "1 %s: %s" % [jugador.dios.nombre, jugador.arma.nombre]
+	$Pruebas/Opciones/Apuntado.text = "2 Apunta " + APUNTADOS[jugador.apuntado]
 
 
 func _al_caer() -> void:
