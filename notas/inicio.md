@@ -38,6 +38,12 @@ Aquí se apunta lo que se va decidiendo del juego. Esta es la nota de entrada: t
 | 30 | [Ataque, esquiva y dos poderes](decisiones/0030-acciones-del-jugador.md) | Decidida |
 | 31 | [Cómo se recargan los poderes](decisiones/0031-recarga-de-los-poderes.md) | Decidida |
 | 32 | [Los objetos sin nombre funcionan](decisiones/0032-objetos-sin-nombre.md) | Decidida |
+| 34 | [La demo transcurre en las calles del pueblo](decisiones/0034-zona-de-la-demo.md) | Decidida |
+| 35 | [Los enemigos son vecinos sin memoria](decisiones/0035-enemigos.md) | Decidida |
+| 36 | [Armas iniciales de la demo](decisiones/0036-armas-iniciales.md) | Decidida |
+| 37 | [El arma se cambia en eventos, después de la demo](decisiones/0037-cambio-de-arma.md) | Decidida |
+| 38 | [Cada mejora tira hacia un estilo](decisiones/0038-mejoras-que-cambian-el-estilo.md) | Decidida |
+| 39 | [Los dioses son clientes de la taberna](decisiones/0039-dioses-en-la-taberna.md) | Decidida |
 
 ## Ideas en desarrollo
 

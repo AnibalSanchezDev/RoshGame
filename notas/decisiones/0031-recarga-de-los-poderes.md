@@ -15,7 +15,7 @@ Sin concretar.
 
 ## Qué implica
 
-- Falta confirmar cómo encajan las dos cosas: si un poder necesita a la vez estar recuperado y tener energía, o si basta con una.
+- Lectura de Claude, por confirmar: hacen falta las dos cosas. Cada poder se recarga con el tiempo y además gasta energía, que se gana golpeando.
 
 ## Relacionado
 
