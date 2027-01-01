@@ -13,6 +13,7 @@
 [resource]
 script = ExtResource("5_aq7l7")
 nombre = "Etilio"
+lema = "Lanza, marea y que pelee la fiesta"
 color = Color(0.9098039, 0.5882353, 0.2901961, 1)
 arma = ExtResource("1_8grgf")
 poderes = Array[ExtResource("2_ux4nh")]([ExtResource("3_f3bkm"), ExtResource("4_t0lpm")])

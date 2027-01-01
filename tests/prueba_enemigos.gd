@@ -12,6 +12,9 @@ var pj: Jugador
 
 
 func _initialize() -> void:
+	# Sin las mejoras de la partida guardada de verdad.
+	Progreso.ruta = "user://sin_progreso.cfg"
+	Progreso.cargar()
 	_probar()
 
 
@@ -182,6 +185,8 @@ func _probar_jefe() -> void:
 
 
 func _probar_campo() -> void:
+	# Otro mapa, para que la victoria de antes no cierre la partida a mitad.
+	partida.mapa = Mapa.generar(partida.zona, 1)
 	await _vaciar(Vector2(330, 204))
 	plaza.campo.encender()
 	plaza.campo.tirar(true, 0.5)

@@ -1,0 +1,41 @@
+{
+ "tabernera": {
+  "cuadro": [
+   64,
+   48
+  ],
+  "pies": [
+   32,
+   45
+  ],
+  "animaciones": [
+   {
+    "nombre": "quieto",
+    "archivo": "tiras/tabernera_quieto.png",
+    "fila": 0,
+    "cuadros": 16,
+    "ms": 120,
+    "fps": 8.3,
+    "bucle": true
+   },
+   {
+    "nombre": "hablar",
+    "archivo": "tiras/tabernera_hablar.png",
+    "fila": 1,
+    "cuadros": 16,
+    "ms": 95,
+    "fps": 10.5,
+    "bucle": true
+   },
+   {
+    "nombre": "vender",
+    "archivo": "tiras/tabernera_vender.png",
+    "fila": 2,
+    "cuadros": 24,
+    "ms": 75,
+    "fps": 13.3,
+    "bucle": false
+   }
+  ]
+ }
+}

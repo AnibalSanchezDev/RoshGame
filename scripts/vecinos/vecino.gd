@@ -15,6 +15,8 @@ extends CharacterBody2D
 var quien: Node2D
 var golpe: Golpe
 var se_va := false
+## La acción que lo ha llamado.
+var accion: Accion
 var golpe_al_irse: Golpe
 var estallido: PackedScene
 ## Da vueltas alrededor del jugador y le para los golpes.

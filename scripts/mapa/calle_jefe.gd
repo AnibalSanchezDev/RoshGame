@@ -30,7 +30,8 @@ func _empezar() -> void:
 func _mandar_ayuda() -> void:
 	var sitios := _sitios_lejanos()
 	for i in maxi(ayudantes - (enemigos().size() - 1), 0):
-		sacar(ayudante, sitios[i])
+		# Sin monedas: si no, convendría alargar la pelea.
+		sacar(ayudante, sitios[i]).monedas = 0
 
 
 func _al_despertar(quien: Enemigo) -> void:

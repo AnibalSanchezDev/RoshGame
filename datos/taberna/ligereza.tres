@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MejoraTaberna" format=3]
+
+[ext_resource type="Texture2D" path="res://arte/taberna/iconos.png" id="1_rwxeu"]
+[ext_resource type="Script" path="res://scripts/taberna/mejora_taberna.gd" id="2_vrror"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jprk8"]
+atlas = ExtResource("1_rwxeu")
+region = Rect2(64, 0, 16, 16)
+
+[resource]
+script = ExtResource("2_vrror")
+id = "ligereza"
+nombre = "Ligereza"
+descripcion = "Andas un poco más rápido."
+icono = SubResource("AtlasTexture_jprk8")
+que = 2
+por_nivel = 0.04
+precios = Array[int]([15, 35, 60])

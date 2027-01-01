@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/taberna/moneda.gd" id="1_u7wbm"]
+[ext_resource type="Texture2D" path="res://arte/taberna/moneda.png" id="2_dbshb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k26ef"]
+atlas = ExtResource("2_dbshb")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_okltn"]
+atlas = ExtResource("2_dbshb")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8rlq"]
+atlas = ExtResource("2_dbshb")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m00wm"]
+atlas = ExtResource("2_dbshb")
+region = Rect2(36, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wuh60"]
+atlas = ExtResource("2_dbshb")
+region = Rect2(48, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3idcf"]
+atlas = ExtResource("2_dbshb")
+region = Rect2(60, 0, 12, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yxfqv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k26ef")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_okltn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s8rlq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m00wm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wuh60")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3idcf")
+}],
+"loop": 1,
+"name": &"girar",
+"speed": 12.0
+}]
+
+[node name="Moneda" type="Node2D" unique_id=1601263360]
+script = ExtResource("1_u7wbm")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=332991131]
+z_index = 51
+position = Vector2(0, -4)
+sprite_frames = SubResource("SpriteFrames_yxfqv")
+animation = &"girar"
+autoplay = "girar"

@@ -5,6 +5,8 @@ extends Sala
 signal calle_cambiada(calle: Calle)
 
 const FUNDIDO := 0.16
+## Lo que se deja hablar al pregonero antes de acabar.
+const TRAS_EL_JEFE := 6.0
 ## Vida que se recupera al dejar una calle tranquila.
 const CURA := 1
 
@@ -15,12 +17,18 @@ const CURA := 1
 @onready var minimapa: Minimapa = $Pruebas/Minimapa
 @onready var barra_jefe: BarraJefe = $Pruebas/BarraJefe
 @onready var aviso: Label = $Pruebas/Aviso
-@onready var panel: PanelMejoras = $PanelMejoras
+@onready var panel: PanelOpciones = $PanelOpciones
+@onready var resumen: Resumen = $Resumen
 @onready var telon: ColorRect = $Telon/Color
 
 var mapa: Mapa
 var calle: Calle
 var cambiando := false
+## Las ganadas en esta partida.
+var monedas := 0:
+	set(valor):
+		monedas = valor
+		$Interfaz.monedas = valor
 
 var _fijos: Array[Node] = []
 var _tween_aviso: Tween
@@ -42,11 +50,13 @@ func _unhandled_key_input(evento: InputEvent) -> void:
 		KEY_5:
 			_cambiar(mapa.jefe, mapa.jefe.puertas[0])
 		KEY_6:
-			_volver_a_empezar()
+			jugador.revivir(_inicio)
+			nueva()
 
 
 func nueva() -> void:
 	jugador.recibir_dones()
+	monedas = 0
 	mapa = Mapa.generar(zona, semilla if semilla else randi())
 	minimapa.mapa = mapa
 	_entrar(mapa.casillas[Vector2i.ZERO], Vector2i.ZERO)
@@ -55,6 +65,8 @@ func nueva() -> void:
 
 ## Pone la calle de esa casilla, con el jugador en la puerta por la que llega.
 func _entrar(casilla: Mapa.Casilla, por: Vector2i) -> void:
+	if is_instance_valid(calle):
+		calle.recoger_monedas()
 	for hijo in get_children():
 		if not hijo in _fijos:
 			# Fuera ya, para que la calle nueva no se mezcle con la vieja.
@@ -74,6 +86,7 @@ func _entrar(casilla: Mapa.Casilla, por: Vector2i) -> void:
 	calle.limpiada.connect(_al_limpiar)
 	calle.aviso.connect(avisar)
 	calle.jefe_presentado.connect(_presentar_jefe)
+	calle.moneda_cogida.connect(func() -> void: monedas += 1)
 	calle.oferta_abierta.connect(_abrir_oferta)
 	add_child(calle)
 	casilla.visitada = true
@@ -108,6 +121,10 @@ func _al_limpiar() -> void:
 	minimapa.queue_redraw()
 	if calle.casilla == mapa.jefe:
 		barra_jefe.hide()
+		var jugada := mapa
+		await get_tree().create_timer(TRAS_EL_JEFE, false).timeout
+		if jugada == mapa and jugador.estado != Jugador.Estado.CAIDO:
+			_terminar(true)
 
 
 func _presentar_jefe(jefe: Pregonero) -> void:
@@ -125,10 +142,15 @@ func _abrir_oferta(evento: Evento) -> void:
 	if jugador.vida.actual <= evento.coste_vida:
 		avisar("No te queda vida para pagar")
 		return
-	var elegida: Mejora = await panel.ofrecer(evento, casilla.oferta)
+	var tarjetas: Array[Dictionary] = []
+	for mejora in casilla.oferta:
+		tarjetas.append({icono = mejora.icono, encima = mejora.poder.nombre, nombre = mejora.nombre,
+			texto = mejora.descripcion, debajo = mejora.estilo})
+	var indice := await panel.ofrecer(evento.nombre, evento.texto, tarjetas)
 	jugador.olvidar_botones()
-	if elegida == null:
+	if indice < 0:
 		return
+	var elegida := casilla.oferta[indice]
 	if evento.coste_vida > 0:
 		jugador.vida.pagar(evento.coste_vida)
 	jugador.mejorar(elegida)
@@ -138,14 +160,15 @@ func _abrir_oferta(evento: Evento) -> void:
 
 
 func _al_caer() -> void:
-	avisar("Te has quedado sin fuerzas", 2.0)
-	super()
+	await get_tree().create_timer(1.2, false).timeout
+	_terminar(false)
 
 
-## Al caer se pierde el mapa y se empieza otro.
-func _volver_a_empezar() -> void:
-	jugador.revivir(_inicio)
-	nueva()
+## Cobra antes de enseñar el resumen, por si se cierra el juego ahí.
+func _terminar(victoria: bool) -> void:
+	calle.recoger_monedas()
+	await resumen.ensenar(victoria, monedas, Progreso.cobrar(monedas, victoria))
+	ir_a(otra_sala)
 
 
 func avisar(texto: String, segundos := 1.6) -> void:

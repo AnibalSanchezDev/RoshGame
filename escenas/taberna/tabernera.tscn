@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/taberna/parroquiano.gd" id="1_cqfh3"]
+[ext_resource type="SpriteFrames" path="res://arte/taberna/tabernera.tres" id="2_7jbla"]
+[ext_resource type="Texture2D" path="res://arte/taberna/barra.png" id="3_icdeq"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/atencion.tscn" id="4_8ncmf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tg3jo"]
+size = Vector2(112, 24)
+
+[node name="Tabernera" type="StaticBody2D" unique_id=987705209]
+collision_mask = 0
+script = ExtResource("1_cqfh3")
+frase = "No sé tu nombre, pero sé lo que bebes."
+gestos = Array[StringName]([&"vender"])
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1879982546]
+sprite_frames = ExtResource("2_7jbla")
+animation = &"quieto"
+offset = Vector2(0, -21)
+
+[node name="Barra" type="Sprite2D" parent="." unique_id=335826145]
+position = Vector2(-56, -17)
+texture = ExtResource("3_icdeq")
+centered = false
+
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=174021451]
+position = Vector2(0, 9)
+shape = SubResource("RectangleShape2D_tg3jo")
+
+[node name="Atencion" parent="." unique_id=2124374431 instance=ExtResource("4_8ncmf")]
+position = Vector2(0, 24)
+texto = "Comprar"
+radio = 40.0

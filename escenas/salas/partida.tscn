@@ -1,28 +1,29 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/mapa/partida.gd" id="1_fljng"]
-[ext_resource type="Resource" path="res://datos/zonas/calles_del_pueblo.tres" id="2_qoihs"]
-[ext_resource type="PackedScene" path="res://escenas/jugador/jugador.tscn" id="3_8h4i5"]
-[ext_resource type="PackedScene" path="res://escenas/interfaz/interfaz.tscn" id="4_b0xin"]
-[ext_resource type="FontFile" path="res://fuentes/silkscreen.woff2" id="5_8fc1i"]
-[ext_resource type="Script" path="res://scripts/interfaz/barra_jefe.gd" id="6_fugii"]
-[ext_resource type="Script" path="res://scripts/interfaz/minimapa.gd" id="7_n6vi5"]
-[ext_resource type="PackedScene" path="res://escenas/interfaz/panel_mejoras.tscn" id="8_l5qr3"]
+[ext_resource type="Script" path="res://scripts/mapa/partida.gd" id="1_qoihs"]
+[ext_resource type="Resource" path="res://datos/zonas/calles_del_pueblo.tres" id="2_8h4i5"]
+[ext_resource type="PackedScene" path="res://escenas/jugador/jugador.tscn" id="3_b0xin"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/interfaz.tscn" id="4_8fc1i"]
+[ext_resource type="FontFile" path="res://fuentes/silkscreen.woff2" id="5_fugii"]
+[ext_resource type="Script" path="res://scripts/interfaz/barra_jefe.gd" id="6_n6vi5"]
+[ext_resource type="Script" path="res://scripts/interfaz/minimapa.gd" id="7_l5qr3"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/panel_opciones.tscn" id="8_2j7m2"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/resumen.tscn" id="9_1vftg"]
 
-[node name="Partida" type="Node2D" unique_id=728706651]
+[node name="Partida" type="Node2D" unique_id=87727812]
 y_sort_enabled = true
-script = ExtResource("1_fljng")
-zona = ExtResource("2_qoihs")
-otra_sala = "res://escenas/salas/sala_pruebas.tscn"
+script = ExtResource("1_qoihs")
+zona = ExtResource("2_8h4i5")
+otra_sala = "res://escenas/salas/taberna.tscn"
 
-[node name="Jugador" parent="." unique_id=305848985 instance=ExtResource("3_8h4i5")]
+[node name="Jugador" parent="." unique_id=305848985 instance=ExtResource("3_b0xin")]
 position = Vector2(200, 175)
 
-[node name="Interfaz" parent="." unique_id=645585635 instance=ExtResource("4_b0xin")]
+[node name="Interfaz" parent="." unique_id=294530666 instance=ExtResource("4_8fc1i")]
 
-[node name="Pruebas" type="CanvasLayer" parent="." unique_id=110617455]
+[node name="Pruebas" type="CanvasLayer" parent="." unique_id=935152549]
 
-[node name="Opciones" type="VBoxContainer" parent="Pruebas" unique_id=1468779736]
+[node name="Opciones" type="VBoxContainer" parent="Pruebas" unique_id=632345065]
 modulate = Color(1, 1, 1, 0.6)
 anchors_preset = 3
 anchor_left = 1.0
@@ -37,9 +38,9 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_constants/separation = -2
 
-[node name="Dios" type="Label" parent="Pruebas/Opciones" unique_id=1365639560]
+[node name="Dios" type="Label" parent="Pruebas/Opciones" unique_id=1861201747]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("5_8fc1i")
+theme_override_fonts/font = ExtResource("5_fugii")
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
@@ -47,9 +48,9 @@ theme_override_constants/outline_size = 2
 text = "Dios"
 horizontal_alignment = 2
 
-[node name="Apuntado" type="Label" parent="Pruebas/Opciones" unique_id=1660632373]
+[node name="Apuntado" type="Label" parent="Pruebas/Opciones" unique_id=161468819]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("5_8fc1i")
+theme_override_fonts/font = ExtResource("5_fugii")
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
@@ -57,25 +58,25 @@ theme_override_constants/outline_size = 2
 text = "Apuntado"
 horizontal_alignment = 2
 
-[node name="Otra" type="Label" parent="Pruebas/Opciones" unique_id=1349301262]
+[node name="Otra" type="Label" parent="Pruebas/Opciones" unique_id=2116032595]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("5_8fc1i")
+theme_override_fonts/font = ExtResource("5_fugii")
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
 theme_override_constants/outline_size = 2
-text = "4 Salir  5 Jefe  6 Otro mapa"
+text = "4 Taberna  5 Jefe  6 Otro mapa"
 horizontal_alignment = 2
 
-[node name="BarraJefe" type="ColorRect" parent="Pruebas" unique_id=951562636]
+[node name="BarraJefe" type="ColorRect" parent="Pruebas" unique_id=322456440]
 offset_left = 90.0
 offset_top = 18.0
 offset_right = 230.0
 offset_bottom = 24.0
 color = Color(0.05882353, 0.05490196, 0.13333334, 1)
-script = ExtResource("6_fugii")
+script = ExtResource("6_n6vi5")
 
-[node name="Fondo" type="ColorRect" parent="Pruebas/BarraJefe" unique_id=1260917409]
+[node name="Fondo" type="ColorRect" parent="Pruebas/BarraJefe" unique_id=1057843030]
 layout_mode = 0
 offset_left = 1.0
 offset_top = 1.0
@@ -83,7 +84,7 @@ offset_right = 139.0
 offset_bottom = 5.0
 color = Color(0.17254902, 0.20392157, 0.34509805, 1)
 
-[node name="Lleno" type="ColorRect" parent="Pruebas/BarraJefe" unique_id=1651947933]
+[node name="Lleno" type="ColorRect" parent="Pruebas/BarraJefe" unique_id=1260006397]
 layout_mode = 0
 offset_left = 1.0
 offset_top = 1.0
@@ -91,12 +92,12 @@ offset_right = 139.0
 offset_bottom = 5.0
 color = Color(0.98039216, 0.09411765, 0.27450982, 1)
 
-[node name="Nombre" type="Label" parent="Pruebas/BarraJefe" unique_id=690302524]
+[node name="Nombre" type="Label" parent="Pruebas/BarraJefe" unique_id=2103163065]
 layout_mode = 0
 offset_top = -12.0
 offset_right = 140.0
 offset_bottom = 11.0
-theme_override_fonts/font = ExtResource("5_8fc1i")
+theme_override_fonts/font = ExtResource("5_fugii")
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
@@ -104,7 +105,7 @@ theme_override_constants/outline_size = 2
 text = "El pregonero"
 horizontal_alignment = 1
 
-[node name="Minimapa" type="Control" parent="Pruebas" unique_id=1213188118]
+[node name="Minimapa" type="Control" parent="Pruebas" unique_id=1756289738]
 modulate = Color(1, 1, 1, 0.9)
 layout_mode = 3
 anchors_preset = 0
@@ -113,13 +114,13 @@ offset_top = 7.0
 offset_right = 314.0
 offset_bottom = 47.0
 mouse_filter = 2
-script = ExtResource("7_n6vi5")
+script = ExtResource("7_l5qr3")
 
-[node name="Aviso" type="Label" parent="Pruebas" unique_id=1474987221]
+[node name="Aviso" type="Label" parent="Pruebas" unique_id=1477247041]
 offset_top = 46.0
 offset_right = 320.0
 offset_bottom = 69.0
-theme_override_fonts/font = ExtResource("5_8fc1i")
+theme_override_fonts/font = ExtResource("5_fugii")
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
@@ -127,12 +128,14 @@ theme_override_constants/outline_size = 2
 text = "Aviso"
 horizontal_alignment = 1
 
-[node name="PanelMejoras" parent="." unique_id=707684724 instance=ExtResource("8_l5qr3")]
+[node name="PanelOpciones" parent="." unique_id=510110606 instance=ExtResource("8_2j7m2")]
 
-[node name="Telon" type="CanvasLayer" parent="." unique_id=85232870]
+[node name="Resumen" parent="." unique_id=77859162 instance=ExtResource("9_1vftg")]
+
+[node name="Telon" type="CanvasLayer" parent="." unique_id=280642784]
 layer = 10
 
-[node name="Color" type="ColorRect" parent="Telon" unique_id=1952575939]
+[node name="Color" type="ColorRect" parent="Telon" unique_id=438856477]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0

@@ -8,9 +8,11 @@ signal limpiada
 signal salida(puerta: Puerta)
 signal aviso(texto: String, segundos: float)
 signal jefe_presentado(jefe: Pregonero)
+signal moneda_cogida
 signal oferta_abierta(evento: Evento)
 
 const ENTRE_TANDAS := 1.0
+const MONEDA := preload("res://escenas/taberna/moneda.tscn")
 
 @onready var fondo: Sprite2D = $Fondo
 
@@ -56,6 +58,7 @@ func enemigos() -> Array[Enemigo]:
 func sacar(escena: PackedScene, sitio: Vector2) -> Enemigo:
 	var nuevo: Enemigo = escena.instantiate()
 	nuevo.position = sitio
+	nuevo.despertado.connect(_soltar_monedas)
 	nuevo.despertado.connect(_al_despertar)
 	add_child(nuevo)
 	return nuevo
@@ -112,6 +115,23 @@ func _terminar() -> void:
 	quitar_ataques()
 	_poner_puertas(Puerta.Estado.ABIERTA)
 	limpiada.emit()
+
+
+func _soltar_monedas(quien: Enemigo) -> void:
+	for i in quien.monedas:
+		var moneda: Moneda = MONEDA.instantiate()
+		moneda.position = quien.position
+		moneda.jugador = jugador
+		moneda.cogida.connect(moneda_cogida.emit)
+		add_child.call_deferred(moneda)
+
+
+## Al irse, las que aún estaban en el aire también cuentan.
+func recoger_monedas() -> void:
+	for hijo in get_children():
+		if hijo is Moneda and not hijo.is_queued_for_deletion():
+			moneda_cogida.emit()
+			hijo.free()
 
 
 func quitar_ataques() -> void:

@@ -14,6 +14,7 @@ var invulnerable := false
 ## Si devuelve true, alguien ha parado el golpe y no llega a doler.
 var parar_golpe := Callable()
 @onready var actual := maxima
+var _ampliada := 0
 
 
 ## Devuelve false si el golpe no ha tenido efecto.
@@ -29,6 +30,13 @@ func recibir(golpe: Golpe, direccion: Vector2) -> bool:
 	if actual == 0:
 		agotada.emit()
 	return true
+
+
+## Suma vida máxima a la normal y la llena.
+func ampliar(cuanto: int) -> void:
+	maxima += cuanto - _ampliada
+	_ampliada = cuanto
+	llenar()
 
 
 func llenar() -> void:

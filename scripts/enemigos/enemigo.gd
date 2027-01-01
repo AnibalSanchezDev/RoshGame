@@ -8,6 +8,8 @@ signal despertado(enemigo: Enemigo)
 @export var velocidad := 50.0
 ## Cuánto le aparta un golpe. Con 0 no se mueve.
 @export var peso_empuje := 1.0
+## Las que suelta al despertar.
+@export var monedas := 2
 ## Los jefes no se marean con Resaca.
 @export var resiste_mareo := false
 ## Cuánto se ilumina al recibir un golpe. En uno grande, menos.

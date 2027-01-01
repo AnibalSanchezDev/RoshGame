@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/interfaz/tarjeta_mejora.gd" id="1_77x55"]
-[ext_resource type="FontFile" path="res://fuentes/silkscreen.woff2" id="2_husx6"]
+[ext_resource type="Script" path="res://scripts/interfaz/tarjeta.gd" id="1_adugl"]
+[ext_resource type="FontFile" path="res://fuentes/silkscreen.woff2" id="2_6qsn2"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85cr6"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8j6gh"]
 bg_color = Color(0.08627451, 0.101960786, 0.20392157, 1)
 border_width_left = 1
 border_width_top = 1
@@ -12,7 +12,7 @@ border_width_bottom = 1
 border_color = Color(0.31764707, 0.36862746, 0.53333336, 1)
 anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lo2ou"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m60td"]
 bg_color = Color(0.08627451, 0.101960786, 0.20392157, 1)
 border_width_left = 2
 border_width_top = 2
@@ -21,16 +21,16 @@ border_width_bottom = 2
 border_color = Color(1, 0.8862745, 0.627451, 1)
 anti_aliasing = false
 
-[node name="TarjetaMejora" type="Panel" unique_id=1241002516]
-custom_minimum_size = Vector2(98, 112)
+[node name="Tarjeta" type="Panel" unique_id=418007133]
+custom_minimum_size = Vector2(98, 126)
 offset_right = 98.0
-offset_bottom = 112.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_85cr6")
-script = ExtResource("1_77x55")
-normal = SubResource("StyleBoxFlat_85cr6")
-resaltada = SubResource("StyleBoxFlat_lo2ou")
+offset_bottom = 126.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8j6gh")
+script = ExtResource("1_adugl")
+normal = SubResource("StyleBoxFlat_8j6gh")
+resaltada = SubResource("StyleBoxFlat_m60td")
 
-[node name="Icono" type="TextureRect" parent="." unique_id=1354408016]
+[node name="Icono" type="TextureRect" parent="." unique_id=2490774]
 layout_mode = 0
 offset_left = 33.0
 offset_top = 6.0
@@ -39,14 +39,14 @@ offset_bottom = 38.0
 mouse_filter = 2
 expand_mode = 1
 
-[node name="Poder" type="Label" parent="." unique_id=1305975282]
+[node name="Encima" type="Label" parent="." unique_id=66180812]
 layout_mode = 0
 offset_left = 3.0
 offset_top = 40.0
 offset_right = 95.0
 offset_bottom = 63.0
 theme_override_constants/line_spacing = -2
-theme_override_fonts/font = ExtResource("2_husx6")
+theme_override_fonts/font = ExtResource("2_6qsn2")
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.6039216, 0.6509804, 0.7764706, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
@@ -54,14 +54,14 @@ theme_override_constants/outline_size = 2
 text = "Poder"
 horizontal_alignment = 1
 
-[node name="Nombre" type="Label" parent="." unique_id=607138697]
+[node name="Nombre" type="Label" parent="." unique_id=313993561]
 layout_mode = 0
 offset_left = 3.0
 offset_top = 50.0
 offset_right = 95.0
 offset_bottom = 73.0
 theme_override_constants/line_spacing = -2
-theme_override_fonts/font = ExtResource("2_husx6")
+theme_override_fonts/font = ExtResource("2_6qsn2")
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(1, 0.8862745, 0.627451, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
@@ -69,14 +69,14 @@ theme_override_constants/outline_size = 2
 text = "Nombre"
 horizontal_alignment = 1
 
-[node name="Descripcion" type="Label" parent="." unique_id=6394648]
+[node name="Texto" type="Label" parent="." unique_id=2002227340]
 layout_mode = 0
 offset_left = 3.0
-offset_top = 62.0
+offset_top = 63.0
 offset_right = 95.0
-offset_bottom = 100.0
+offset_bottom = 111.0
 theme_override_constants/line_spacing = -2
-theme_override_fonts/font = ExtResource("2_husx6")
+theme_override_fonts/font = ExtResource("2_6qsn2")
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
@@ -85,14 +85,14 @@ text = "Descripción"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Estilo" type="Label" parent="." unique_id=470897032]
+[node name="Debajo" type="Label" parent="." unique_id=1232835589]
 layout_mode = 0
 offset_left = 3.0
-offset_top = 100.0
+offset_top = 113.0
 offset_right = 95.0
-offset_bottom = 123.0
+offset_bottom = 136.0
 theme_override_constants/line_spacing = -2
-theme_override_fonts/font = ExtResource("2_husx6")
+theme_override_fonts/font = ExtResource("2_6qsn2")
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.43529412, 0.8392157, 0.8117647, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
