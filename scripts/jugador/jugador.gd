@@ -45,6 +45,8 @@ const PODER_DURACION := 0.2
 var estado := Estado.LIBRE
 ## Hacia dónde mira, en una de las ocho direcciones.
 var frente := Vector2.DOWN
+## Lo arrastra algo de fuera, como el campo rojo.
+var corriente := Vector2.ZERO
 ## Lo último que ha lanzado, para el poder Recuerdo.
 var ultimo: Repeticion
 
@@ -121,7 +123,11 @@ func _physics_process(delta: float) -> void:
 			velocity = Vector2.ZERO
 
 	vida.invulnerable = estado == Estado.ESQUIVANDO or _inmune > 0.0
+	# La esquiva se libra de la corriente.
+	var arrastre := Vector2.ZERO if estado in [Estado.ESQUIVANDO, Estado.CAIDO] else corriente
+	velocity += arrastre
 	move_and_slide()
+	velocity -= arrastre
 	_pintar(delta)
 
 
@@ -365,7 +371,7 @@ func _pintar(delta: float) -> void:
 
 	match estado:
 		Estado.LIBRE:
-			sprite.play(("andar_" if velocity != Vector2.ZERO else "quieto_") + hacia)
+			sprite.play(("andar_" if _direccion_pulsada() != Vector2.ZERO else "quieto_") + hacia)
 		Estado.ATACANDO, Estado.PODER, Estado.ESQUIVANDO:
 			sprite.animation = "andar_" + hacia
 			sprite.pause()

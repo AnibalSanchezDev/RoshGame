@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemigos/farolero.gd" id="1_nncp2"]
+[ext_resource type="Script" path="res://scripts/combate/golpe.gd" id="2_713a3"]
+[ext_resource type="PackedScene" path="res://escenas/enemigos/farolillo.tscn" id="3_u8qnn"]
+[ext_resource type="Shader" path="res://scripts/combate/destello.gdshader" id="4_fwssn"]
+[ext_resource type="SpriteFrames" path="res://arte/enemigos/animaciones/farolero.tres" id="5_2vlg8"]
+[ext_resource type="Script" path="res://scripts/combate/vida.gd" id="6_x2f4d"]
+[ext_resource type="Script" path="res://scripts/combate/zona_dano.gd" id="7_ru5vn"]
+[ext_resource type="Script" path="res://scripts/combate/mareo.gd" id="8_56huc"]
+[ext_resource type="Texture2D" path="res://arte/poderes/mareo.png" id="9_8npdd"]
+
+[sub_resource type="Resource" id="Resource_vur4g"]
+script = ExtResource("2_713a3")
+empuje = 60.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vms8f"]
+resource_local_to_scene = true
+shader = ExtResource("4_fwssn")
+shader_parameter/color = null
+shader_parameter/cantidad = null
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f28ve"]
+radius = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3fdhy"]
+size = Vector2(14, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50kof"]
+atlas = ExtResource("9_8npdd")
+region = Rect2(0, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rgoq"]
+atlas = ExtResource("9_8npdd")
+region = Rect2(20, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubhhb"]
+atlas = ExtResource("9_8npdd")
+region = Rect2(40, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7l47h"]
+atlas = ExtResource("9_8npdd")
+region = Rect2(60, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bg5ws"]
+atlas = ExtResource("9_8npdd")
+region = Rect2(80, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gwm0x"]
+atlas = ExtResource("9_8npdd")
+region = Rect2(100, 0, 20, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_57sxv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_50kof")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rgoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ubhhb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7l47h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bg5ws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gwm0x")
+}],
+"loop": 1,
+"name": &"girar",
+"speed": 12.0
+}]
+
+[node name="Farolero" type="CharacterBody2D" unique_id=1594989677 groups=["enemigos"]]
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("1_nncp2")
+golpe = SubResource("Resource_vur4g")
+farolillo = ExtResource("3_u8qnn")
+velocidad = 46.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=844181837]
+material = SubResource("ShaderMaterial_vms8f")
+sprite_frames = ExtResource("5_2vlg8")
+animation = &"quieto"
+offset = Vector2(0, -21)
+
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=417282386]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_f28ve")
+
+[node name="Vida" type="Node" parent="." unique_id=483368818]
+script = ExtResource("6_x2f4d")
+maxima = 4
+
+[node name="ZonaDano" type="Area2D" parent="." unique_id=994199115 node_paths=PackedStringArray("vida") groups=["objetivos"]]
+position = Vector2(0, -11)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("7_ru5vn")
+vida = NodePath("../Vida")
+
+[node name="Forma" type="CollisionShape2D" parent="ZonaDano" unique_id=158815462]
+shape = SubResource("RectangleShape2D_3fdhy")
+
+[node name="Mareo" type="Node2D" parent="." unique_id=1525937440 node_paths=PackedStringArray("vida")]
+z_index = 2
+position = Vector2(0, -44)
+script = ExtResource("8_56huc")
+vida = NodePath("../Vida")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Mareo" unique_id=111668941]
+sprite_frames = SubResource("SpriteFrames_57sxv")
+animation = &"girar"
+autoplay = "girar"

@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemigos/tamborilera.gd" id="1_cua0s"]
+[ext_resource type="Shader" path="res://scripts/combate/destello.gdshader" id="2_frtet"]
+[ext_resource type="SpriteFrames" path="res://arte/enemigos/animaciones/tamborilera.tres" id="3_ou4l8"]
+[ext_resource type="Script" path="res://scripts/combate/vida.gd" id="4_ynace"]
+[ext_resource type="Script" path="res://scripts/combate/zona_dano.gd" id="5_7wyqp"]
+[ext_resource type="Script" path="res://scripts/combate/mareo.gd" id="6_dfyyq"]
+[ext_resource type="Texture2D" path="res://arte/poderes/mareo.png" id="7_yt1sy"]
+[ext_resource type="SpriteFrames" path="res://arte/enemigos/animaciones/anillo_ritmo.tres" id="8_tsqth"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4qn5"]
+resource_local_to_scene = true
+shader = ExtResource("2_frtet")
+shader_parameter/color = null
+shader_parameter/cantidad = null
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kxpi1"]
+radius = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ofgj1"]
+size = Vector2(22, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avnpl"]
+atlas = ExtResource("7_yt1sy")
+region = Rect2(0, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jwyje"]
+atlas = ExtResource("7_yt1sy")
+region = Rect2(20, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40ld6"]
+atlas = ExtResource("7_yt1sy")
+region = Rect2(40, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chosr"]
+atlas = ExtResource("7_yt1sy")
+region = Rect2(60, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0omn3"]
+atlas = ExtResource("7_yt1sy")
+region = Rect2(80, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ke5er"]
+atlas = ExtResource("7_yt1sy")
+region = Rect2(100, 0, 20, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vc3in"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avnpl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jwyje")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40ld6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_chosr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0omn3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ke5er")
+}],
+"loop": 1,
+"name": &"girar",
+"speed": 12.0
+}]
+
+[node name="Tamborilera" type="CharacterBody2D" unique_id=2009803594 groups=["enemigos"]]
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("1_cua0s")
+velocidad = 40.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1019881188]
+material = SubResource("ShaderMaterial_g4qn5")
+sprite_frames = ExtResource("3_ou4l8")
+animation = &"quieto"
+offset = Vector2(0, -21)
+
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=1879202557]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_kxpi1")
+
+[node name="Vida" type="Node" parent="." unique_id=1515396792]
+script = ExtResource("4_ynace")
+
+[node name="ZonaDano" type="Area2D" parent="." unique_id=21618360 node_paths=PackedStringArray("vida") groups=["objetivos"]]
+position = Vector2(0, -10)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_7wyqp")
+vida = NodePath("../Vida")
+
+[node name="Forma" type="CollisionShape2D" parent="ZonaDano" unique_id=1531827860]
+shape = SubResource("RectangleShape2D_ofgj1")
+
+[node name="Mareo" type="Node2D" parent="." unique_id=52855944 node_paths=PackedStringArray("vida")]
+z_index = 2
+position = Vector2(0, -40)
+script = ExtResource("6_dfyyq")
+vida = NodePath("../Vida")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Mareo" unique_id=1563420545]
+sprite_frames = SubResource("SpriteFrames_vc3in")
+animation = &"girar"
+autoplay = "girar"
+
+[node name="Anillo" type="AnimatedSprite2D" parent="." unique_id=1920451774]
+visible = false
+z_index = -4
+sprite_frames = ExtResource("8_tsqth")
+animation = &"anillo_ritmo"

@@ -1,0 +1,109 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://arte/enemigos/anillo_ritmo.png" id="1_3evp3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ak2c2"]
+atlas = ExtResource("1_3evp3")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l53oo"]
+atlas = ExtResource("1_3evp3")
+region = Rect2(128, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jufgd"]
+atlas = ExtResource("1_3evp3")
+region = Rect2(256, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e4k5w"]
+atlas = ExtResource("1_3evp3")
+region = Rect2(384, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2n23p"]
+atlas = ExtResource("1_3evp3")
+region = Rect2(512, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eve2k"]
+atlas = ExtResource("1_3evp3")
+region = Rect2(640, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i8whw"]
+atlas = ExtResource("1_3evp3")
+region = Rect2(768, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nsuo8"]
+atlas = ExtResource("1_3evp3")
+region = Rect2(896, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ch70n"]
+atlas = ExtResource("1_3evp3")
+region = Rect2(1024, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6xkm"]
+atlas = ExtResource("1_3evp3")
+region = Rect2(1152, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4mdi"]
+atlas = ExtResource("1_3evp3")
+region = Rect2(1280, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hon14"]
+atlas = ExtResource("1_3evp3")
+region = Rect2(1408, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1teye"]
+atlas = ExtResource("1_3evp3")
+region = Rect2(1536, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54nqk"]
+atlas = ExtResource("1_3evp3")
+region = Rect2(1664, 0, 128, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ak2c2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l53oo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jufgd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e4k5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2n23p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eve2k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i8whw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nsuo8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ch70n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6xkm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4mdi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hon14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1teye")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54nqk")
+}],
+"loop": 1,
+"name": &"anillo_ritmo",
+"speed": 19.2
+}]

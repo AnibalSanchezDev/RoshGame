@@ -1,0 +1,507 @@
+{
+ "personajes": {
+  "danzante": {
+   "cuadro": [
+    64,
+    48
+   ],
+   "pies": [
+    32,
+    45
+   ],
+   "uso": {
+    "aviso": "reverencia",
+    "ataque": "giro",
+    "remate": "freno"
+   },
+   "animaciones": [
+    {
+     "nombre": "quieto",
+     "archivo": "tiras/danzante_quieto.png",
+     "fila": 0,
+     "cuadros": 10,
+     "ms": 100,
+     "fps": 10.0,
+     "bucle": true
+    },
+    {
+     "nombre": "andar",
+     "archivo": "tiras/danzante_andar.png",
+     "fila": 1,
+     "cuadros": 10,
+     "ms": 62,
+     "fps": 16.1,
+     "bucle": true
+    },
+    {
+     "nombre": "reverencia",
+     "archivo": "tiras/danzante_reverencia.png",
+     "fila": 2,
+     "cuadros": 10,
+     "ms": 62,
+     "fps": 16.1,
+     "bucle": false
+    },
+    {
+     "nombre": "giro",
+     "archivo": "tiras/danzante_giro.png",
+     "fila": 3,
+     "cuadros": 8,
+     "ms": 48,
+     "fps": 20.8,
+     "bucle": true,
+     "golpe": "todos"
+    },
+    {
+     "nombre": "freno",
+     "archivo": "tiras/danzante_freno.png",
+     "fila": 4,
+     "cuadros": 8,
+     "ms": 66,
+     "fps": 15.2,
+     "bucle": false
+    },
+    {
+     "nombre": "mareo",
+     "archivo": "tiras/danzante_mareo.png",
+     "fila": 5,
+     "cuadros": 12,
+     "ms": 80,
+     "fps": 12.5,
+     "bucle": true
+    },
+    {
+     "nombre": "golpeado",
+     "archivo": "tiras/danzante_golpeado.png",
+     "fila": 6,
+     "cuadros": 6,
+     "ms": 55,
+     "fps": 18.2,
+     "bucle": false
+    },
+    {
+     "nombre": "despertar",
+     "archivo": "tiras/danzante_despertar.png",
+     "fila": 7,
+     "cuadros": 16,
+     "ms": 75,
+     "fps": 13.3,
+     "bucle": false
+    },
+    {
+     "nombre": "despierto",
+     "archivo": "tiras/danzante_despierto.png",
+     "fila": 8,
+     "cuadros": 10,
+     "ms": 100,
+     "fps": 10.0,
+     "bucle": true
+    }
+   ]
+  },
+  "farolero": {
+   "cuadro": [
+    64,
+    48
+   ],
+   "pies": [
+    32,
+    45
+   ],
+   "uso": {
+    "aviso": "lanzar 0-8",
+    "ataque": "lanzar 9-17"
+   },
+   "animaciones": [
+    {
+     "nombre": "quieto",
+     "archivo": "tiras/farolero_quieto.png",
+     "fila": 0,
+     "cuadros": 10,
+     "ms": 105,
+     "fps": 9.5,
+     "bucle": true
+    },
+    {
+     "nombre": "andar",
+     "archivo": "tiras/farolero_andar.png",
+     "fila": 1,
+     "cuadros": 10,
+     "ms": 70,
+     "fps": 14.3,
+     "bucle": true
+    },
+    {
+     "nombre": "lanzar",
+     "archivo": "tiras/farolero_lanzar.png",
+     "fila": 2,
+     "cuadros": 18,
+     "ms": 58,
+     "fps": 17.2,
+     "bucle": false,
+     "aviso": [
+      0,
+      8
+     ],
+     "golpe": [
+      10
+     ],
+     "salida": [
+      22,
+      -7
+     ]
+    },
+    {
+     "nombre": "mareo",
+     "archivo": "tiras/farolero_mareo.png",
+     "fila": 3,
+     "cuadros": 12,
+     "ms": 80,
+     "fps": 12.5,
+     "bucle": true
+    },
+    {
+     "nombre": "golpeado",
+     "archivo": "tiras/farolero_golpeado.png",
+     "fila": 4,
+     "cuadros": 6,
+     "ms": 55,
+     "fps": 18.2,
+     "bucle": false
+    },
+    {
+     "nombre": "despertar",
+     "archivo": "tiras/farolero_despertar.png",
+     "fila": 5,
+     "cuadros": 16,
+     "ms": 75,
+     "fps": 13.3,
+     "bucle": false
+    },
+    {
+     "nombre": "despierto",
+     "archivo": "tiras/farolero_despierto.png",
+     "fila": 6,
+     "cuadros": 10,
+     "ms": 105,
+     "fps": 9.5,
+     "bucle": true
+    }
+   ]
+  },
+  "tamborilera": {
+   "cuadro": [
+    64,
+    48
+   ],
+   "pies": [
+    32,
+    45
+   ],
+   "uso": {
+    "ataque": "tocar",
+    "mareo": "sin_ritmo"
+   },
+   "animaciones": [
+    {
+     "nombre": "quieto",
+     "archivo": "tiras/tamborilera_quieto.png",
+     "fila": 0,
+     "cuadros": 10,
+     "ms": 100,
+     "fps": 10.0,
+     "bucle": true
+    },
+    {
+     "nombre": "andar",
+     "archivo": "tiras/tamborilera_andar.png",
+     "fila": 1,
+     "cuadros": 10,
+     "ms": 66,
+     "fps": 15.2,
+     "bucle": true
+    },
+    {
+     "nombre": "tocar",
+     "archivo": "tiras/tamborilera_tocar.png",
+     "fila": 2,
+     "cuadros": 14,
+     "ms": 52,
+     "fps": 19.2,
+     "bucle": true,
+     "golpe": [
+      0,
+      7
+     ]
+    },
+    {
+     "nombre": "sin_ritmo",
+     "archivo": "tiras/tamborilera_sin_ritmo.png",
+     "fila": 3,
+     "cuadros": 12,
+     "ms": 80,
+     "fps": 12.5,
+     "bucle": true
+    },
+    {
+     "nombre": "golpeado",
+     "archivo": "tiras/tamborilera_golpeado.png",
+     "fila": 4,
+     "cuadros": 6,
+     "ms": 55,
+     "fps": 18.2,
+     "bucle": false
+    },
+    {
+     "nombre": "despertar",
+     "archivo": "tiras/tamborilera_despertar.png",
+     "fila": 5,
+     "cuadros": 16,
+     "ms": 75,
+     "fps": 13.3,
+     "bucle": false
+    },
+    {
+     "nombre": "despierto",
+     "archivo": "tiras/tamborilera_despierto.png",
+     "fila": 6,
+     "cuadros": 10,
+     "ms": 100,
+     "fps": 10.0,
+     "bucle": true
+    }
+   ]
+  },
+  "pregonero": {
+   "cuadro": [
+    144,
+    112
+   ],
+   "pies": [
+    72,
+    108
+   ],
+   "uso": {
+    "aviso campana": "campana 0-9",
+    "ataque campana": "campana 10-21",
+    "aviso embestida": "preparar",
+    "ataque embestida": "embestida",
+    "remate embestida": "freno"
+   },
+   "animaciones": [
+    {
+     "nombre": "quieto",
+     "archivo": "tiras/pregonero_quieto.png",
+     "fila": 0,
+     "cuadros": 12,
+     "ms": 100,
+     "fps": 10.0,
+     "bucle": true
+    },
+    {
+     "nombre": "andar",
+     "archivo": "tiras/pregonero_andar.png",
+     "fila": 1,
+     "cuadros": 12,
+     "ms": 72,
+     "fps": 13.9,
+     "bucle": true
+    },
+    {
+     "nombre": "campana",
+     "archivo": "tiras/pregonero_campana.png",
+     "fila": 2,
+     "cuadros": 22,
+     "ms": 62,
+     "fps": 16.1,
+     "bucle": false,
+     "aviso": [
+      0,
+      9
+     ],
+     "golpe": [
+      11
+     ]
+    },
+    {
+     "nombre": "preparar",
+     "archivo": "tiras/pregonero_preparar.png",
+     "fila": 3,
+     "cuadros": 8,
+     "ms": 70,
+     "fps": 14.3,
+     "bucle": false
+    },
+    {
+     "nombre": "embestida",
+     "archivo": "tiras/pregonero_embestida.png",
+     "fila": 4,
+     "cuadros": 8,
+     "ms": 56,
+     "fps": 17.9,
+     "bucle": true,
+     "golpe": "todos"
+    },
+    {
+     "nombre": "freno",
+     "archivo": "tiras/pregonero_freno.png",
+     "fila": 5,
+     "cuadros": 10,
+     "ms": 66,
+     "fps": 15.2,
+     "bucle": false
+    },
+    {
+     "nombre": "mareo",
+     "archivo": "tiras/pregonero_mareo.png",
+     "fila": 6,
+     "cuadros": 12,
+     "ms": 90,
+     "fps": 11.1,
+     "bucle": true
+    },
+    {
+     "nombre": "golpeado",
+     "archivo": "tiras/pregonero_golpeado.png",
+     "fila": 7,
+     "cuadros": 6,
+     "ms": 55,
+     "fps": 18.2,
+     "bucle": false
+    },
+    {
+     "nombre": "despertar",
+     "archivo": "tiras/pregonero_despertar.png",
+     "fila": 8,
+     "cuadros": 18,
+     "ms": 80,
+     "fps": 12.5,
+     "bucle": false
+    },
+    {
+     "nombre": "despierto",
+     "archivo": "tiras/pregonero_despierto.png",
+     "fila": 9,
+     "cuadros": 12,
+     "ms": 100,
+     "fps": 10.0,
+     "bucle": true
+    }
+   ]
+  }
+ },
+ "efectos": {
+  "farolillo": {
+   "archivo": "farolillo.png",
+   "cuadro": [
+    32,
+    32
+   ],
+   "apoyo": [
+    16,
+    16
+   ],
+   "apoyo_es": "centro",
+   "cuadros": 12,
+   "ms": 40,
+   "fps": 25.0,
+   "bucle": true
+  },
+  "estela": {
+   "archivo": "estela.png",
+   "cuadro": [
+    16,
+    16
+   ],
+   "apoyo": [
+    8,
+    8
+   ],
+   "apoyo_es": "centro",
+   "cuadros": 8,
+   "ms": 45,
+   "fps": 22.2,
+   "bucle": false
+  },
+  "estallido": {
+   "archivo": "estallido.png",
+   "cuadro": [
+    64,
+    64
+   ],
+   "apoyo": [
+    32,
+    52
+   ],
+   "apoyo_es": "suelo",
+   "cuadros": 12,
+   "ms": 50,
+   "fps": 20.0,
+   "bucle": false
+  },
+  "fuego": {
+   "archivo": "fuego.png",
+   "cuadro": [
+    48,
+    48
+   ],
+   "apoyo": [
+    24,
+    40
+   ],
+   "apoyo_es": "suelo",
+   "cuadros": 12,
+   "ms": 65,
+   "fps": 15.4,
+   "bucle": true
+  },
+  "apagado": {
+   "archivo": "apagado.png",
+   "cuadro": [
+    48,
+    48
+   ],
+   "apoyo": [
+    24,
+    40
+   ],
+   "apoyo_es": "suelo",
+   "cuadros": 10,
+   "ms": 65,
+   "fps": 15.4,
+   "bucle": false
+  },
+  "anillo_ritmo": {
+   "archivo": "anillo_ritmo.png",
+   "cuadro": [
+    128,
+    64
+   ],
+   "apoyo": [
+    64,
+    32
+   ],
+   "apoyo_es": "centro del suelo",
+   "cuadros": 14,
+   "ms": 52,
+   "fps": 19.2,
+   "bucle": true
+  },
+  "onda": {
+   "archivo": "onda.png",
+   "cuadro": [
+    256,
+    128
+   ],
+   "apoyo": [
+    128,
+    64
+   ],
+   "apoyo_es": "centro del suelo",
+   "cuadros": 14,
+   "ms": 55,
+   "fps": 18.2,
+   "bucle": false
+  }
+ }
+}

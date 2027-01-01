@@ -4,6 +4,10 @@ extends Area2D
 
 signal acertado(zona: ZonaDano)
 
+## Valor de las capas de física "dano_jugador" y "dano_enemigos".
+const CAPA_JUGADOR := 4
+const CAPA_ENEMIGOS := 8
+
 ## Desde dónde empuja. Si no se indica, desde el centro de esta zona.
 @export var origen: Node2D
 ## La zona de daño de su propio dueño, para no golpearse a sí mismo.

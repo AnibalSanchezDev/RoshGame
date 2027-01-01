@@ -1,0 +1,201 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/salas/plaza.gd" id="1_v45lp"]
+[ext_resource type="Texture2D" path="res://arte/salas/plaza_fondo.png" id="2_57y4b"]
+[ext_resource type="Texture2D" path="res://arte/salas/plaza_luz.png" id="3_rx54p"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/barril.tscn" id="4_cynpb"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/anfora.tscn" id="5_rr3ug"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/taburete.tscn" id="6_xnx5h"]
+[ext_resource type="PackedScene" path="res://escenas/enemigos/campo_rojo.tscn" id="7_aga8l"]
+[ext_resource type="PackedScene" path="res://escenas/jugador/jugador.tscn" id="8_7c5ak"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/interfaz.tscn" id="9_lt3g2"]
+[ext_resource type="FontFile" path="res://fuentes/silkscreen.woff2" id="10_tafy6"]
+[ext_resource type="Script" path="res://scripts/interfaz/barra_jefe.gd" id="11_ljmcu"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vqnsw"]
+blend_mode = 3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bgypo"]
+size = Vector2(520, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ag2ov"]
+size = Vector2(520, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lv2cs"]
+size = Vector2(20, 360)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bpb47"]
+size = Vector2(20, 360)
+
+[node name="Plaza" type="Node2D" unique_id=1042458180]
+y_sort_enabled = true
+script = ExtResource("1_v45lp")
+otra_sala = "res://escenas/salas/sala_pruebas.tscn"
+
+[node name="Fondo" type="Sprite2D" parent="." unique_id=1635742302]
+z_index = -10
+texture = ExtResource("2_57y4b")
+centered = false
+
+[node name="Luz" type="Sprite2D" parent="." unique_id=2114686377]
+z_index = 50
+material = SubResource("CanvasItemMaterial_vqnsw")
+texture = ExtResource("3_rx54p")
+centered = false
+
+[node name="Limites" type="StaticBody2D" parent="." unique_id=1171127460]
+collision_mask = 0
+
+[node name="Arriba" type="CollisionShape2D" parent="Limites" unique_id=774099305]
+position = Vector2(240, 31)
+shape = SubResource("RectangleShape2D_bgypo")
+
+[node name="Abajo" type="CollisionShape2D" parent="Limites" unique_id=1004313404]
+position = Vector2(240, 330)
+shape = SubResource("RectangleShape2D_ag2ov")
+
+[node name="Izquierda" type="CollisionShape2D" parent="Limites" unique_id=1275163216]
+position = Vector2(-10, 160)
+shape = SubResource("RectangleShape2D_lv2cs")
+
+[node name="Derecha" type="CollisionShape2D" parent="Limites" unique_id=753647941]
+position = Vector2(490, 160)
+shape = SubResource("RectangleShape2D_bpb47")
+
+[node name="Barril1" parent="." unique_id=1195997091 instance=ExtResource("4_cynpb")]
+position = Vector2(22, 86)
+
+[node name="Barril2" parent="." unique_id=1191230731 instance=ExtResource("4_cynpb")]
+position = Vector2(42, 84)
+
+[node name="Anfora1" parent="." unique_id=1504546821 instance=ExtResource("5_rr3ug")]
+position = Vector2(456, 86)
+
+[node name="Barril3" parent="." unique_id=2091900309 instance=ExtResource("4_cynpb")]
+position = Vector2(438, 84)
+
+[node name="Barril4" parent="." unique_id=106288080 instance=ExtResource("4_cynpb")]
+position = Vector2(22, 302)
+
+[node name="Anfora2" parent="." unique_id=1752500854 instance=ExtResource("5_rr3ug")]
+position = Vector2(42, 304)
+
+[node name="Barril5" parent="." unique_id=330882767 instance=ExtResource("4_cynpb")]
+position = Vector2(458, 302)
+
+[node name="Taburete1" parent="." unique_id=604292479 instance=ExtResource("6_xnx5h")]
+position = Vector2(438, 304)
+
+[node name="CampoRojo" parent="." unique_id=1934734981 instance=ExtResource("7_aga8l")]
+position = Vector2(240, 194)
+
+[node name="Jugador" parent="." unique_id=305848985 instance=ExtResource("8_7c5ak")]
+position = Vector2(240, 272)
+
+[node name="Interfaz" parent="." unique_id=645585635 instance=ExtResource("9_lt3g2")]
+
+[node name="Pruebas" type="CanvasLayer" parent="." unique_id=1022772454]
+
+[node name="Opciones" type="VBoxContainer" parent="Pruebas" unique_id=1387923580]
+modulate = Color(1, 1, 1, 0.55)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = -4.0
+offset_right = -6.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="Dios" type="Label" parent="Pruebas/Opciones" unique_id=295896754]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_tafy6")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "Dios"
+horizontal_alignment = 2
+
+[node name="Apuntado" type="Label" parent="Pruebas/Opciones" unique_id=302101159]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_tafy6")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "Apuntado"
+horizontal_alignment = 2
+
+[node name="Otra" type="Label" parent="Pruebas/Opciones" unique_id=603684165]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_tafy6")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "4 Volver al entrenamiento"
+horizontal_alignment = 2
+
+[node name="Saltar" type="Label" parent="Pruebas/Opciones" unique_id=639027836]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_tafy6")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "5 Saltar ronda"
+horizontal_alignment = 2
+
+[node name="BarraJefe" type="ColorRect" parent="Pruebas" unique_id=621865096]
+offset_left = 90.0
+offset_top = 18.0
+offset_right = 230.0
+offset_bottom = 24.0
+color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+script = ExtResource("11_ljmcu")
+
+[node name="Fondo" type="ColorRect" parent="Pruebas/BarraJefe" unique_id=1949616618]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 139.0
+offset_bottom = 5.0
+color = Color(0.17254902, 0.20392157, 0.34509805, 1)
+
+[node name="Lleno" type="ColorRect" parent="Pruebas/BarraJefe" unique_id=1727274590]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 139.0
+offset_bottom = 5.0
+color = Color(0.98039216, 0.09411765, 0.27450982, 1)
+
+[node name="Nombre" type="Label" parent="Pruebas/BarraJefe" unique_id=404452698]
+layout_mode = 0
+offset_top = -12.0
+offset_right = 140.0
+offset_bottom = 11.0
+theme_override_fonts/font = ExtResource("10_tafy6")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "El pregonero"
+horizontal_alignment = 1
+
+[node name="Aviso" type="Label" parent="Pruebas" unique_id=2124401840]
+offset_top = 40.0
+offset_right = 320.0
+offset_bottom = 63.0
+theme_override_fonts/font = ExtResource("10_tafy6")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "Ronda"
+horizontal_alignment = 1

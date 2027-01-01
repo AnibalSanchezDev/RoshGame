@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemigos/pregonero.gd" id="1_dcc88"]
+[ext_resource type="Script" path="res://scripts/combate/golpe.gd" id="2_gnr1a"]
+[ext_resource type="PackedScene" path="res://escenas/enemigos/onda.tscn" id="3_njtab"]
+[ext_resource type="Shader" path="res://scripts/combate/destello.gdshader" id="4_65nvy"]
+[ext_resource type="SpriteFrames" path="res://arte/enemigos/animaciones/pregonero.tres" id="5_goie2"]
+[ext_resource type="Script" path="res://scripts/combate/vida.gd" id="6_e3ab7"]
+[ext_resource type="Script" path="res://scripts/combate/zona_dano.gd" id="7_tikif"]
+[ext_resource type="Script" path="res://scripts/combate/mareo.gd" id="8_o317l"]
+[ext_resource type="Texture2D" path="res://arte/poderes/mareo.png" id="9_w3dso"]
+[ext_resource type="Script" path="res://scripts/combate/zona_golpe.gd" id="10_igfrb"]
+
+[sub_resource type="Resource" id="Resource_tpp6a"]
+script = ExtResource("2_gnr1a")
+empuje = 120.0
+
+[sub_resource type="Resource" id="Resource_s5tmu"]
+script = ExtResource("2_gnr1a")
+empuje = 220.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o4tno"]
+resource_local_to_scene = true
+shader = ExtResource("4_65nvy")
+shader_parameter/color = null
+shader_parameter/cantidad = null
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hhl0e"]
+radius = 9.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i2ewm"]
+size = Vector2(34, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rochf"]
+atlas = ExtResource("9_w3dso")
+region = Rect2(0, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wv1qo"]
+atlas = ExtResource("9_w3dso")
+region = Rect2(20, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_upr6p"]
+atlas = ExtResource("9_w3dso")
+region = Rect2(40, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbisr"]
+atlas = ExtResource("9_w3dso")
+region = Rect2(60, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fi6v4"]
+atlas = ExtResource("9_w3dso")
+region = Rect2(80, 0, 20, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbynx"]
+atlas = ExtResource("9_w3dso")
+region = Rect2(100, 0, 20, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gsgvr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rochf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wv1qo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_upr6p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lbisr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fi6v4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gbynx")
+}],
+"loop": 1,
+"name": &"girar",
+"speed": 12.0
+}]
+
+[node name="Pregonero" type="CharacterBody2D" unique_id=1205798091 groups=["enemigos"]]
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("1_dcc88")
+golpe_onda = SubResource("Resource_tpp6a")
+golpe_embestida = SubResource("Resource_s5tmu")
+onda = ExtResource("3_njtab")
+velocidad = 34.0
+peso_empuje = 0.0
+resiste_mareo = true
+fuerza_destello = 0.4
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=2063901708]
+material = SubResource("ShaderMaterial_o4tno")
+sprite_frames = ExtResource("5_goie2")
+animation = &"quieto"
+offset = Vector2(0, -52)
+
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=2092890411]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_hhl0e")
+
+[node name="Vida" type="Node" parent="." unique_id=1101897134]
+script = ExtResource("6_e3ab7")
+maxima = 45
+
+[node name="ZonaDano" type="Area2D" parent="." unique_id=1398070723 node_paths=PackedStringArray("vida") groups=["objetivos"]]
+position = Vector2(0, -26)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("7_tikif")
+vida = NodePath("../Vida")
+
+[node name="Forma" type="CollisionShape2D" parent="ZonaDano" unique_id=315089384]
+shape = SubResource("RectangleShape2D_i2ewm")
+
+[node name="Mareo" type="Node2D" parent="." unique_id=1574628015 node_paths=PackedStringArray("vida")]
+z_index = 2
+position = Vector2(0, -92)
+script = ExtResource("8_o317l")
+vida = NodePath("../Vida")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Mareo" unique_id=1458642553]
+sprite_frames = SubResource("SpriteFrames_gsgvr")
+animation = &"girar"
+autoplay = "girar"
+
+[node name="ZonaGolpe" type="Area2D" parent="." unique_id=861401543 node_paths=PackedStringArray("ignorar")]
+position = Vector2(0, -6)
+collision_layer = 0
+collision_mask = 12
+monitorable = false
+script = ExtResource("10_igfrb")
+ignorar = NodePath("../ZonaDano")
+
+[node name="Forma" type="CollisionPolygon2D" parent="ZonaGolpe" unique_id=1024851490]
+polygon = PackedVector2Array(24, 0, 22, 5, 17, 9, 9, 12, 0, 13, -9, 12, -17, 9, -22, 5, -24, 0, -22, -5, -17, -9, -9, -12, 0, -13, 9, -12, 17, -9, 22, -5)
