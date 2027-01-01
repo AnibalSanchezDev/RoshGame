@@ -15,6 +15,7 @@ Sin concretar. Era la opción recomendada.
 
 ## Qué implica
 
+- Sus armas están en [Armas iniciales de la demo](0036-armas-iniciales.md) y la zona, en [su propia nota](0034-zona-de-la-demo.md).
 - Son vecinos en el anillo propuesto, así que la demo tiene tres poderes: Resaca, Verbena y Recuerdo.
 
 ## Relacionado
