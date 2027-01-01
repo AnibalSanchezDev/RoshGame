@@ -27,6 +27,17 @@ Aquí se apunta lo que se va decidiendo del juego. Esta es la nota de entrada: t
 | 19 | [Un jefe protege cada campo magnético](decisiones/0019-un-jefe-por-campo.md) | Decidida |
 | 20 | [Mezcla de varias culturas](decisiones/0020-mezcla-de-culturas.md) | Decidida |
 | 21 | [Nombres de los dioses](decisiones/0021-nombres-de-los-dioses.md) | Decidida |
+| 22 | [Etilio y Posfacio en la demo](decisiones/0022-dioses-de-la-demo.md) | Decidida |
+| 23 | [Los cuatro primeros poderes](decisiones/0023-primeros-poderes.md) | Decidida |
+| 24 | [Aspecto de Etilio y Posfacio](decisiones/0024-aspecto-de-etilio-y-posfacio.md) | En principio |
+| 25 | [Volver o arriesgar](decisiones/0025-volver-o-arriesgar.md) | Decidida |
+| 26 | [Zonas de unos 10 minutos](decisiones/0026-duracion-y-numero-de-zonas.md) | Decidida |
+| 27 | [Solo los poderes de tu dios](decisiones/0027-solo-los-poderes-de-tu-dios.md) | Decidida |
+| 28 | [Mejoras en eventos al azar](decisiones/0028-mejoras-en-eventos.md) | Decidida |
+| 29 | [Las llaves las sueltan los jefes](decisiones/0029-llaves-de-los-jefes.md) | Decidida |
+| 30 | [Ataque, esquiva y dos poderes](decisiones/0030-acciones-del-jugador.md) | Decidida |
+| 31 | [Cómo se recargan los poderes](decisiones/0031-recarga-de-los-poderes.md) | Decidida |
+| 32 | [Los objetos sin nombre funcionan](decisiones/0032-objetos-sin-nombre.md) | Decidida |
 
 ## Ideas en desarrollo
 

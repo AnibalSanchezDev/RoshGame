@@ -7,23 +7,23 @@ tags: [decision, dioses, historia]
 
 # Nombres de los dioses
 
-**Decisión:** los cuatro primeros dioses son Ebreo, Arista, Pongea y Posfacio.
+**Decisión:** los cuatro primeros dioses son Etilio, Arista, Pongea y Posfacio.
 
 | Dios | De qué |
 |---|---|
-| Ebreo | Dios del alcohol y la fiesta |
+| Etilio | Dios del alcohol y la fiesta |
 | Arista | Diosa del tiempo y la naturaleza |
 | Pongea | Diosa del cielo y el mar |
 | Posfacio | Dios del pueblo y la gente |
 
 ## Por qué
 
-Los ha elegido Anibal.
+Los ha elegido Anibal. El dios del alcohol se iba a llamar Ebreo, pero sonaba igual que «hebreo» y se podía malinterpretar. Etilio viene de «etílico».
 
 ## Qué implica
 
 - Sustituyen a los nombres de ejemplo que había en el panel de diseño.
-- Faltan su aspecto, su carácter y los poderes de cada uno.
+- El aspecto de los dos primeros está en [Aspecto de Etilio y Posfacio](0024-aspecto-de-etilio-y-posfacio.md). Faltan Arista y Pongea.
 
 ## Relacionado
 

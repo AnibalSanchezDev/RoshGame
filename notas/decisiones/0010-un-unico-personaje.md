@@ -15,6 +15,7 @@ La idea es que haya distintos dioses, no distintos campeones.
 
 ## Qué implica
 
+- El ataque del arma va aparte de los poderes: [Ataque, esquiva y dos poderes](0030-acciones-del-jugador.md).
 - El herrero y los demás vecinos son personajes no jugables con los que se consiguen cosas y mejoras.
 - Personalizar al personaje es una posibilidad, no un compromiso.
 - Sustituye a la idea inicial de varios campeones o trabajadores del pueblo jugables.

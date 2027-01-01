@@ -15,7 +15,7 @@ Sin concretar.
 
 ## Qué implica
 
-- Los objetos también pierden su nombre, y de ahí sale la idea del [memorium](../ideas/memorium.md).
+- Los objetos también pierden su nombre, y de ahí sale la idea del [memorium](../ideas/memorium.md). Aun así, [los objetos sin nombre funcionan](0032-objetos-sin-nombre.md).
 
 ## Relacionado
 

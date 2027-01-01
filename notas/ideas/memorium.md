@@ -7,7 +7,7 @@ tags: [idea, progresion, historia]
 
 # Memorium
 
-Una mecánica que a Anibal le gustaría: gastar monedas de devoción, o algo parecido, para recordar en un «memorium» el nombre de los objetos que se pueden usar. Al recordarlo, el objeto gana una característica extra.
+Una mecánica que a Anibal le gustaría: gastar monedas de devoción, o algo parecido, para recordar en un «memorium» el nombre de los objetos que se pueden usar. El objeto [funciona aunque no se recuerde su nombre](../decisiones/0032-objetos-sin-nombre.md), y al recordarlo gana una característica extra.
 
 Encaja con que [se hayan olvidado todos los nombres](../decisiones/0018-se-olvidan-todos-los-nombres.md), también los de los objetos.
 

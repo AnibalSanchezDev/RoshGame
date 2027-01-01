@@ -7,7 +7,7 @@ tags: [decision, progresion]
 
 # Qué se conserva al morir
 
-**Decisión:** de momento, al morir se conservan las monedas de devoción. La tabernera tendrá un pequeño apartado de mejoras de ataque, vida y velocidad, o algo extra, con subidas pequeñas.
+**Decisión:** de momento, al morir se conserva el 33 % de lo que se tenía. La tabernera tendrá un pequeño apartado de mejoras de ataque, vida y velocidad, o algo extra, con subidas muy pequeñas y con un tope.
 
 ## Por qué
 
@@ -16,7 +16,8 @@ Es provisional hasta que Anibal concrete cómo quiere usar el crafteo y lo demá
 ## Qué implica
 
 - Cambia la idea inicial de que no hubiera ninguna mejora permanente.
-- Las subidas tienen que ser pequeñas.
+- Al principio de las preguntas se apuntó que las monedas se guardaban sin más. El 33 % sale de [Volver o arriesgar](0025-volver-o-arriesgar.md).
+- El tope evita que se gane por insistir y no por jugar mejor.
 
 ## Relacionado
 

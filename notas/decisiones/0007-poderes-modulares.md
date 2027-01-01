@@ -17,6 +17,7 @@ Para que combinen bien entre ellos y siempre se puedan añadir más.
 
 - Los poderes se programan separados de los dioses.
 - Se buscan poderes novedosos, pensados para combinarse.
+- En una partida solo se combinan [los poderes de tu dios](0027-solo-los-poderes-de-tu-dios.md).
 
 ## Relacionado
 

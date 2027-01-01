@@ -16,7 +16,8 @@ Sin concretar.
 ## Qué implica
 
 - Los dioses se desbloquean en el tutorial, no con llaves.
-- La duración de una partida sigue sin decidir.
+- [Las llaves las sueltan los jefes](0029-llaves-de-los-jefes.md).
+- El número de zonas y su duración están en [Zonas de unos 10 minutos](0026-duracion-y-numero-de-zonas.md).
 
 ## Relacionado
 

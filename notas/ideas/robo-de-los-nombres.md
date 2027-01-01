@@ -13,11 +13,17 @@ El jugador está en [la taberna](../decisiones/0015-la-taberna-es-el-centro.md) 
 
 Al principio la idea era que hubiera varios campeones del pueblo. Ahora hay [un único personaje jugable](../decisiones/0010-un-unico-personaje.md).
 
+## El ladrón
+
+Es una primera versión, para tener algo de momento. Anibal le dará una vuelta.
+
+Lleva un cascarón por máscara y está lleno de tatuajes con simbología. Es incapaz de sentir empatía por nadie. Por eso ha decidido que nadie pueda saber el nombre de nadie, para que no puedan ayudarse entre ellos.
+
 ## Por cerrar
 
 - Cómo consigue la magia que la gente olvide.
-- Quién es el ladrón y por qué lo hizo.
-- Cómo se manifiestan los dioses al jugador.
+- La versión definitiva del ladrón y cómo es el combate final.
+- Cómo se ven los dioses en la taberna.
 
 ## Relacionado
 

@@ -15,7 +15,7 @@ Sin concretar.
 
 ## Qué implica
 
-- Falta elegir qué dos dioses salen en la demo.
+- Los de la demo están en [Etilio y Posfacio en la demo](0022-dioses-de-la-demo.md).
 
 ## Relacionado
 

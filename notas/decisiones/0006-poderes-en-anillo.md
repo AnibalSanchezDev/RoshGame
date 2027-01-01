@@ -16,7 +16,8 @@ Es como funcionan las órdenes en Roshar, y todos los dioses quedan conectados.
 ## Qué implica
 
 - Hay tantos poderes como dioses: con [cuatro dioses](0008-cuatro-dioses.md), cuatro poderes.
-- En la demo solo salen dos de los cuatro dioses. Si son vecinos en el anillo, comparten un poder y cada uno tiene otro: tres poderes en total. Si no son vecinos, no comparten ninguno: cuatro en total.
+- Los poderes y quién los comparte están en [Los cuatro primeros poderes](0023-primeros-poderes.md).
+- En la demo salen Etilio y Posfacio, que son vecinos: comparten un poder y cada uno tiene otro, tres en total.
 
 ## Relacionado
 

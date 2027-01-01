@@ -16,6 +16,7 @@ Sin concretar.
 ## Qué implica
 
 - Cada zona con campo magnético necesita su jefe.
+- Al vencerlo se elige [volver o arriesgar](0025-volver-o-arriesgar.md), y es quien suelta [la llave](0029-llaves-de-los-jefes.md).
 
 ## Relacionado
 

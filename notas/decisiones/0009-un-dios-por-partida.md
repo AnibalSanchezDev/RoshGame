@@ -7,7 +7,7 @@ tags: [decision, dioses, partida]
 
 # Un dios por partida
 
-**Decisión:** se jura a un solo dios al inicio, y el juramento vale para toda la partida. Es así por el momento.
+**Decisión:** antes de cada partida se elige en la taberna a qué dios servir, y el juramento vale para toda la partida. Es así por el momento.
 
 ## Por qué
 
@@ -15,8 +15,9 @@ Sin concretar.
 
 ## Qué implica
 
-- Los poderes se mejoran durante la partida.
-- Falta pensar cómo se manifiestan los dioses al jugador.
+- Los poderes se mejoran durante la partida, en [eventos al azar](0028-mejoras-en-eventos.md).
+- Cada dios tendrá mejoras pequeñas para sus dos poderes. Falta concretar cuándo se consiguen.
+- Falta decidir cómo se ven los dioses en la taberna.
 
 ## Relacionado
 
