@@ -7,6 +7,14 @@ signal calle_cambiada(calle: Calle)
 const FUNDIDO := 0.16
 ## Lo que se deja hablar al pregonero antes de acabar.
 const TRAS_EL_JEFE := 6.0
+## Lo que se explica en la primera partida, al llegar a cada tipo de calle.
+const CONSEJOS := {
+	Mapa.Tipo.INICIO: "Busca una salida. En el mapa, lo turquesa es una mejora",
+	Mapa.Tipo.CALLE: "Despierta a todos los vecinos para abrir las salidas",
+	Mapa.Tipo.EVENTO: "Acércate para mejorar uno de tus poderes",
+	Mapa.Tipo.JEFE: "Despierta al pregonero y no toques su campo rojo",
+}
+const CONSEJO_DURA := 4.5
 ## Vida que se recupera al dejar una calle tranquila.
 const CURA := 1
 
@@ -31,6 +39,7 @@ var monedas := 0:
 		$Interfaz.monedas = valor
 
 var _fijos: Array[Node] = []
+var _explicado := {}
 var _tween_aviso: Tween
 
 
@@ -38,6 +47,11 @@ func _ready() -> void:
 	super()
 	_fijos = get_children()
 	nueva()
+
+
+## Al irse se deja de creer: antes de cada partida se vuelve a jurar.
+func _exit_tree() -> void:
+	dios_elegido = null
 
 
 ## Además de las teclas comunes, 5 lleva a la puerta del jefe y 6 a un mapa nuevo.
@@ -60,7 +74,8 @@ func nueva() -> void:
 	mapa = Mapa.generar(zona, semilla if semilla else randi())
 	minimapa.mapa = mapa
 	_entrar(mapa.casillas[Vector2i.ZERO], Vector2i.ZERO)
-	avisar(zona.nombre)
+	if Progreso.partidas > 0:
+		avisar(zona.nombre)
 
 
 ## Pone la calle de esa casilla, con el jugador en la puerta por la que llega.
@@ -93,7 +108,14 @@ func _entrar(casilla: Mapa.Casilla, por: Vector2i) -> void:
 	limitar_camara(calle.fondo.texture.get_size())
 	jugador.camara.reset_physics_interpolation()
 	minimapa.actual = casilla
+	_aconsejar(casilla.tipo)
 	calle_cambiada.emit(calle)
+
+
+func _aconsejar(tipo: Mapa.Tipo) -> void:
+	if Progreso.partidas == 0 and not tipo in _explicado:
+		_explicado[tipo] = true
+		avisar(CONSEJOS[tipo], CONSEJO_DURA)
 
 
 func _al_salir(puerta: Puerta) -> void:
@@ -129,7 +151,8 @@ func _al_limpiar() -> void:
 
 func _presentar_jefe(jefe: Pregonero) -> void:
 	barra_jefe.seguir(jefe.vida)
-	avisar("¡Oíd, oíd!")
+	if Progreso.partidas > 0:
+		avisar("¡Oíd, oíd!")
 
 
 func _abrir_oferta(evento: Evento) -> void:

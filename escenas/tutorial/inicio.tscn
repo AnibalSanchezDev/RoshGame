@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tutorial/inicio.gd" id="1_2y386"]
+
+[node name="Inicio" type="Node" unique_id=1155209094]
+script = ExtResource("1_2y386")
+tutorial = "res://escenas/tutorial/practica.tscn"
+taberna = "res://escenas/salas/taberna.tscn"

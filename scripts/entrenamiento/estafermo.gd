@@ -1,6 +1,9 @@
+class_name Estafermo
 extends StaticBody2D
 ## Poste giratorio para practicar la esquiva: avisa en el suelo y luego golpea.
 ## Mareado, gira sin parar y les da a los muñecos en vez de al jugador.
+
+signal ha_girado
 
 @export var golpe: Golpe
 ## Solo se pone en marcha si el jugador está a esta distancia.
@@ -47,6 +50,7 @@ func _physics_process(delta: float) -> void:
 				_cambiar(Estado.DESCANSO)
 				sprite.frame = 0
 				zona_golpe.desactivar()
+				ha_girado.emit()
 
 
 func _cambiar(nuevo: Estado) -> void:

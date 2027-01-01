@@ -2,7 +2,7 @@
 
 Rogue lite en pixel art visto desde arriba, hecho con **Godot 4.8** (versión normal, sin .NET).
 
-Lo decidido está en las [notas](notas/inicio.md). El piloto ya tiene sus seis pasos: se empieza en la taberna, se jura a un dios y se sale a las calles del pueblo, un mapa distinto en cada partida con vecinos sin memoria, eventos que mejoran tus poderes y el pregonero al final.
+Lo decidido está en las [notas](notas/inicio.md). El piloto ya tiene sus seis pasos: un tutorial corto la primera vez y después siempre la taberna, donde se jura a un dios y se sale a las calles del pueblo, un mapa distinto en cada partida con vecinos sin memoria, eventos que mejoran tus poderes y el pregonero al final.
 
 ## Abrirlo
 
@@ -18,6 +18,8 @@ Lo decidido está en las [notas](notas/inicio.md). El piloto ya tiene sus seis p
 | Primer poder | Q o U | Y |
 | Segundo poder | E o I | B |
 | Apuntar, en modo libre | Ratón | Stick derecho |
+
+La primera vez que se abre, un tutorial enseña a moverse, pegar, esquivar, jurar, usar los poderes y comprar. Se salta manteniendo **Esc** (o Start en el mando) y se repite con la tecla **5** en la taberna.
 
 En la taberna, acércate y pulsa el botón de atacar. Etilio y Posfacio enseñan el arma y los dos poderes que dan antes de jurarles. La tabernera vende mejoras para siempre. La puerta de la derecha sale a las calles y la de la izquierda lleva a la sala de entrenamiento.
 
@@ -43,11 +45,12 @@ No hace falta tocar código: abre el archivo en Godot y cambia los valores en el
 - **Mapa:** `datos/zonas/calles_del_pueblo.tres`. Cuántas calles hay, cuáles pueden salir y qué enemigos tocan según la dificultad. Para repetir siempre el mismo mapa, pon un número en **Semilla**, en `escenas/salas/partida.tscn`.
 - **Taberna:** `datos/taberna/`. Qué vende la tabernera, a qué precio y cuánto suma cada nivel.
 - **Monedas:** cuántas suelta cada enemigo está en **Monedas**, en su escena de `escenas/enemigos/`. La parte que se conserva está arriba de `scripts/taberna/progreso.gd`.
+- **Tutorial:** los textos y el orden están en `scripts/tutorial/practica.gd` y, los de la taberna, arriba de `scripts/taberna/taberna.gd`. Los consejos de la primera partida, arriba de `scripts/mapa/partida.gd`.
 - **Estafermo:** `escenas/entrenamiento/estafermo.tscn`. Cuánto avisa antes de girar.
 
 ## La partida guardada
 
-El juego guarda solo, al comprar y al acabar cada partida. En Windows está en `%APPDATA%\Godot\app_userdata\RoshGame\progreso.cfg`. Para empezar de cero, cierra el juego y borra ese archivo. Se guardan las monedas, lo comprado y las victorias, pero no una partida a medias.
+El juego guarda solo, al comprar y al acabar cada partida. En Windows está en `%APPDATA%\Godot\app_userdata\RoshGame\progreso.cfg`. Para empezar de cero, cierra el juego y borra ese archivo. Se guardan las monedas, lo comprado, las victorias y por dónde va el tutorial, pero no una partida a medias.
 
 ## Cómo se crea un poder
 
@@ -96,4 +99,5 @@ godot --headless --fixed-fps 60 --path . --script tests/prueba_enemigos.gd
 godot --headless --fixed-fps 60 --path . --script tests/prueba_mapa.gd
 godot --headless --fixed-fps 60 --path . --script tests/prueba_mejoras.gd
 godot --headless --fixed-fps 60 --path . --script tests/prueba_taberna.gd
+godot --headless --fixed-fps 60 --path . --script tests/prueba_tutorial.gd
 ```

@@ -58,6 +58,7 @@ func _probar_guardado() -> void:
 
 
 func _probar_taberna() -> void:
+	Progreso.tutorial = Progreso.Tutorial.HECHO
 	change_scene_to_file(TABERNA)
 	await _esperar(5)
 	var taberna := current_scene as Taberna

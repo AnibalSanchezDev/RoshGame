@@ -1,133 +1,135 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/taberna/taberna.gd" id="1_hyuvm"]
-[ext_resource type="Texture2D" path="res://arte/taberna/fondo.png" id="2_e0fgj"]
-[ext_resource type="Texture2D" path="res://arte/taberna/luz.png" id="3_x5re4"]
-[ext_resource type="PackedScene" path="res://escenas/objetos/barril.tscn" id="4_lojee"]
-[ext_resource type="PackedScene" path="res://escenas/objetos/anfora.tscn" id="5_n05a1"]
-[ext_resource type="PackedScene" path="res://escenas/objetos/mesa.tscn" id="6_7v06n"]
-[ext_resource type="PackedScene" path="res://escenas/objetos/taburete.tscn" id="7_lrsb2"]
-[ext_resource type="PackedScene" path="res://escenas/objetos/lampara.tscn" id="8_gdqol"]
-[ext_resource type="PackedScene" path="res://escenas/taberna/tabernera.tscn" id="9_j5ysy"]
-[ext_resource type="PackedScene" path="res://escenas/taberna/etilio.tscn" id="10_r1k4c"]
-[ext_resource type="PackedScene" path="res://escenas/taberna/posfacio.tscn" id="11_rfjsm"]
-[ext_resource type="PackedScene" path="res://escenas/interfaz/atencion.tscn" id="12_cap40"]
-[ext_resource type="PackedScene" path="res://escenas/jugador/jugador.tscn" id="13_v5db5"]
-[ext_resource type="PackedScene" path="res://escenas/interfaz/interfaz.tscn" id="14_g55is"]
-[ext_resource type="FontFile" path="res://fuentes/silkscreen.woff2" id="15_p3hjl"]
-[ext_resource type="PackedScene" path="res://escenas/interfaz/panel_opciones.tscn" id="16_kr5ej"]
+[ext_resource type="Script" path="res://scripts/taberna/taberna.gd" id="1_e0fgj"]
+[ext_resource type="Texture2D" path="res://arte/taberna/fondo.png" id="2_x5re4"]
+[ext_resource type="Texture2D" path="res://arte/taberna/luz.png" id="3_lojee"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/barril.tscn" id="4_n05a1"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/anfora.tscn" id="5_7v06n"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/mesa.tscn" id="6_lrsb2"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/taburete.tscn" id="7_gdqol"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/lampara.tscn" id="8_j5ysy"]
+[ext_resource type="PackedScene" path="res://escenas/taberna/tabernera.tscn" id="9_r1k4c"]
+[ext_resource type="PackedScene" path="res://escenas/taberna/etilio.tscn" id="10_rfjsm"]
+[ext_resource type="PackedScene" path="res://escenas/taberna/posfacio.tscn" id="11_cap40"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/atencion.tscn" id="12_v5db5"]
+[ext_resource type="PackedScene" path="res://escenas/jugador/jugador.tscn" id="13_g55is"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/interfaz.tscn" id="14_p3hjl"]
+[ext_resource type="FontFile" path="res://fuentes/silkscreen.woff2" id="15_kr5ej"]
+[ext_resource type="PackedScene" path="res://escenas/tutorial/guia.tscn" id="16_lq6wy"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/panel_opciones.tscn" id="17_p8gfw"]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lq6wy"]
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nx0uq"]
 blend_mode = 3
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_p8gfw"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chy2n"]
 size = Vector2(480, 58)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nx0uq"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mujbh"]
 size = Vector2(480, 8)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_chy2n"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kucnl"]
 size = Vector2(6, 288)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mujbh"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_01gjc"]
 size = Vector2(6, 288)
 
-[node name="Taberna" type="Node2D" unique_id=152130390]
+[node name="Taberna" type="Node2D" unique_id=928703836]
 y_sort_enabled = true
-script = ExtResource("1_hyuvm")
+script = ExtResource("1_e0fgj")
 calles = "res://escenas/salas/partida.tscn"
+practica = "res://escenas/tutorial/practica.tscn"
 otra_sala = "res://escenas/salas/sala_pruebas.tscn"
 
-[node name="Fondo" type="Sprite2D" parent="." unique_id=595713451]
+[node name="Fondo" type="Sprite2D" parent="." unique_id=2079295995]
 z_index = -10
-texture = ExtResource("2_e0fgj")
+texture = ExtResource("2_x5re4")
 centered = false
 
-[node name="Luz" type="Sprite2D" parent="." unique_id=1526208518]
+[node name="Luz" type="Sprite2D" parent="." unique_id=628409655]
 z_index = 50
-material = SubResource("CanvasItemMaterial_lq6wy")
-texture = ExtResource("3_x5re4")
+material = SubResource("CanvasItemMaterial_nx0uq")
+texture = ExtResource("3_lojee")
 centered = false
 
-[node name="Limites" type="StaticBody2D" parent="." unique_id=1347717058]
+[node name="Limites" type="StaticBody2D" parent="." unique_id=2071848342]
 collision_mask = 0
 
-[node name="Arriba" type="CollisionShape2D" parent="Limites" unique_id=655620783]
+[node name="Arriba" type="CollisionShape2D" parent="Limites" unique_id=91428382]
 position = Vector2(240, 29)
-shape = SubResource("RectangleShape2D_p8gfw")
-
-[node name="Abajo" type="CollisionShape2D" parent="Limites" unique_id=1470113766]
-position = Vector2(240, 284)
-shape = SubResource("RectangleShape2D_nx0uq")
-
-[node name="Izquierda" type="CollisionShape2D" parent="Limites" unique_id=568840759]
-position = Vector2(3, 144)
 shape = SubResource("RectangleShape2D_chy2n")
 
-[node name="Derecha" type="CollisionShape2D" parent="Limites" unique_id=1810917389]
-position = Vector2(477, 144)
+[node name="Abajo" type="CollisionShape2D" parent="Limites" unique_id=190621161]
+position = Vector2(240, 284)
 shape = SubResource("RectangleShape2D_mujbh")
 
-[node name="Barril1" parent="." unique_id=1195997091 instance=ExtResource("4_lojee")]
+[node name="Izquierda" type="CollisionShape2D" parent="Limites" unique_id=786629351]
+position = Vector2(3, 144)
+shape = SubResource("RectangleShape2D_kucnl")
+
+[node name="Derecha" type="CollisionShape2D" parent="Limites" unique_id=404264724]
+position = Vector2(477, 144)
+shape = SubResource("RectangleShape2D_01gjc")
+
+[node name="Barril1" parent="." unique_id=1195997091 instance=ExtResource("4_n05a1")]
 position = Vector2(26, 76)
 
-[node name="Barril2" parent="." unique_id=865659950 instance=ExtResource("4_lojee")]
+[node name="Barril2" parent="." unique_id=1811931300 instance=ExtResource("4_n05a1")]
 position = Vector2(450, 78)
 
-[node name="Anfora1" parent="." unique_id=1504546821 instance=ExtResource("5_n05a1")]
+[node name="Anfora1" parent="." unique_id=1504546821 instance=ExtResource("5_7v06n")]
 position = Vector2(434, 80)
 
-[node name="Mesa1" parent="." unique_id=528120048 instance=ExtResource("6_7v06n")]
+[node name="Mesa1" parent="." unique_id=528120048 instance=ExtResource("6_lrsb2")]
 position = Vector2(60, 268)
 
-[node name="Taburete1" parent="." unique_id=604292479 instance=ExtResource("7_lrsb2")]
+[node name="Taburete1" parent="." unique_id=604292479 instance=ExtResource("7_gdqol")]
 position = Vector2(96, 266)
 
-[node name="Anfora2" parent="." unique_id=1683874108 instance=ExtResource("5_n05a1")]
+[node name="Anfora2" parent="." unique_id=756912252 instance=ExtResource("5_7v06n")]
 position = Vector2(26, 262)
 
-[node name="Mesa2" parent="." unique_id=380142202 instance=ExtResource("6_7v06n")]
+[node name="Mesa2" parent="." unique_id=1935561649 instance=ExtResource("6_lrsb2")]
 position = Vector2(420, 270)
 
-[node name="Taburete2" parent="." unique_id=201596023 instance=ExtResource("7_lrsb2")]
+[node name="Taburete2" parent="." unique_id=2056548934 instance=ExtResource("7_gdqol")]
 position = Vector2(456, 268)
 
-[node name="Barril3" parent="." unique_id=1586610397 instance=ExtResource("4_lojee")]
+[node name="Barril3" parent="." unique_id=1637196686 instance=ExtResource("4_n05a1")]
 position = Vector2(22, 140)
 
-[node name="Lampara1" parent="." unique_id=1613471399 instance=ExtResource("8_gdqol")]
+[node name="Lampara1" parent="." unique_id=1613471399 instance=ExtResource("8_j5ysy")]
 position = Vector2(190, 17)
 
-[node name="Lampara2" parent="." unique_id=2094094723 instance=ExtResource("8_gdqol")]
+[node name="Lampara2" parent="." unique_id=700310861 instance=ExtResource("8_j5ysy")]
 position = Vector2(290, 17)
 
-[node name="Tabernera" parent="." unique_id=987705209 instance=ExtResource("9_j5ysy")]
+[node name="Tabernera" parent="." unique_id=987705209 instance=ExtResource("9_r1k4c")]
 position = Vector2(240, 93)
 
-[node name="Etilio" parent="." unique_id=1511496201 instance=ExtResource("10_r1k4c")]
+[node name="Etilio" parent="." unique_id=1511496201 instance=ExtResource("10_rfjsm")]
 position = Vector2(110, 206)
 
-[node name="Posfacio" parent="." unique_id=748828393 instance=ExtResource("11_rfjsm")]
+[node name="Posfacio" parent="." unique_id=748828393 instance=ExtResource("11_cap40")]
 position = Vector2(370, 208)
 
-[node name="Entrenamiento" parent="." unique_id=2124374431 instance=ExtResource("12_cap40")]
+[node name="Entrenamiento" parent="." unique_id=2124374431 instance=ExtResource("12_v5db5")]
 position = Vector2(80, 62)
 texto = "Entrenar"
 radio = 26.0
 
-[node name="Salida" parent="." unique_id=925635723 instance=ExtResource("12_cap40")]
+[node name="Salida" parent="." unique_id=514278696 instance=ExtResource("12_v5db5")]
 position = Vector2(400, 62)
 texto = "Salir a las calles"
 radio = 26.0
 
-[node name="Jugador" parent="." unique_id=305848985 instance=ExtResource("13_v5db5")]
+[node name="Jugador" parent="." unique_id=305848985 instance=ExtResource("13_g55is")]
 position = Vector2(240, 226)
 
-[node name="Interfaz" parent="." unique_id=294530666 instance=ExtResource("14_g55is")]
+[node name="Interfaz" parent="." unique_id=294530666 instance=ExtResource("14_p3hjl")]
 
-[node name="Pruebas" type="CanvasLayer" parent="." unique_id=1998658873]
+[node name="Pruebas" type="CanvasLayer" parent="." unique_id=1311827399]
 
-[node name="Opciones" type="VBoxContainer" parent="Pruebas" unique_id=1787855280]
+[node name="Opciones" type="VBoxContainer" parent="Pruebas" unique_id=1079934901]
 modulate = Color(1, 1, 1, 0.6)
 anchors_preset = 1
 anchor_left = 1.0
@@ -139,10 +141,10 @@ offset_bottom = 4.0
 grow_horizontal = 0
 theme_override_constants/separation = -2
 
-[node name="Dios" type="Label" parent="Pruebas/Opciones" unique_id=1490500004]
+[node name="Dios" type="Label" parent="Pruebas/Opciones" unique_id=1867767327]
 visible = false
 layout_mode = 2
-theme_override_fonts/font = ExtResource("15_p3hjl")
+theme_override_fonts/font = ExtResource("15_kr5ej")
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
@@ -150,9 +152,9 @@ theme_override_constants/outline_size = 2
 text = "Dios"
 horizontal_alignment = 2
 
-[node name="Apuntado" type="Label" parent="Pruebas/Opciones" unique_id=991429773]
+[node name="Apuntado" type="Label" parent="Pruebas/Opciones" unique_id=1690075256]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("15_p3hjl")
+theme_override_fonts/font = ExtResource("15_kr5ej")
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
@@ -160,15 +162,27 @@ theme_override_constants/outline_size = 2
 text = "Apuntado"
 horizontal_alignment = 2
 
-[node name="Dicho" type="Label" parent="Pruebas" unique_id=1384463703]
+[node name="Repetir" type="Label" parent="Pruebas/Opciones" unique_id=819814598]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("15_kr5ej")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "5 Repetir el tutorial"
+horizontal_alignment = 2
+
+[node name="Dicho" type="Label" parent="Pruebas" unique_id=632327469]
 offset_top = 164.0
 offset_right = 320.0
 offset_bottom = 187.0
-theme_override_fonts/font = ExtResource("15_p3hjl")
+theme_override_fonts/font = ExtResource("15_kr5ej")
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
 theme_override_constants/outline_size = 2
 horizontal_alignment = 1
 
-[node name="PanelOpciones" parent="." unique_id=510110606 instance=ExtResource("16_kr5ej")]
+[node name="Guia" parent="." unique_id=229926622 instance=ExtResource("16_lq6wy")]
+
+[node name="PanelOpciones" parent="." unique_id=510110606 instance=ExtResource("17_p8gfw")]

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/salas/sala_pruebas.tscn" id="1_sala"]
+[ext_resource type="Script" path="res://scripts/tutorial/practica.gd" id="2_guion"]
+[ext_resource type="PackedScene" path="res://escenas/tutorial/guia.tscn" id="3_guia"]
+
+[node name="Practica" instance=ExtResource("1_sala")]
+script = ExtResource("2_guion")
+
+[node name="Guia" parent="." instance=ExtResource("3_guia")]

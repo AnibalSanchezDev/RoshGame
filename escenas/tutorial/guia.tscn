@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tutorial/guia.gd" id="1_d7cwh"]
+[ext_resource type="Texture2D" path="res://arte/eventos/aviso.png" id="2_yr72o"]
+[ext_resource type="FontFile" path="res://fuentes/silkscreen.woff2" id="3_kncai"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4tfh"]
+atlas = ExtResource("2_yr72o")
+region = Rect2(0, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnmvn"]
+atlas = ExtResource("2_yr72o")
+region = Rect2(16, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b6hhk"]
+atlas = ExtResource("2_yr72o")
+region = Rect2(32, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufk61"]
+atlas = ExtResource("2_yr72o")
+region = Rect2(48, 0, 16, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g6m43"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4tfh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnmvn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b6hhk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ufk61")
+}],
+"loop": 1,
+"name": &"flotar",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5kd0y"]
+bg_color = Color(0.08627451, 0.101960786, 0.20392157, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43529412, 0.8392157, 0.8117647, 1)
+anti_aliasing = false
+
+[node name="Guia" type="CanvasLayer" unique_id=229926622]
+layer = 2
+script = ExtResource("1_d7cwh")
+
+[node name="Senal" type="AnimatedSprite2D" parent="." unique_id=2001458385]
+position = Vector2(160, 90)
+sprite_frames = SubResource("SpriteFrames_g6m43")
+animation = &"flotar"
+autoplay = "flotar"
+
+[node name="Cartel" type="Panel" parent="." unique_id=1112631159]
+offset_left = 92.0
+offset_top = 132.0
+offset_right = 314.0
+offset_bottom = 176.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5kd0y")
+
+[node name="Texto" type="Label" parent="Cartel" unique_id=1189564957]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 216.0
+offset_bottom = 30.0
+theme_override_constants/line_spacing = -1
+theme_override_fonts/font = ExtResource("3_kncai")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "Qué hacer ahora"
+autowrap_mode = 2
+
+[node name="Cuenta" type="Label" parent="Cartel" unique_id=1377201011]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 32.0
+offset_right = 216.0
+offset_bottom = 55.0
+theme_override_fonts/font = ExtResource("3_kncai")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 0.8862745, 0.627451, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "0 de 3"
+horizontal_alignment = 2
+
+[node name="Tiempo" type="ColorRect" parent="Cartel" unique_id=1250302283]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 41.0
+offset_right = 6.0
+offset_bottom = 42.0
+mouse_filter = 2
+color = Color(1, 0.8862745, 0.627451, 1)
+
+[node name="Saltar" type="Label" parent="Cartel" unique_id=965542114]
+modulate = Color(1, 1, 1, 0.75)
+layout_mode = 0
+offset_left = 6.0
+offset_top = 32.0
+offset_right = 146.0
+offset_bottom = 55.0
+theme_override_fonts/font = ExtResource("3_kncai")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.6039216, 0.6509804, 0.7764706, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "Saltar"

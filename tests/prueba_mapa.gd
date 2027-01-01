@@ -16,6 +16,7 @@ func _initialize() -> void:
 	# Sin las mejoras de la partida guardada de verdad.
 	Progreso.ruta = "user://sin_progreso.cfg"
 	Progreso.cargar()
+	Progreso.tutorial = Progreso.Tutorial.HECHO
 	_probar()
 
 
