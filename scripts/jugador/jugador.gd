@@ -1,15 +1,21 @@
 class_name Jugador
 extends CharacterBody2D
-## Moverse, esquivar y atacar.
+## Moverse, esquivar, atacar y usar los dos poderes de su dios.
 
 signal ha_atacado
 signal ha_esquivado
 signal caido
 
-enum Estado { LIBRE, ATACANDO, ESQUIVANDO, HERIDO, CAIDO }
+enum Estado { LIBRE, ATACANDO, PODER, ESQUIVANDO, HERIDO, CAIDO }
 ## Cómo se apuntan los ataques a distancia. Será una opción de los ajustes.
 enum Apuntado { MAS_CERCANO, LIBRE, AL_FRENTE }
 
+## Al jurarle, da su arma y sus poderes.
+@export var dios: Dios:
+	set(nuevo):
+		dios = nuevo
+		if is_node_ready():
+			_recibir_dones()
 @export var arma: Arma:
 	set(nueva):
 		arma = nueva
@@ -33,10 +39,14 @@ enum Apuntado { MAS_CERCANO, LIBRE, AL_FRENTE }
 ## Si pulsas un botón un poco antes de tiempo, se recuerda este rato.
 const MEMORIA_BOTON := 0.16
 const CENTRO := Vector2(0, -8)
+## Lo que se queda quieto al usar un poder.
+const PODER_DURACION := 0.2
 
 var estado := Estado.LIBRE
 ## Hacia dónde mira, en una de las ocho direcciones.
 var frente := Vector2.DOWN
+## Lo último que ha lanzado, para el poder Recuerdo.
+var ultimo: Repeticion
 
 var _tiempo := 0.0
 var _ataque: Ataque
@@ -48,23 +58,34 @@ var _esquiva_espera := 0.0
 var _inmune := 0.0
 var _quiere_atacar := 0.0
 var _quiere_esquivar := 0.0
+var _quiere_poder := 0.0
+var _poder_pedido := 0
 var _proxima_estela := 0.0
 var _temblor := 0.0
 var _usa_mando := false
 
 @onready var vida: Vida = $Vida
 @onready var sprite: AnimatedSprite2D = $Sprite
-@onready var efecto: AnimatedSprite2D = $Efecto
-@onready var zona_golpe: ZonaGolpe = $ZonaGolpe
-@onready var forma_golpe: CircleShape2D = $ZonaGolpe/Forma.shape
+@onready var golpe_cuerpo: GolpeCuerpo = $GolpeCuerpo
+@onready var en_mano: Sprite2D = $EnMano
+@onready var carga: CargaPoderes = $CargaPoderes
 @onready var camara: Camera2D = $Camara
 
 
 func _ready() -> void:
-	efecto.hide()
+	en_mano.hide()
 	vida.golpeada.connect(_al_recibir_golpe)
 	vida.agotada.connect(_al_agotarse)
-	zona_golpe.acertado.connect(func(_zona: ZonaDano) -> void: _notar_golpe(_ataque.golpe))
+	golpe_cuerpo.acertado.connect(func(_zona: ZonaDano) -> void:
+		_al_acertar(_ataque.golpe, true, _ataque.energia))
+	if dios:
+		_recibir_dones()
+
+
+func _recibir_dones() -> void:
+	arma = dios.arma
+	carga.poner(dios.poderes)
+	ultimo = null
 
 
 func _input(evento: InputEvent) -> void:
@@ -86,6 +107,10 @@ func _physics_process(delta: float) -> void:
 			_mover()
 		Estado.ATACANDO:
 			_seguir_ataque()
+		Estado.PODER:
+			velocity = Vector2.ZERO
+			if not _intentar_esquivar() and _tiempo >= PODER_DURACION:
+				_cambiar(Estado.LIBRE)
 		Estado.ESQUIVANDO:
 			_seguir_esquiva()
 		Estado.HERIDO:
@@ -107,16 +132,23 @@ func revivir(punto: Vector2) -> void:
 	frente = Vector2.DOWN
 	_inmune = inmunidad
 	vida.llenar()
+	carga.reiniciar()
+	ultimo = null
 	_cambiar(Estado.LIBRE)
 
 
 func _leer_botones(delta: float) -> void:
 	_quiere_atacar -= delta
 	_quiere_esquivar -= delta
+	_quiere_poder -= delta
 	if Input.is_action_just_pressed("atacar"):
 		_quiere_atacar = MEMORIA_BOTON
 	if Input.is_action_just_pressed("esquivar"):
 		_quiere_esquivar = MEMORIA_BOTON
+	for i in 2:
+		if Input.is_action_just_pressed("poder_%d" % (i + 1)):
+			_quiere_poder = MEMORIA_BOTON
+			_poder_pedido = i
 
 
 func _direccion_pulsada() -> Vector2:
@@ -132,8 +164,8 @@ func _cambiar(nuevo: Estado) -> void:
 	estado = nuevo
 	_tiempo = 0.0
 	if nuevo != Estado.ATACANDO:
-		zona_golpe.desactivar()
-		efecto.hide()
+		golpe_cuerpo.terminar()
+		en_mano.hide()
 
 
 func _mover() -> void:
@@ -141,6 +173,8 @@ func _mover() -> void:
 	_mirar_hacia(direccion)
 	velocity = direccion * velocidad
 	if _intentar_esquivar():
+		return
+	if _intentar_poder():
 		return
 	if _quiere_atacar > 0.0:
 		_empezar_ataque()
@@ -198,89 +232,86 @@ func _empezar_ataque() -> void:
 	_mirar_hacia(_direccion_pulsada())
 	_ataque = arma.ataques[_paso_cadena]
 	_lanzado = false
-	if _ataque.proyectil:
+	if _ataque.accion and not _ataque.siempre_al_frente:
 		_punteria = _apuntar()
 		_mirar_hacia(_punteria)
+	else:
+		_punteria = frente
 	_paso_cadena = (_paso_cadena + 1) % arma.ataques.size()
 	_cadena_restante = _ataque.duracion() + arma.margen_cadena
 	_cambiar(Estado.ATACANDO)
 
-	zona_golpe.desactivar()
-	zona_golpe.position = CENTRO + frente * _ataque.alcance
-	forma_golpe.radius = _ataque.radio
-	if _ataque.proyectil:
-		efecto.hide()
-	else:
-		_orientar_efecto()
+	golpe_cuerpo.terminar()
+	en_mano.texture = _ataque.en_mano
+	en_mano.visible = _ataque.en_mano != null
+	if _ataque.accion == null:
+		golpe_cuerpo.empezar(_ataque, frente)
 	ha_atacado.emit()
-
-
-func _orientar_efecto() -> void:
-	# Hay un dibujo recto y otro en diagonal; los demás salen girando 90 grados,
-	# que no deforma los píxeles.
-	var octavo := 0 if _ataque.giro else posmod(roundi(frente.angle() / (PI / 4.0)), 8)
-	var diagonal := octavo % 2
-	efecto.animation = _ataque.animacion if _ataque.giro else StringName(
-		"%s_%s" % [_ataque.animacion, "diagonal" if diagonal else "recto"])
-	efecto.rotation = (octavo - diagonal) * PI / 4.0
-	efecto.z_index = -1 if frente.y < -0.5 else 0
-	efecto.frame = 0
-	efecto.show()
 
 
 func _seguir_ataque() -> void:
 	# Esquivar corta el ataque en cualquier momento.
 	if _intentar_esquivar():
 		return
-	if _ataque.proyectil:
-		_seguir_lanzamiento()
+	if not _lanzado and _tiempo >= _ataque.preparacion:
+		_lanzado = true
+		_recordar(_ataque.accion, null if _ataque.accion else _ataque, _punteria)
+		if _ataque.accion:
+			_ataque.accion.ejecutar(self, position, _punteria, _al_acertar.bind(_ataque.energia))
+	if _ataque.accion:
+		# Al lanzar se sigue andando, pero más despacio.
+		velocity = _direccion_pulsada() * velocidad * 0.45
 	else:
-		_seguir_golpe()
+		golpe_cuerpo.avanzar(_tiempo)
+		var golpeando := _tiempo >= _ataque.preparacion and _tiempo < _ataque.preparacion + _ataque.activo
+		velocity = frente * _ataque.avance if golpeando else Vector2.ZERO
 	if _tiempo >= _ataque.duracion():
+		if _intentar_poder():
+			return
 		if _quiere_atacar > 0.0:
 			_empezar_ataque()
 		else:
 			_cambiar(Estado.LIBRE)
 
 
-func _seguir_golpe() -> void:
-	var a := _ataque
-	var fin_activo := a.preparacion + a.activo
-	var total := efecto.sprite_frames.get_frame_count(efecto.animation)
-	if _tiempo < a.preparacion:
-		velocity = Vector2.ZERO
-		efecto.frame = 0
-	elif _tiempo < fin_activo:
-		if zona_golpe.esta_libre():
-			zona_golpe.activar(a.golpe)
-		velocity = frente * a.avance
-		var parte := (_tiempo - a.preparacion) / a.activo
-		efecto.frame = 1 + int(parte * (total - 3))
-	else:
-		zona_golpe.desactivar()
-		velocity = Vector2.ZERO
-		var parte := (_tiempo - fin_activo) / a.recuperacion
-		efecto.frame = mini(total - 2 + int(parte * 2.0), total - 1)
+# --- Poderes ---
+
+func _intentar_poder() -> bool:
+	if _quiere_poder <= 0.0 or _poder_pedido >= carga.poderes.size():
+		return false
+	_quiere_poder = 0.0
+	var poder := carga.poderes[_poder_pedido]
+	if not carga.listo(_poder_pedido) or not poder.accion.disponible(self):
+		carga.fallido.emit(_poder_pedido)
+		return false
+	_mirar_hacia(_direccion_pulsada())
+	var hacia := _apuntar() if poder.accion is AccionZona else frente
+	_mirar_hacia(hacia)
+	carga.gastar(_poder_pedido)
+	_cambiar(Estado.PODER)
+	# Los poderes no dan energía: solo las armas.
+	poder.accion.ejecutar(self, position, hacia, _al_acertar.bind(0.0))
+	if not poder.accion is AccionRepetir:
+		_recordar(poder.accion, null, hacia)
+	return true
 
 
-func _seguir_lanzamiento() -> void:
-	# Al lanzar se sigue andando, pero más despacio.
-	velocity = _direccion_pulsada() * velocidad * 0.45
-	if _lanzado or _tiempo < _ataque.preparacion:
-		return
-	_lanzado = true
-	var golpe := _ataque.golpe
-	var proyectil: Proyectil = _ataque.proyectil.instantiate()
-	proyectil.position = position + _punteria * 6.0
-	proyectil.lanzar(_punteria, golpe)
-	add_sibling(proyectil)
-	proyectil.zona_golpe.acertado.connect(func(_zona: ZonaDano) -> void: _notar_golpe(golpe))
+func _recordar(accion: Accion, ataque: Ataque, direccion: Vector2) -> void:
+	ultimo = Repeticion.new()
+	ultimo.accion = accion
+	ultimo.ataque = ataque
+	ultimo.origen = position
+	ultimo.direccion = direccion
+	ultimo.textura = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	ultimo.volteado = sprite.flip_h
 
+
+# --- Puntería y golpes dados ---
 
 func _apuntar() -> Vector2:
 	match apuntado:
 		Apuntado.MAS_CERCANO:
-			var objetivo := _objetivo_cercano()
+			var objetivo := ZonaDano.mas_cercana(get_tree(), global_position + CENTRO, alcance_apuntado)
 			if objetivo:
 				return global_position.direction_to(objetivo.global_position - CENTRO)
 		Apuntado.LIBRE:
@@ -293,23 +324,11 @@ func _apuntar() -> Vector2:
 	return frente
 
 
-func _objetivo_cercano() -> ZonaDano:
-	var mejor: ZonaDano = null
-	var distancia := alcance_apuntado
-	for nodo in get_tree().get_nodes_in_group("objetivos"):
-		var zona := nodo as ZonaDano
-		if zona.vida.actual <= 0:
-			continue
-		var d := global_position.distance_to(zona.global_position - CENTRO)
-		if d < distancia:
-			distancia = d
-			mejor = zona
-	return mejor
-
-
-func _notar_golpe(golpe: Golpe) -> void:
-	_temblor = maxf(_temblor, 1.0 + golpe.dano * 0.5)
-	_congelar(0.03 + 0.02 * golpe.dano)
+func _al_acertar(golpe: Golpe, se_nota: bool, energia: float) -> void:
+	carga.ganar(energia)
+	if se_nota:
+		_temblor = maxf(_temblor, 1.0 + golpe.dano * 0.5)
+		_congelar(0.03 + 0.02 * golpe.dano)
 
 
 ## Detiene el juego un instante para que el golpe se note.
@@ -347,7 +366,7 @@ func _pintar(delta: float) -> void:
 	match estado:
 		Estado.LIBRE:
 			sprite.play(("andar_" if velocity != Vector2.ZERO else "quieto_") + hacia)
-		Estado.ATACANDO, Estado.ESQUIVANDO:
+		Estado.ATACANDO, Estado.PODER, Estado.ESQUIVANDO:
 			sprite.animation = "andar_" + hacia
 			sprite.pause()
 			sprite.frame = 1 if estado == Estado.ESQUIVANDO else 0
@@ -356,6 +375,11 @@ func _pintar(delta: float) -> void:
 
 	var material_sprite: ShaderMaterial = sprite.material
 	material_sprite.set_shader_parameter("cantidad", 1.0 if estado == Estado.HERIDO else 0.0)
+	# Un brillo turquesa al usar un poder.
+	material_sprite.set_shader_parameter("color", Color("6fd6cf") if estado == Estado.PODER else Color("e4e9f4"))
+	if estado == Estado.PODER:
+		material_sprite.set_shader_parameter("cantidad", 0.7 * (1.0 - _tiempo / PODER_DURACION))
+	en_mano.position = Vector2(-9.0 if sprite.flip_h else 9.0, -16.0)
 	sprite.modulate.a = 1.0
 	if estado == Estado.CAIDO:
 		sprite.modulate.a = maxf(1.0 - _tiempo * 2.0, 0.0)

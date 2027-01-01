@@ -75,15 +75,15 @@ animations = [{
 "speed": 6.0
 }]
 
-[node name="Lampara" type="Node2D" unique_id=349017478]
+[node name="Lampara" type="Node2D" unique_id=1613471399]
 
-[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=993920606]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=883092743]
 z_index = 40
 sprite_frames = SubResource("SpriteFrames_vb05t")
 animation = &"arder"
 autoplay = "arder"
 
-[node name="Brillo" type="AnimatedSprite2D" parent="." unique_id=335053504]
+[node name="Brillo" type="AnimatedSprite2D" parent="." unique_id=458487137]
 z_index = 60
 sprite_frames = SubResource("SpriteFrames_a4a1n")
 animation = &"arder"

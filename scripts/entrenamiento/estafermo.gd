@@ -1,5 +1,6 @@
 extends StaticBody2D
 ## Poste giratorio para practicar la esquiva: avisa en el suelo y luego golpea.
+## Mareado, gira sin parar y les da a los muñecos en vez de al jugador.
 
 @export var golpe: Golpe
 ## Solo se pone en marcha si el jugador está a esta distancia.
@@ -11,7 +12,11 @@ extends StaticBody2D
 @onready var vida: Vida = $Vida
 @onready var sprite: Sprite2D = $Sprite
 @onready var aviso: Sprite2D = $Aviso
+@onready var mareo: Mareo = $Mareo
 @onready var zona_golpe: ZonaGolpe = $ZonaGolpe
+
+const CAPA_JUGADOR := 4
+const CAPA_ENEMIGOS := 8
 
 enum Estado { DESCANSO, AVISO, GIRO }
 
@@ -26,9 +31,11 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_tiempo += delta
+	if estado != Estado.GIRO:
+		zona_golpe.capas = CAPA_ENEMIGOS if mareo.activo else CAPA_JUGADOR
 	match estado:
 		Estado.DESCANSO:
-			if _tiempo >= descanso and _jugador_cerca():
+			if mareo.activo and _tiempo >= 0.25 or _tiempo >= descanso and _jugador_cerca():
 				_cambiar(Estado.AVISO)
 				aviso.show()
 		Estado.AVISO:
@@ -55,7 +62,9 @@ func _jugador_cerca() -> bool:
 	return jugador != null and jugador.global_position.distance_to(global_position) < distancia
 
 
-func _al_recibir_golpe(_golpe: Golpe, _direccion: Vector2) -> void:
+func _al_recibir_golpe(golpe_recibido: Golpe, _direccion: Vector2) -> void:
+	if golpe_recibido.dano == 0:
+		return
 	var material_sprite: ShaderMaterial = sprite.material
 	material_sprite.set_shader_parameter("cantidad", 1.0)
 	await get_tree().create_timer(0.07).timeout

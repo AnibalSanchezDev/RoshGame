@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" path="res://escenas/entrenamiento/muneco.tscn" id="9_2q1h1"]
 [ext_resource type="PackedScene" path="res://escenas/entrenamiento/estafermo.tscn" id="10_lidec"]
 [ext_resource type="PackedScene" path="res://escenas/jugador/jugador.tscn" id="11_s8jf0"]
-[ext_resource type="Texture2D" path="res://arte/interfaz/vida.png" id="12_1sgxi"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/interfaz.tscn" id="12_1sgxi"]
 [ext_resource type="FontFile" path="res://fuentes/silkscreen.woff2" id="13_bcj7x"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lgkfs"]
@@ -29,145 +29,104 @@ size = Vector2(20, 320)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fiu08"]
 size = Vector2(20, 320)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vjbef"]
-atlas = ExtResource("12_1sgxi")
-region = Rect2(0, 0, 9, 9)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ecemc"]
-atlas = ExtResource("12_1sgxi")
-region = Rect2(0, 0, 9, 9)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_oqbq8"]
-atlas = ExtResource("12_1sgxi")
-region = Rect2(0, 0, 9, 9)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x80jh"]
-atlas = ExtResource("12_1sgxi")
-region = Rect2(0, 0, 9, 9)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ktdkf"]
-atlas = ExtResource("12_1sgxi")
-region = Rect2(0, 0, 9, 9)
-
-[node name="SalaPruebas" type="Node2D" unique_id=1919837228]
+[node name="SalaPruebas" type="Node2D" unique_id=75633359]
 y_sort_enabled = true
 script = ExtResource("1_s7ojh")
 
-[node name="Fondo" type="Sprite2D" parent="." unique_id=288185282]
+[node name="Fondo" type="Sprite2D" parent="." unique_id=965912601]
 z_index = -10
 texture = ExtResource("2_eob6b")
 centered = false
 
-[node name="Luz" type="Sprite2D" parent="." unique_id=1786283765]
+[node name="Luz" type="Sprite2D" parent="." unique_id=504463759]
 z_index = 50
 material = SubResource("CanvasItemMaterial_lgkfs")
 texture = ExtResource("3_16nbv")
 centered = false
 
-[node name="Limites" type="StaticBody2D" parent="." unique_id=1496053617]
+[node name="Limites" type="StaticBody2D" parent="." unique_id=1712355169]
 collision_mask = 0
 
-[node name="Arriba" type="CollisionShape2D" parent="Limites" unique_id=945702146]
+[node name="Arriba" type="CollisionShape2D" parent="Limites" unique_id=1981562769]
 position = Vector2(240, 26)
 shape = SubResource("RectangleShape2D_x4tj4")
 
-[node name="Abajo" type="CollisionShape2D" parent="Limites" unique_id=1220127716]
+[node name="Abajo" type="CollisionShape2D" parent="Limites" unique_id=786563952]
 position = Vector2(240, 298)
 shape = SubResource("RectangleShape2D_q1vcx")
 
-[node name="Izquierda" type="CollisionShape2D" parent="Limites" unique_id=455622539]
+[node name="Izquierda" type="CollisionShape2D" parent="Limites" unique_id=917762533]
 position = Vector2(-10, 144)
 shape = SubResource("RectangleShape2D_l4e30")
 
-[node name="Derecha" type="CollisionShape2D" parent="Limites" unique_id=1083109991]
+[node name="Derecha" type="CollisionShape2D" parent="Limites" unique_id=1441779935]
 position = Vector2(490, 144)
 shape = SubResource("RectangleShape2D_fiu08")
 
-[node name="Barril1" parent="." unique_id=1026771675 instance=ExtResource("4_hx6t1")]
+[node name="Barril1" parent="." unique_id=1195997091 instance=ExtResource("4_hx6t1")]
 position = Vector2(24, 74)
 
-[node name="Anfora1" parent="." unique_id=445900624 instance=ExtResource("5_rntol")]
+[node name="Anfora1" parent="." unique_id=1504546821 instance=ExtResource("5_rntol")]
 position = Vector2(44, 73)
 
-[node name="Barril2" parent="." unique_id=2075108359 instance=ExtResource("4_hx6t1")]
+[node name="Barril2" parent="." unique_id=75782391 instance=ExtResource("4_hx6t1")]
 position = Vector2(456, 74)
 
-[node name="Barril3" parent="." unique_id=641198428 instance=ExtResource("4_hx6t1")]
+[node name="Barril3" parent="." unique_id=206767061 instance=ExtResource("4_hx6t1")]
 position = Vector2(437, 76)
 
-[node name="Mesa1" parent="." unique_id=1015855093 instance=ExtResource("6_6nyal")]
+[node name="Mesa1" parent="." unique_id=528120048 instance=ExtResource("6_6nyal")]
 position = Vector2(62, 250)
 
-[node name="Taburete1" parent="." unique_id=570278749 instance=ExtResource("7_bigvj")]
+[node name="Taburete1" parent="." unique_id=604292479 instance=ExtResource("7_bigvj")]
 position = Vector2(100, 246)
 
-[node name="Barril4" parent="." unique_id=646296424 instance=ExtResource("4_hx6t1")]
+[node name="Barril4" parent="." unique_id=895830801 instance=ExtResource("4_hx6t1")]
 position = Vector2(456, 270)
 
-[node name="Anfora2" parent="." unique_id=55683662 instance=ExtResource("5_rntol")]
+[node name="Anfora2" parent="." unique_id=1501213670 instance=ExtResource("5_rntol")]
 position = Vector2(436, 272)
 
-[node name="Anfora3" parent="." unique_id=710406633 instance=ExtResource("5_rntol")]
+[node name="Anfora3" parent="." unique_id=1181031019 instance=ExtResource("5_rntol")]
 position = Vector2(24, 140)
 
-[node name="Lampara1" parent="." unique_id=349017478 instance=ExtResource("8_e3q8n")]
+[node name="Lampara1" parent="." unique_id=1613471399 instance=ExtResource("8_e3q8n")]
 position = Vector2(140, 17)
 
-[node name="Lampara2" parent="." unique_id=738998605 instance=ExtResource("8_e3q8n")]
+[node name="Lampara2" parent="." unique_id=1118764481 instance=ExtResource("8_e3q8n")]
 position = Vector2(240, 17)
 
-[node name="Lampara3" parent="." unique_id=68571847 instance=ExtResource("8_e3q8n")]
+[node name="Lampara3" parent="." unique_id=2004426436 instance=ExtResource("8_e3q8n")]
 position = Vector2(340, 17)
 
-[node name="Muneco1" parent="." unique_id=492216480 instance=ExtResource("9_2q1h1")]
+[node name="Muneco1" parent="." unique_id=695697711 instance=ExtResource("9_2q1h1")]
 position = Vector2(128, 120)
 
-[node name="Muneco2" parent="." unique_id=1161600743 instance=ExtResource("9_2q1h1")]
+[node name="Muneco2" parent="." unique_id=1055376423 instance=ExtResource("9_2q1h1")]
 position = Vector2(352, 120)
 
-[node name="Estafermo" parent="." unique_id=1293581037 instance=ExtResource("10_lidec")]
+[node name="Estafermo" parent="." unique_id=508427550 instance=ExtResource("10_lidec")]
 position = Vector2(352, 226)
 
-[node name="Jugador" parent="." unique_id=1351014408 instance=ExtResource("11_s8jf0")]
+[node name="Jugador" parent="." unique_id=305848985 instance=ExtResource("11_s8jf0")]
 position = Vector2(240, 176)
 
-[node name="Interfaz" type="CanvasLayer" parent="." unique_id=489213923]
+[node name="Muneco3" parent="." unique_id=1354660093 instance=ExtResource("9_2q1h1")]
+position = Vector2(384, 238)
 
-[node name="Vida" type="HBoxContainer" parent="Interfaz" unique_id=1566929994]
-offset_left = 6.0
-offset_top = 6.0
-offset_right = 6.0
-offset_bottom = 6.0
-theme_override_constants/separation = 2
+[node name="Interfaz" parent="." unique_id=645585635 instance=ExtResource("12_1sgxi")]
 
-[node name="Gota1" type="TextureRect" parent="Interfaz/Vida" unique_id=1291059443]
-layout_mode = 2
-texture = SubResource("AtlasTexture_vjbef")
+[node name="Pruebas" type="CanvasLayer" parent="." unique_id=1306180023]
 
-[node name="Gota2" type="TextureRect" parent="Interfaz/Vida" unique_id=450486550]
-layout_mode = 2
-texture = SubResource("AtlasTexture_ecemc")
-
-[node name="Gota3" type="TextureRect" parent="Interfaz/Vida" unique_id=837738218]
-layout_mode = 2
-texture = SubResource("AtlasTexture_oqbq8")
-
-[node name="Gota4" type="TextureRect" parent="Interfaz/Vida" unique_id=115886375]
-layout_mode = 2
-texture = SubResource("AtlasTexture_x80jh")
-
-[node name="Gota5" type="TextureRect" parent="Interfaz/Vida" unique_id=1391107174]
-layout_mode = 2
-texture = SubResource("AtlasTexture_ktdkf")
-
-[node name="Ayuda" type="HBoxContainer" parent="Interfaz" unique_id=598071680]
+[node name="Ayuda" type="HBoxContainer" parent="Pruebas" unique_id=670544577]
+offset_left = 54.0
 offset_top = 166.0
-offset_right = 320.0
+offset_right = 316.0
 offset_bottom = 176.0
-theme_override_constants/separation = 14
-alignment = 1
+theme_override_constants/separation = 10
+alignment = 2
 
-[node name="Mover" type="Label" parent="Interfaz/Ayuda" unique_id=1334048461]
+[node name="Mover" type="Label" parent="Pruebas/Ayuda" unique_id=598046172]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("13_bcj7x")
 theme_override_font_sizes/font_size = 8
@@ -176,7 +135,7 @@ theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333
 theme_override_constants/outline_size = 2
 text = "WASD Mover"
 
-[node name="Atacar" type="Label" parent="Interfaz/Ayuda" unique_id=1023131167]
+[node name="Atacar" type="Label" parent="Pruebas/Ayuda" unique_id=145623523]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("13_bcj7x")
 theme_override_font_sizes/font_size = 8
@@ -185,7 +144,7 @@ theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333
 theme_override_constants/outline_size = 2
 text = "J Atacar"
 
-[node name="Esquivar" type="Label" parent="Interfaz/Ayuda" unique_id=1817660290]
+[node name="Esquivar" type="Label" parent="Pruebas/Ayuda" unique_id=1940921802]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("13_bcj7x")
 theme_override_font_sizes/font_size = 8
@@ -194,7 +153,16 @@ theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333
 theme_override_constants/outline_size = 2
 text = "Espacio Esquivar"
 
-[node name="Opciones" type="VBoxContainer" parent="Interfaz" unique_id=1387526874]
+[node name="Poderes" type="Label" parent="Pruebas/Ayuda" unique_id=1945269895]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("13_bcj7x")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "Q E Poderes"
+
+[node name="Opciones" type="VBoxContainer" parent="Pruebas" unique_id=1273678591]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -205,17 +173,17 @@ offset_bottom = 4.0
 grow_horizontal = 0
 theme_override_constants/separation = 0
 
-[node name="Arma" type="Label" parent="Interfaz/Opciones" unique_id=1815493668]
+[node name="Dios" type="Label" parent="Pruebas/Opciones" unique_id=1249453575]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("13_bcj7x")
 theme_override_font_sizes/font_size = 8
 theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
 theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
 theme_override_constants/outline_size = 2
-text = "Arma"
+text = "Dios"
 horizontal_alignment = 2
 
-[node name="Apuntado" type="Label" parent="Interfaz/Opciones" unique_id=200983134]
+[node name="Apuntado" type="Label" parent="Pruebas/Opciones" unique_id=799997180]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("13_bcj7x")
 theme_override_font_sizes/font_size = 8

@@ -6,6 +6,7 @@ extends StaticBody2D
 @onready var vida: Vida = $Vida
 @onready var sprite: Sprite2D = $Sprite
 @onready var briznas: CPUParticles2D = $Briznas
+@onready var mareo: Mareo = $Mareo
 @onready var forma: CollisionShape2D = $Colision
 
 var _animacion: Tween
@@ -16,7 +17,14 @@ func _ready() -> void:
 	vida.agotada.connect(_al_agotarse)
 
 
-func _al_recibir_golpe(_golpe: Golpe, direccion: Vector2) -> void:
+func _process(_delta: float) -> void:
+	# Mareado, se tambalea.
+	sprite.position.x = roundf(sin(Time.get_ticks_msec() * 0.008) * 2.0) if mareo.activo else 0.0
+
+
+func _al_recibir_golpe(golpe: Golpe, direccion: Vector2) -> void:
+	if golpe.dano == 0:
+		return
 	briznas.direction = direccion
 	briznas.restart()
 	sprite.flip_h = direccion.x < 0.0

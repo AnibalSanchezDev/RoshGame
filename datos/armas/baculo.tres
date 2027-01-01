@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Arma" format=3]
+
+[ext_resource type="Script" path="res://scripts/combate/ataque.gd" id="1_reft6"]
+[ext_resource type="PackedScene" path="res://escenas/vecinos/vecino.tscn" id="2_cdpcx"]
+[ext_resource type="Script" path="res://scripts/combate/golpe.gd" id="3_h4bbv"]
+[ext_resource type="Script" path="res://scripts/acciones/accion_invocar.gd" id="4_y3e1q"]
+[ext_resource type="Texture2D" path="res://arte/armas/baculo.png" id="5_5agnb"]
+[ext_resource type="Script" path="res://scripts/combate/arma.gd" id="6_vl24s"]
+
+[sub_resource type="Resource" id="Resource_22pin"]
+script = ExtResource("3_h4bbv")
+empuje = 40.0
+etiquetas = Array[StringName]([&"invocado"])
+
+[sub_resource type="Resource" id="Resource_0gnr2"]
+script = ExtResource("4_y3e1q")
+escena = ExtResource("2_cdpcx")
+golpe = SubResource("Resource_22pin")
+maximo = 3
+
+[sub_resource type="Resource" id="Resource_t7lhi"]
+script = ExtResource("1_reft6")
+preparacion = 0.1
+activo = 0.06
+recuperacion = 0.3
+energia = 6.0
+accion = SubResource("Resource_0gnr2")
+en_mano = ExtResource("5_5agnb")
+siempre_al_frente = true
+
+[resource]
+script = ExtResource("6_vl24s")
+nombre = "Báculo"
+ataques = Array[ExtResource("1_reft6")]([SubResource("Resource_t7lhi")])

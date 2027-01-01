@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interfaz/interfaz.gd" id="1_nd841"]
+[ext_resource type="Texture2D" path="res://arte/interfaz/vida.png" id="2_6v4fd"]
+[ext_resource type="Script" path="res://scripts/interfaz/icono_poder.gd" id="3_8jl4y"]
+[ext_resource type="FontFile" path="res://fuentes/silkscreen.woff2" id="4_4wubh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23pcf"]
+atlas = ExtResource("2_6v4fd")
+region = Rect2(0, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bt50s"]
+atlas = ExtResource("2_6v4fd")
+region = Rect2(0, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8nxaq"]
+atlas = ExtResource("2_6v4fd")
+region = Rect2(0, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8s68"]
+atlas = ExtResource("2_6v4fd")
+region = Rect2(0, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t7jee"]
+atlas = ExtResource("2_6v4fd")
+region = Rect2(0, 0, 9, 9)
+
+[node name="Interfaz" type="CanvasLayer" unique_id=645585635]
+script = ExtResource("1_nd841")
+
+[node name="Vida" type="HBoxContainer" parent="." unique_id=1787133738]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 6.0
+offset_bottom = 6.0
+theme_override_constants/separation = 2
+
+[node name="Gota1" type="TextureRect" parent="Vida" unique_id=115072115]
+layout_mode = 2
+texture = SubResource("AtlasTexture_23pcf")
+
+[node name="Gota2" type="TextureRect" parent="Vida" unique_id=1674233988]
+layout_mode = 2
+texture = SubResource("AtlasTexture_bt50s")
+
+[node name="Gota3" type="TextureRect" parent="Vida" unique_id=145962792]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8nxaq")
+
+[node name="Gota4" type="TextureRect" parent="Vida" unique_id=1972073993]
+layout_mode = 2
+texture = SubResource("AtlasTexture_p8s68")
+
+[node name="Gota5" type="TextureRect" parent="Vida" unique_id=1834808370]
+layout_mode = 2
+texture = SubResource("AtlasTexture_t7jee")
+
+[node name="Energia" type="ColorRect" parent="." unique_id=148349776]
+offset_left = 5.0
+offset_top = 18.0
+offset_right = 60.0
+offset_bottom = 24.0
+color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+
+[node name="Fondo" type="ColorRect" parent="Energia" unique_id=1678098618]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 54.0
+offset_bottom = 5.0
+color = Color(0.17254902, 0.20392157, 0.34509805, 1)
+
+[node name="Lleno" type="ColorRect" parent="Energia" unique_id=588276963]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 27.0
+offset_bottom = 5.0
+color = Color(0.9098039, 0.5882353, 0.2901961, 1)
+
+[node name="Poder1" type="Control" parent="." unique_id=231806757]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 144.0
+offset_right = 26.0
+offset_bottom = 164.0
+script = ExtResource("3_8jl4y")
+
+[node name="Tecla1" type="Label" parent="." unique_id=376919842]
+offset_left = 6.0
+offset_top = 165.0
+offset_right = 26.0
+offset_bottom = 188.0
+theme_override_fonts/font = ExtResource("4_4wubh")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "Q"
+horizontal_alignment = 1
+
+[node name="Poder2" type="Control" parent="." unique_id=1935725573]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 30.0
+offset_top = 144.0
+offset_right = 50.0
+offset_bottom = 164.0
+script = ExtResource("3_8jl4y")
+indice = 1
+
+[node name="Tecla2" type="Label" parent="." unique_id=1088798075]
+offset_left = 30.0
+offset_top = 165.0
+offset_right = 50.0
+offset_bottom = 188.0
+theme_override_fonts/font = ExtResource("4_4wubh")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "E"
+horizontal_alignment = 1

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Poder" format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/vecinos/vecino.tscn" id="1_0mq4w"]
+[ext_resource type="Script" path="res://scripts/combate/golpe.gd" id="2_enfkn"]
+[ext_resource type="Script" path="res://scripts/acciones/accion_invocar.gd" id="3_am18k"]
+[ext_resource type="Texture2D" path="res://arte/poderes/iconos.png" id="4_n8oer"]
+[ext_resource type="Script" path="res://scripts/poderes/poder.gd" id="5_rway0"]
+
+[sub_resource type="Resource" id="Resource_gqhc5"]
+script = ExtResource("2_enfkn")
+empuje = 40.0
+etiquetas = Array[StringName]([&"invocado"])
+
+[sub_resource type="Resource" id="Resource_4s006"]
+script = ExtResource("3_am18k")
+escena = ExtResource("1_0mq4w")
+golpe = SubResource("Resource_gqhc5")
+cantidad = 4
+duracion = 6.0
+distancia = 24.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy6tg"]
+atlas = ExtResource("4_n8oer")
+region = Rect2(0, 0, 16, 16)
+
+[resource]
+script = ExtResource("5_rway0")
+nombre = "Verbena"
+descripcion = "Aparecen vecinos de fiesta que pelean contigo unos segundos."
+icono = SubResource("AtlasTexture_gy6tg")
+recarga = 12.0
+coste = 50.0
+accion = SubResource("Resource_4s006")
