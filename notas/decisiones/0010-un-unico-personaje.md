@@ -1,0 +1,29 @@
+---
+tipo: decision
+estado: en principio
+fecha: 2027-01-01
+tags: [decision, personajes]
+---
+
+# Un único personaje jugable
+
+**Decisión:** por el momento, el jugador lleva siempre al mismo personaje. Lo que cambia es el dios, que le da el arma inicial. Esa arma se puede modificar después.
+
+## Por qué
+
+La idea es que haya distintos dioses, no distintos campeones.
+
+## Qué implica
+
+- El ataque del arma va aparte de los poderes: [Ataque, esquiva y dos poderes](0030-acciones-del-jugador.md).
+- El herrero y los demás vecinos son personajes no jugables con los que se consiguen cosas y mejoras.
+- Personalizar al personaje es una posibilidad, no un compromiso.
+- Sustituye a la idea inicial de varios campeones o trabajadores del pueblo jugables.
+
+## Relacionado
+
+- [Un dios por partida](0009-un-dios-por-partida.md)
+- [La taberna es el centro](0015-la-taberna-es-el-centro.md)
+- [Cinco formas de atacar](0016-formas-de-atacar.md)
+- [El robo de los nombres](../ideas/robo-de-los-nombres.md)
+- [Inicio](../inicio.md)
