@@ -1,0 +1,5 @@
+# Caché que Godot crea en cada ordenador
+.godot/
+# Juegos exportados
+/build/
+*.tmp

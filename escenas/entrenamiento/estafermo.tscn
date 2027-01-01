@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/entrenamiento/estafermo.gd" id="1_t77e6"]
+[ext_resource type="Script" path="res://scripts/combate/golpe.gd" id="2_r81cj"]
+[ext_resource type="Shader" path="res://scripts/combate/destello.gdshader" id="3_8cvsl"]
+[ext_resource type="Texture2D" path="res://arte/entrenamiento/estafermo.png" id="4_2w1gp"]
+[ext_resource type="Script" path="res://scripts/combate/vida.gd" id="5_3pl0y"]
+[ext_resource type="Script" path="res://scripts/combate/zona_dano.gd" id="6_xp4r4"]
+[ext_resource type="Texture2D" path="res://arte/entrenamiento/aviso.png" id="7_egykg"]
+[ext_resource type="Script" path="res://scripts/combate/zona_golpe.gd" id="8_cxl04"]
+
+[sub_resource type="Resource" id="Resource_avtdw"]
+script = ExtResource("2_r81cj")
+empuje = 190.0
+etiquetas = Array[StringName]([&"empujar"])
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yty1p"]
+resource_local_to_scene = true
+shader = ExtResource("3_8cvsl")
+shader_parameter/color = null
+shader_parameter/cantidad = null
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5w4kt"]
+size = Vector2(16, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6gh0l"]
+size = Vector2(16, 16)
+
+[node name="Estafermo" type="StaticBody2D" unique_id=1293581037]
+collision_mask = 0
+script = ExtResource("1_t77e6")
+golpe = SubResource("Resource_avtdw")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=565321216]
+material = SubResource("ShaderMaterial_yty1p")
+position = Vector2(0, -21)
+texture = ExtResource("4_2w1gp")
+hframes = 8
+
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=2112702805]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_5w4kt")
+
+[node name="Vida" type="Node" parent="." unique_id=590556683]
+script = ExtResource("5_3pl0y")
+maxima = 1
+inagotable = true
+
+[node name="ZonaDano" type="Area2D" parent="." unique_id=1270563269 node_paths=PackedStringArray("vida") groups=["objetivos"]]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_xp4r4")
+vida = NodePath("../Vida")
+
+[node name="Forma" type="CollisionShape2D" parent="ZonaDano" unique_id=664589857]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_6gh0l")
+
+[node name="Aviso" type="Sprite2D" parent="." unique_id=1782921760]
+z_index = -5
+position = Vector2(0, -3)
+texture = ExtResource("7_egykg")
+hframes = 5
+
+[node name="ZonaGolpe" type="Area2D" parent="." unique_id=1707774777]
+position = Vector2(0, -3)
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("8_cxl04")
+
+[node name="Forma" type="CollisionPolygon2D" parent="ZonaGolpe" unique_id=414661834]
+polygon = PackedVector2Array(40, 0, 36.95518, 10.715137, 28.284271, 19.79899, 15.307338, 25.868628, 2.4492936e-15, 28, -15.307338, 25.868628, -28.284271, 19.79899, -36.95518, 10.715137, -40, 3.429011e-15, -36.95518, -10.715137, -28.284271, -19.79899, -15.307338, -25.868628, -7.34788e-15, -28, 15.307338, -25.868628, 28.284271, -19.79899, 36.95518, -10.715137)

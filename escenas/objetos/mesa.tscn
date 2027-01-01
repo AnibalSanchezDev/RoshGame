@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://arte/objetos/mesa.png" id="1_kdfjn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8lcp"]
+size = Vector2(40, 20)
+
+[node name="Mesa" type="StaticBody2D" unique_id=1015855093]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=147961359]
+position = Vector2(0, -17)
+texture = ExtResource("1_kdfjn")
+
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=418812748]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_x8lcp")

@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="Arma" format=3]
+
+[ext_resource type="Script" path="res://scripts/combate/ataque.gd" id="1_gqii8"]
+[ext_resource type="Script" path="res://scripts/combate/golpe.gd" id="2_yk68s"]
+[ext_resource type="Script" path="res://scripts/combate/arma.gd" id="3_6wvel"]
+
+[sub_resource type="Resource" id="Resource_eo7nw"]
+script = ExtResource("2_yk68s")
+empuje = 90.0
+etiquetas = Array[StringName]([&"empujar"])
+
+[sub_resource type="Resource" id="Resource_ue03n"]
+script = ExtResource("1_gqii8")
+golpe = SubResource("Resource_eo7nw")
+animacion = &"tajo"
+recuperacion = 0.12
+avance = 70.0
+radio = 15.0
+
+[sub_resource type="Resource" id="Resource_ta6a5"]
+script = ExtResource("2_yk68s")
+empuje = 90.0
+etiquetas = Array[StringName]([&"empujar"])
+
+[sub_resource type="Resource" id="Resource_vm5lw"]
+script = ExtResource("1_gqii8")
+golpe = SubResource("Resource_ta6a5")
+animacion = &"reves"
+preparacion = 0.05
+recuperacion = 0.12
+avance = 70.0
+radio = 15.0
+
+[sub_resource type="Resource" id="Resource_076st"]
+script = ExtResource("2_yk68s")
+dano = 2
+empuje = 170.0
+etiquetas = Array[StringName]([&"empujar"])
+
+[sub_resource type="Resource" id="Resource_7dh6q"]
+script = ExtResource("1_gqii8")
+golpe = SubResource("Resource_076st")
+animacion = &"giro"
+giro = true
+preparacion = 0.12
+activo = 0.16
+recuperacion = 0.22
+avance = 40.0
+alcance = 0.0
+radio = 30.0
+
+[resource]
+script = ExtResource("3_6wvel")
+nombre = "Bastón"
+ataques = Array[ExtResource("1_gqii8")]([SubResource("Resource_ue03n"), SubResource("Resource_vm5lw"), SubResource("Resource_7dh6q")])

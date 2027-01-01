@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/entrenamiento/muneco.gd" id="1_jlcke"]
+[ext_resource type="Shader" path="res://scripts/combate/destello.gdshader" id="2_sxu2v"]
+[ext_resource type="Texture2D" path="res://arte/entrenamiento/muneco.png" id="3_1nf2k"]
+[ext_resource type="Script" path="res://scripts/combate/vida.gd" id="4_b05xx"]
+[ext_resource type="Script" path="res://scripts/combate/zona_dano.gd" id="5_u0c62"]
+[ext_resource type="Texture2D" path="res://arte/entrenamiento/brizna.png" id="6_6h8ih"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gvuxt"]
+resource_local_to_scene = true
+shader = ExtResource("2_sxu2v")
+shader_parameter/color = null
+shader_parameter/cantidad = null
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1sxj"]
+size = Vector2(12, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_478y7"]
+size = Vector2(16, 16)
+
+[node name="Muneco" type="StaticBody2D" unique_id=492216480]
+collision_mask = 0
+script = ExtResource("1_jlcke")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1303357536]
+material = SubResource("ShaderMaterial_gvuxt")
+position = Vector2(0, -15)
+texture = ExtResource("3_1nf2k")
+hframes = 3
+
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=165464084]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_n1sxj")
+
+[node name="Vida" type="Node" parent="." unique_id=536568104]
+script = ExtResource("4_b05xx")
+maxima = 8
+
+[node name="ZonaDano" type="Area2D" parent="." unique_id=551157327 node_paths=PackedStringArray("vida") groups=["objetivos"]]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_u0c62")
+vida = NodePath("../Vida")
+
+[node name="Forma" type="CollisionShape2D" parent="ZonaDano" unique_id=501693979]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_478y7")
+
+[node name="Briznas" type="CPUParticles2D" parent="." unique_id=266114940]
+z_index = 1
+position = Vector2(0, -14)
+emitting = false
+amount = 10
+texture = ExtResource("6_6h8ih")
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+spread = 50.0
+gravity = Vector2(0, 170)
+initial_velocity_min = 40.0
+initial_velocity_max = 90.0
