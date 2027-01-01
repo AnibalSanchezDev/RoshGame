@@ -9,6 +9,8 @@ enum Lado { NORTE, ESTE, SUR, OESTE }
 enum Estado { TAPIADA, CERRADA, ABIERTA }
 
 const DIRECCIONES: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+## Más lejos que esto de la puerta no se puede estar cruzándola.
+const ANCHO := 48.0
 ## A qué distancia de la puerta aparece quien entra por ella.
 const PASO := 24.0
 
@@ -45,5 +47,7 @@ func poner(nuevo: Estado) -> void:
 
 
 func _al_entrar(cuerpo: Node2D) -> void:
-	if estado == Estado.ABIERTA and cuerpo is Jugador:
+	# Al cambiar de calle, la física aún ve un instante al jugador donde estaba antes.
+	var esta_aqui := cuerpo.global_position.distance_to(global_position) < ANCHO
+	if estado == Estado.ABIERTA and cuerpo is Jugador and esta_aqui:
 		cruzada.emit(self)

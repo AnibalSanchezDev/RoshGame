@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/combate/golpe.gd" id="3_h4bbv"]
 [ext_resource type="Script" path="res://scripts/acciones/accion_invocar.gd" id="4_y3e1q"]
 [ext_resource type="Texture2D" path="res://arte/armas/baculo.png" id="5_5agnb"]
+[ext_resource type="Texture2D" path="res://arte/taberna/iconos.png" id="6_cdpcx"]
 [ext_resource type="Script" path="res://scripts/combate/arma.gd" id="6_vl24s"]
 
 [sub_resource type="Resource" id="Resource_22pin"]
@@ -28,7 +29,13 @@ accion = SubResource("Resource_0gnr2")
 en_mano = ExtResource("5_5agnb")
 siempre_al_frente = true
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdpcx"]
+atlas = ExtResource("6_cdpcx")
+region = Rect2(16, 0, 16, 16)
+
 [resource]
 script = ExtResource("6_vl24s")
 nombre = "Báculo"
+descripcion = "Llama vecinos de fiesta que pelean por ti."
+icono = SubResource("AtlasTexture_cdpcx")
 ataques = Array[ExtResource("1_reft6")]([SubResource("Resource_t7lhi")])

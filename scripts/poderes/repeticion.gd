@@ -19,8 +19,7 @@ func potenciada(veces: float) -> Repeticion:
 	copia.textura = textura
 	copia.volteado = volteado
 	if ataque:
-		copia.ataque = ataque.duplicate()
-		copia.ataque.golpe = ataque.golpe.potenciado(veces)
+		copia.ataque = ataque.potenciado(veces)
 	if accion:
 		copia.accion = accion.potenciada(veces)
 	return copia

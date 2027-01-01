@@ -8,9 +8,14 @@ var fallos := 0
 var zona: Zona = load("res://datos/zonas/calles_del_pueblo.tres")
 var partida: Partida
 var pj: Jugador
+## Veces que se ha acabado en una calle que no tocaba.
+var saltos := 0
 
 
 func _initialize() -> void:
+	# Sin las mejoras de la partida guardada de verdad.
+	Progreso.ruta = "user://sin_progreso.cfg"
+	Progreso.cargar()
 	_probar()
 
 
@@ -158,21 +163,16 @@ func _probar_partida() -> void:
 	_comprobar(partida.calle.casilla == primera and partida.calle.enemigos().is_empty(), "una calle tranquila sigue tranquila")
 
 	# Recorre el mapa entero andando, hasta vencer al jefe.
-	await _recorrer(primera, {inicio: true, primera: true})
+	# El jefe va al final, porque al vencerlo se acaba la partida.
+	await _recorrer(primera, {inicio: true, primera: true, partida.mapa.jefe: true})
+	await _recorrer(primera, {primera: true})
 	var todas := partida.mapa.casillas.values().all(func(c: Mapa.Casilla) -> bool: return c.limpia)
+	_comprobar(saltos == 0, "cada puerta lleva a la calle de al lado y a ninguna más")
 	_comprobar(todas, "se puede recorrer el mapa entero y vencer al jefe")
 
-	var mapa := partida.mapa
-	partida.semilla = 0
-	pj._inmune = 0.0
-	pj.vida.invulnerable = false
-	pj.vida.recibir(_golpe(), Vector2.RIGHT)
-	await _esperar(75)
-	_comprobar(partida.mapa != mapa and partida.calle.casilla.tipo == Mapa.Tipo.INICIO, "al caer empieza un mapa nuevo")
-	_comprobar(pj.vida.actual == 5 and pj.estado == Jugador.Estado.LIBRE, "con toda la vida")
 
-
-func _recorrer(casilla: Mapa.Casilla, vistas: Dictionary) -> void:
+## Entra en todas las que no estén en vistas. Si llega al jefe, lo vence y ya no sigue.
+func _recorrer(casilla: Mapa.Casilla, vistas: Dictionary) -> bool:
 	for direccion in casilla.puertas:
 		var otra := partida.mapa.vecina(casilla, direccion)
 		if otra in vistas:
@@ -181,11 +181,13 @@ func _recorrer(casilla: Mapa.Casilla, vistas: Dictionary) -> void:
 		await _cruzar(direccion)
 		if partida.calle.casilla != otra:
 			_comprobar(false, "no se llega de %s a %s" % [casilla.escena.resource_path, otra.escena.resource_path])
-			return
+			return true
 		pj._inmune = 99.0
 		await _despertar_a_todos()
-		await _recorrer(otra, vistas)
+		if otra == partida.mapa.jefe or await _recorrer(otra, vistas):
+			return true
 		await _cruzar(-direccion)
+	return false
 
 
 # --- Ayudas ---
@@ -202,9 +204,11 @@ func _despertar_a_todos() -> void:
 
 ## Lo pone delante de la puerta y cruza andando.
 func _cruzar(direccion: Vector2i) -> void:
+	var destino := partida.mapa.vecina(partida.calle.casilla, direccion)
 	pj.position = partida.calle.puerta_hacia(direccion).entrada()
 	await _andar(direccion, 40)
-	await _esperar(20)
+	await _esperar(30)
+	saltos += int(partida.calle.casilla != destino)
 
 
 func _andar(direccion: Vector2i, fotogramas: int) -> void:

@@ -28,5 +28,14 @@ extends Resource
 @export var radio := 14.0
 
 
+func potenciado(veces: float) -> Ataque:
+	var copia: Ataque = duplicate()
+	if golpe:
+		copia.golpe = golpe.potenciado(veces)
+	if accion:
+		copia.accion = accion.potenciada(veces)
+	return copia
+
+
 func duracion() -> float:
 	return preparacion + activo + recuperacion

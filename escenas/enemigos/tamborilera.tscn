@@ -75,6 +75,7 @@ animations = [{
 collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_cua0s")
+monedas = 3
 velocidad = 40.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1019881188]

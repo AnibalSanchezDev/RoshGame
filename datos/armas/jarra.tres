@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://escenas/armas/jarra.tscn" id="2_u8mav"]
 [ext_resource type="Script" path="res://scripts/combate/golpe.gd" id="3_1q5pi"]
 [ext_resource type="Script" path="res://scripts/acciones/accion_proyectil.gd" id="4_qvqtq"]
+[ext_resource type="Texture2D" path="res://arte/taberna/iconos.png" id="5_u8mav"]
 [ext_resource type="Script" path="res://scripts/combate/arma.gd" id="5_v4sq8"]
 
 [sub_resource type="Resource" id="Resource_1rnr2"]
@@ -24,7 +25,13 @@ recuperacion = 0.2
 energia = 10.0
 accion = SubResource("Resource_q3blc")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8mav"]
+atlas = ExtResource("5_u8mav")
+region = Rect2(0, 0, 16, 16)
+
 [resource]
 script = ExtResource("5_v4sq8")
 nombre = "Jarra"
+descripcion = "Se lanza lejos y se rompe contra lo que pilla."
+icono = SubResource("AtlasTexture_u8mav")
 ataques = Array[ExtResource("1_a5a4m")]([SubResource("Resource_mlhfv")])

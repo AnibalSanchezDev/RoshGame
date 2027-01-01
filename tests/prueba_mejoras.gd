@@ -9,6 +9,9 @@ var calle: Calle
 
 
 func _initialize() -> void:
+	# Sin las mejoras de la partida guardada de verdad.
+	Progreso.ruta = "user://sin_progreso.cfg"
+	Progreso.cargar()
 	_probar()
 
 
@@ -128,7 +131,7 @@ func _probar_a_la_espera() -> void:
 func _probar_altar() -> void:
 	await _con("etilio", "")
 	var evento := await _ir_al_evento("altar")
-	_comprobar(partida.calle.casilla.limpia and evento.cartel.visible, "al acercarse a un evento sale su cartel")
+	_comprobar(partida.calle.casilla.limpia and evento.atencion.cartel.visible, "al acercarse a un evento sale su cartel")
 	await _pulsar("atacar")
 	await _esperar(20)
 	_comprobar(partida.panel.visible and paused, "se abre el menú y el juego se para")

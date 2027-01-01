@@ -80,6 +80,7 @@ animations = [{
 collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_nncp2")
+monedas = 3
 golpe = SubResource("Resource_vur4g")
 farolillo = ExtResource("3_u8qnn")
 velocidad = 46.0

@@ -85,6 +85,7 @@ animations = [{
 collision_layer = 0
 motion_mode = 1
 script = ExtResource("1_dcc88")
+monedas = 25
 golpe_onda = SubResource("Resource_tpp6a")
 golpe_embestida = SubResource("Resource_s5tmu")
 onda = ExtResource("3_njtab")

@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interfaz/resumen.gd" id="1_gclt5"]
+[ext_resource type="Texture2D" path="res://arte/taberna/moneda.png" id="2_m0ihl"]
+[ext_resource type="FontFile" path="res://fuentes/silkscreen.woff2" id="3_5311f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pw3f"]
+atlas = ExtResource("2_m0ihl")
+region = Rect2(0, 0, 12, 12)
+
+[node name="Resumen" type="CanvasLayer" unique_id=77859162]
+process_mode = 3
+layer = 6
+script = ExtResource("1_gclt5")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=187828474]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05882353, 0.05490196, 0.13333334, 0.9)
+
+[node name="Moneda" type="Sprite2D" parent="." unique_id=868069420]
+position = Vector2(160, 76)
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_6pw3f")
+
+[node name="Titulo" type="Label" parent="." unique_id=2098337793]
+offset_top = 44.0
+offset_right = 320.0
+offset_bottom = 67.0
+theme_override_fonts/font = ExtResource("3_5311f")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 0.8862745, 0.627451, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "T"
+horizontal_alignment = 1
+
+[node name="Ganadas" type="Label" parent="." unique_id=1553387903]
+offset_top = 96.0
+offset_right = 320.0
+offset_bottom = 119.0
+theme_override_fonts/font = ExtResource("3_5311f")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.6039216, 0.6509804, 0.7764706, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "G"
+horizontal_alignment = 1
+
+[node name="Quedan" type="Label" parent="." unique_id=1420690358]
+offset_top = 110.0
+offset_right = 320.0
+offset_bottom = 133.0
+theme_override_fonts/font = ExtResource("3_5311f")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "Q"
+horizontal_alignment = 1
+
+[node name="Ayuda" type="Label" parent="." unique_id=2041418013]
+offset_top = 163.0
+offset_right = 320.0
+offset_bottom = 186.0
+theme_override_fonts/font = ExtResource("3_5311f")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.6039216, 0.6509804, 0.7764706, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "J Volver a la taberna"
+horizontal_alignment = 1

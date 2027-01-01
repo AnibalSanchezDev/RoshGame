@@ -1,0 +1,107 @@
+{
+ "etilio": {
+  "cuadro": [
+   112,
+   112
+  ],
+  "pies": [
+   56,
+   108
+  ],
+  "animaciones": [
+   {
+    "nombre": "quieto",
+    "archivo": "tiras/etilio_quieto.png",
+    "fila": 0,
+    "cuadros": 14,
+    "ms": 120,
+    "fps": 8.3,
+    "bucle": true
+   },
+   {
+    "nombre": "hablar",
+    "archivo": "tiras/etilio_hablar.png",
+    "fila": 1,
+    "cuadros": 16,
+    "ms": 105,
+    "fps": 9.5,
+    "bucle": true
+   },
+   {
+    "nombre": "beber",
+    "archivo": "tiras/etilio_beber.png",
+    "fila": 2,
+    "cuadros": 26,
+    "ms": 85,
+    "fps": 11.8,
+    "bucle": false
+   },
+   {
+    "nombre": "elegido",
+    "archivo": "tiras/etilio_elegido.png",
+    "fila": 3,
+    "cuadros": 24,
+    "ms": 75,
+    "fps": 13.3,
+    "bucle": false
+   }
+  ]
+ },
+ "posfacio": {
+  "cuadro": [
+   112,
+   112
+  ],
+  "pies": [
+   56,
+   108
+  ],
+  "animaciones": [
+   {
+    "nombre": "quieto",
+    "archivo": "tiras/posfacio_quieto.png",
+    "fila": 0,
+    "cuadros": 14,
+    "ms": 105,
+    "fps": 9.5,
+    "bucle": true
+   },
+   {
+    "nombre": "hablar",
+    "archivo": "tiras/posfacio_hablar.png",
+    "fila": 1,
+    "cuadros": 16,
+    "ms": 90,
+    "fps": 11.1,
+    "bucle": true
+   },
+   {
+    "nombre": "saludar",
+    "archivo": "tiras/posfacio_saludar.png",
+    "fila": 2,
+    "cuadros": 20,
+    "ms": 70,
+    "fps": 14.3,
+    "bucle": false
+   },
+   {
+    "nombre": "reir",
+    "archivo": "tiras/posfacio_reir.png",
+    "fila": 3,
+    "cuadros": 20,
+    "ms": 62,
+    "fps": 16.1,
+    "bucle": false
+   },
+   {
+    "nombre": "elegido",
+    "archivo": "tiras/posfacio_elegido.png",
+    "fila": 4,
+    "cuadros": 24,
+    "ms": 75,
+    "fps": 13.3,
+    "bucle": false
+   }
+  ]
+ }
+}

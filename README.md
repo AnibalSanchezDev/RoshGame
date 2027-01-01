@@ -2,7 +2,7 @@
 
 Rogue lite en pixel art visto desde arriba, hecho con **Godot 4.8** (versión normal, sin .NET).
 
-Lo decidido está en las [notas](notas/inicio.md). El piloto va por el quinto paso: se empieza en una sala de entrenamiento y de ahí se sale a las calles del pueblo, un mapa distinto en cada partida con vecinos sin memoria, eventos que mejoran tus poderes y el pregonero al final.
+Lo decidido está en las [notas](notas/inicio.md). El piloto ya tiene sus seis pasos: se empieza en la taberna, se jura a un dios y se sale a las calles del pueblo, un mapa distinto en cada partida con vecinos sin memoria, eventos que mejoran tus poderes y el pregonero al final.
 
 ## Abrirlo
 
@@ -19,7 +19,11 @@ Lo decidido está en las [notas](notas/inicio.md). El piloto va por el quinto pa
 | Segundo poder | E o I | B |
 | Apuntar, en modo libre | Ratón | Stick derecho |
 
-Teclas para probar: **1** cambia de dios, **2** cambia la forma de apuntar, **3** saca un bastón para golpes de cerca y **4** sale a las calles y vuelve. En las calles, **5** lleva al jefe y **6** monta otro mapa.
+En la taberna, acércate y pulsa el botón de atacar. Etilio y Posfacio enseñan el arma y los dos poderes que dan antes de jurarles. La tabernera vende mejoras para siempre. La puerta de la derecha sale a las calles y la de la izquierda lleva a la sala de entrenamiento.
+
+Los vecinos sueltan monedas de devoción al despertar. Si caes, te quedas con un tercio de las de esa partida. Si vences al pregonero, con tres cuartos. Las que ya tenías guardadas no se pierden nunca.
+
+Teclas para probar, fuera de la taberna: **1** cambia de dios, **2** cambia la forma de apuntar, **3** saca un bastón para golpes de cerca y **4** vuelve a la taberna sin cobrar. En las calles, **5** lleva al jefe y **6** monta otro mapa.
 
 Los poderes gastan energía (la barra naranja), que se gana acertando con el arma, y además tardan un rato en recargarse.
 
@@ -37,7 +41,13 @@ No hace falta tocar código: abre el archivo en Godot y cambia los valores en el
 - **Mejoras:** `datos/mejoras/`. Qué poder cambian y qué hace a partir de ahí.
 - **Eventos:** `escenas/eventos/`. Cuántas mejoras ofrecen, cuánta vida cuestan y si hay que pelear antes.
 - **Mapa:** `datos/zonas/calles_del_pueblo.tres`. Cuántas calles hay, cuáles pueden salir y qué enemigos tocan según la dificultad. Para repetir siempre el mismo mapa, pon un número en **Semilla**, en `escenas/salas/partida.tscn`.
+- **Taberna:** `datos/taberna/`. Qué vende la tabernera, a qué precio y cuánto suma cada nivel.
+- **Monedas:** cuántas suelta cada enemigo está en **Monedas**, en su escena de `escenas/enemigos/`. La parte que se conserva está arriba de `scripts/taberna/progreso.gd`.
 - **Estafermo:** `escenas/entrenamiento/estafermo.tscn`. Cuánto avisa antes de girar.
+
+## La partida guardada
+
+El juego guarda solo, al comprar y al acabar cada partida. En Windows está en `%APPDATA%\Godot\app_userdata\RoshGame\progreso.cfg`. Para empezar de cero, cierra el juego y borra ese archivo. Se guardan las monedas, lo comprado y las victorias, pero no una partida a medias.
 
 ## Cómo se crea un poder
 
@@ -69,7 +79,7 @@ Sustituye el PNG en `arte/enemigos/tiras/` por otro con el mismo nombre y el mis
 | Carpeta | Qué hay |
 |---|---|
 | `arte/` | Dibujos en PNG |
-| `datos/` | Armas, poderes, mejoras, dioses y zonas |
+| `datos/` | Armas, poderes, mejoras, dioses, zonas y lo que vende la taberna |
 | `escenas/` | El jugador, los enemigos, las salas, los muebles y los muñecos |
 | `fuentes/` | Letra Silkscreen, con licencia libre OFL |
 | `notas/` | Decisiones e ideas |
@@ -85,4 +95,5 @@ godot --headless --fixed-fps 60 --path . --script tests/prueba_combate.gd
 godot --headless --fixed-fps 60 --path . --script tests/prueba_enemigos.gd
 godot --headless --fixed-fps 60 --path . --script tests/prueba_mapa.gd
 godot --headless --fixed-fps 60 --path . --script tests/prueba_mejoras.gd
+godot --headless --fixed-fps 60 --path . --script tests/prueba_taberna.gd
 ```

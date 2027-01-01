@@ -53,6 +53,10 @@ var ultimo: Repeticion
 var mejoras: Array[Mejora] = []
 ## Si hay algo delante con lo que tratar, el botón de atacar lo usa.
 var interactuar := Callable()
+## En la taberna no se pelea.
+var desarmado := false
+## Probabilidad de que un ataque del arma haga el doble.
+var golpe_doble := 0.0
 
 var _tiempo := 0.0
 var _ataque: Ataque
@@ -92,10 +96,14 @@ func _ready() -> void:
 
 ## Vuelve al arma y los poderes de su dios, sin mejoras.
 func recibir_dones() -> void:
-	arma = dios.arma
-	carga.poner(dios.poderes)
 	mejoras.clear()
 	ultimo = null
+	if dios == null:
+		arma = null
+		carga.poner([])
+		return
+	arma = dios.arma
+	carga.poner(dios.poderes)
 
 
 func mejorar(mejora: Mejora) -> void:
@@ -181,11 +189,12 @@ func _leer_botones(delta: float) -> void:
 		if interactuar.is_valid() and estado == Estado.LIBRE:
 			interactuar.call()
 			return
-		_quiere_atacar = MEMORIA_BOTON
+		if not desarmado:
+			_quiere_atacar = MEMORIA_BOTON
 	if Input.is_action_just_pressed("esquivar"):
 		_quiere_esquivar = MEMORIA_BOTON
 	for i in 2:
-		if Input.is_action_just_pressed("poder_%d" % (i + 1)):
+		if not desarmado and Input.is_action_just_pressed("poder_%d" % (i + 1)):
 			_quiere_poder = MEMORIA_BOTON
 			_poder_pedido = i
 
@@ -270,6 +279,8 @@ func _empezar_ataque() -> void:
 	_quiere_atacar = 0.0
 	_mirar_hacia(_direccion_pulsada())
 	_ataque = arma.ataques[_paso_cadena]
+	if randf() < golpe_doble:
+		_ataque = _ataque.potenciado(2.0)
 	_lanzado = false
 	if _ataque.accion and not _ataque.siempre_al_frente:
 		_punteria = _apuntar()

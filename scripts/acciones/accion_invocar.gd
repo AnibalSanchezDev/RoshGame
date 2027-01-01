@@ -31,6 +31,7 @@ func ejecutar(quien: Node2D, origen: Vector2, direccion: Vector2, al_acertar: Ca
 		var vecino: Vecino = escena.instantiate()
 		vecino.position = _punto_libre(quien, origen, origen + hacia * distancia)
 		vecino.preparar(quien, golpe, duracion, al_acertar)
+		vecino.accion = _original()
 		vecino.golpe_al_irse = golpe_al_irse
 		vecino.estallido = estallido
 		if guardia:
@@ -44,10 +45,14 @@ func _hacer_sitio(quien: Node2D) -> void:
 	var suyos: Array[Vecino] = []
 	for nodo in quien.get_tree().get_nodes_in_group("vecinos_aliados"):
 		var vecino := nodo as Vecino
-		if vecino.quien == quien and vecino.golpe == golpe and not vecino.se_va:
+		if vecino.quien == quien and vecino.accion == _original() and not vecino.se_va:
 			suyos.append(vecino)
 	while suyos.size() + cantidad > maximo and not suyos.is_empty():
 		suyos.pop_front().irse()
+
+
+func _original() -> Accion:
+	return base if base else self
 
 
 ## No los hace aparecer al otro lado de una pared ni dentro de un mueble.

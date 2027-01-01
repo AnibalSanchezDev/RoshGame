@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/taberna/parroquiano.gd" id="1_idn80"]
+[ext_resource type="Resource" path="res://datos/dioses/posfacio.tres" id="2_8xjwk"]
+[ext_resource type="Texture2D" path="res://arte/taberna/aro.png" id="3_0a6gm"]
+[ext_resource type="SpriteFrames" path="res://arte/taberna/posfacio.tres" id="4_xda6v"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/atencion.tscn" id="5_jgyol"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2s2fa"]
+size = Vector2(62, 14)
+
+[node name="Posfacio" type="StaticBody2D" unique_id=748828393]
+collision_mask = 0
+script = ExtResource("1_idn80")
+dios = ExtResource("2_8xjwk")
+frase = "¿Tú también has olvidado cómo te llamas?"
+gestos = Array[StringName]([&"saludar", &"reir"])
+
+[node name="Aro" type="Sprite2D" parent="." unique_id=727659380]
+z_index = -4
+position = Vector2(0, -8)
+texture = ExtResource("3_0a6gm")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=198261097]
+sprite_frames = ExtResource("4_xda6v")
+animation = &"quieto"
+offset = Vector2(0, -52)
+
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=1250712926]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_2s2fa")
+
+[node name="Atencion" parent="." unique_id=2124374431 instance=ExtResource("5_jgyol")]
+texto = "Hablar con Posfacio"
+radio = 46.0

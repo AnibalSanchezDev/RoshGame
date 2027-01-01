@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interfaz/atencion.gd" id="1_xv7ab"]
+[ext_resource type="FontFile" path="res://fuentes/silkscreen.woff2" id="2_ktv6e"]
+
+[node name="Atencion" type="Area2D" unique_id=2124374431]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_xv7ab")
+
+[node name="Forma" type="CollisionShape2D" parent="." unique_id=244768805]
+
+[node name="Cartel" type="Label" parent="." unique_id=136925343]
+z_index = 52
+offset_left = -80.0
+offset_top = 12.0
+offset_right = 80.0
+offset_bottom = 35.0
+theme_override_fonts/font = ExtResource("2_ktv6e")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "J"
+horizontal_alignment = 1

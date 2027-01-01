@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://escenas/enemigos/tamborilera.tscn" id="4_nu53r"]
 [ext_resource type="Texture2D" path="res://arte/eventos/copa.png" id="5_c311v"]
 [ext_resource type="Texture2D" path="res://arte/eventos/aviso.png" id="6_j75tf"]
-[ext_resource type="FontFile" path="res://fuentes/silkscreen.woff2" id="7_5jeyq"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/atencion.tscn" id="7_5jeyq"]
 
 [sub_resource type="Resource" id="Resource_af2pl"]
 script = ExtResource("3_qaiat")
@@ -89,10 +89,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xgstw"]
 size = Vector2(36, 13)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_5ud88"]
-radius = 38.0
-
-[node name="Reto" type="StaticBody2D" unique_id=1066839754]
+[node name="Reto" type="StaticBody2D" unique_id=1834619181]
 collision_mask = 0
 script = ExtResource("1_x0pxl")
 nombre = "Reto de la verbena"
@@ -100,42 +97,23 @@ texto = "Has ganado. Elige tu premio."
 opciones = 3
 reto = SubResource("Resource_af2pl")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1075934478]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=727857506]
 position = Vector2(0, -21)
 sprite_frames = SubResource("SpriteFrames_fbnin")
 animation = &"estar"
 autoplay = "estar"
 
-[node name="Marca" type="AnimatedSprite2D" parent="." unique_id=529512362]
+[node name="Marca" type="AnimatedSprite2D" parent="." unique_id=391546438]
 z_index = 52
 position = Vector2(0, -56)
 sprite_frames = SubResource("SpriteFrames_y3g4m")
 animation = &"flotar"
 autoplay = "flotar"
 
-[node name="Colision" type="CollisionShape2D" parent="." unique_id=1095807228]
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=300550489]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_xgstw")
 
-[node name="Cerca" type="Area2D" parent="." unique_id=1220435356]
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-
-[node name="Forma" type="CollisionShape2D" parent="Cerca" unique_id=1668948080]
+[node name="Atencion" parent="." unique_id=2124374431 instance=ExtResource("7_5jeyq")]
 position = Vector2(0, -4)
-shape = SubResource("CircleShape2D_5ud88")
-
-[node name="Cartel" type="Label" parent="." unique_id=1800540621]
-z_index = 52
-offset_left = -80.0
-offset_top = 8.0
-offset_right = 80.0
-offset_bottom = 31.0
-theme_override_fonts/font = ExtResource("7_5jeyq")
-theme_override_font_sizes/font_size = 8
-theme_override_colors/font_color = Color(0.89411765, 0.9137255, 0.95686275, 1)
-theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
-theme_override_constants/outline_size = 2
-text = "J"
-horizontal_alignment = 1
+texto = "Reto de la verbena"
