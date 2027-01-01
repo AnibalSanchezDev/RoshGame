@@ -38,6 +38,7 @@ Aquí se apunta lo que se va decidiendo del juego. Esta es la nota de entrada: t
 | 30 | [Ataque, esquiva y dos poderes](decisiones/0030-acciones-del-jugador.md) | Decidida |
 | 31 | [Cómo se recargan los poderes](decisiones/0031-recarga-de-los-poderes.md) | Decidida |
 | 32 | [Los objetos sin nombre funcionan](decisiones/0032-objetos-sin-nombre.md) | Decidida |
+| 33 | [Colores de noche de presagio](decisiones/0033-noche-de-presagio.md) | Decidida |
 
 ## Ideas en desarrollo
 

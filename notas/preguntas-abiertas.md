@@ -24,6 +24,11 @@ Lo que falta por decidir. Cuando una se responde, se crea su nota en `decisiones
 - ¿Hay crafteo y cómo funciona?
 - ¿Qué se paga en el [memorium](ideas/memorium.md) y qué gana cada objeto?
 
+## Arte
+
+- ¿Valen los tamaños de la prueba de estilo? Son 320×180 de pantalla, suelos de 16×16 y personajes en cuadros de 24×32. Ver [Colores de noche de presagio](decisiones/0033-noche-de-presagio.md).
+- ¿Se reserva el rojo fuerte solo para la magia oscura?
+
 ## Historia
 
 - ¿Cómo consigue la magia que la gente olvide? Ver [El robo de los nombres](ideas/robo-de-los-nombres.md).
