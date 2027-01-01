@@ -24,7 +24,7 @@ El mundo gira alrededor de grandes dioses que conceden poderes. La inspiración 
 
 ## Por cerrar
 
-- Las mejoras de cada poder.
+- Las mejoras de Marea.
 - El aspecto y el carácter de Arista y Pongea.
 
 ## Relacionado

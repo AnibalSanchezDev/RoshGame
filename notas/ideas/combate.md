@@ -18,13 +18,13 @@ El combate es dinámico y depende de los [poderes que otorga cada dios](dioses-y
 - [El dios da el arma inicial](../decisiones/0010-un-unico-personaje.md): [una jarra con Etilio y un báculo con Posfacio](../decisiones/0036-armas-iniciales.md).
 - [El arma se cambia en eventos, después de la demo](../decisiones/0037-cambio-de-arma.md).
 - [Cada mejora tira hacia un estilo](../decisiones/0038-mejoras-que-cambian-el-estilo.md).
-- [Los enemigos son vecinos sin memoria](../decisiones/0035-enemigos.md).
+- [Los enemigos son vecinos sin memoria](../decisiones/0035-enemigos.md): [el danzante, el farolero y la tamborilera](../decisiones/0040-vecinos-de-la-demo.md), con [el pregonero](../decisiones/0041-el-pregonero.md) como jefe.
+- [Mejoras de la demo por estilo](../decisiones/0045-mejoras-de-la-demo.md).
 
 ## Por cerrar
 
 - Qué armas dan Arista y Pongea.
-- Qué mejoras concretas tiene cada poder.
-- Cómo es el jefe de la demo.
+- Qué mejoras tiene Marea.
 - Qué son en la práctica los estilos como druida, malabarista o *slasher*.
 - Cómo equilibrar los poderes.
 

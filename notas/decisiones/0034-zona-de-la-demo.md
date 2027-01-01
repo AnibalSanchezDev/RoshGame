@@ -17,7 +17,7 @@ Sin concretar. Encaja con que el robo ocurrió durante las fiestas.
 
 - Son los primeros escenarios que hay que dibujar, junto con la taberna.
 - No es el paseo libre por el pueblo entre partidas, que queda para más adelante.
-- Faltan las demás zonas y el jefe de esta.
+- El jefe es [el pregonero](0041-el-pregonero.md). Faltan las demás zonas.
 
 ## Relacionado
 

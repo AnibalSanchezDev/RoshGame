@@ -16,7 +16,7 @@ Anibal quiere que sea bastante aleatorio.
 ## Qué implica
 
 - Hay que preparar un montón de salas.
-- Lectura de Claude, por confirmar: el mapa se genera al azar combinando esas salas preparadas.
+- El mapa se monta al azar uniendo esas salas: [cada sala es una escena de Godot](0050-salas-como-escenas.md).
 
 ## Relacionado
 
