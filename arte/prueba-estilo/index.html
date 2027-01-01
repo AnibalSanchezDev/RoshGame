@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Prueba de estilo RoshGame</title>
+<meta name="claude:search" content="Prueba de estilo pixel art para un videojuego: una taberna vista desde arriba con un campesino que se puede mover y un campo magnético de magia roja animado. Se cambia entre tres direcciones de color, de noche cálida, de noche fría y de día en el desierto. También: guía visual, paleta de 32 colores, sprites, concept art.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Pixelify+Sans:wght@600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:#20152b;color:#f6ead0;font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Pixelify Sans","Courier New",monospace;line-height:1.05;margin:0}h1{font-size:clamp(30px,5vw,44px)}h2{font-size:28px}
+p{margin:0;max-width:68ch}
+.w{max-width:1312px;margin:auto;padding:20px max(16px,3vw)}
+canvas{display:block;image-rendering:pixelated}
+#sala{margin:auto;touch-action:none;cursor:pointer;outline-offset:3px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+button{font:700 16px/1.25 "Nunito Sans",system-ui,sans-serif;color:#f6ead0;background:#3b2238;border:2px solid #7d5560;min-height:48px;padding:8px;cursor:pointer}
+button[aria-pressed=true]{background:#e0a03c;border-color:#ffe08a;color:#20152b}
+:focus-visible{outline:3px solid #74c9a8;outline-offset:2px}
+#desc{margin:14px 0 4px}
+.b{background:#1b4a5a}.b .w{padding-block:32px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:28px;margin-top:18px}
+.g canvas{max-width:100%}.g p{margin-top:10px}
+#pal{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:18px}#pal i{height:44px}
+</style></head><body>
+<main><div class="w"><h1>Prueba de estilo</h1>
+<div class="tabs" id="tabs"></div>
+<canvas id="sala" width="320" height="180" tabindex="0" role="img" aria-label="Taberna en pixel art con un campesino que se puede mover y un obelisco partido con un campo magnético rojo"></canvas>
+<p id="desc" aria-live="polite"></p><p>Mueve al campesino con las flechas o WASD, o pulsa donde quieras que vaya.</p></div>
+<section class="b"><div class="w"><h2>De cerca</h2><div class="g">
+<div><canvas id="antes" width="48" height="40"></canvas><p>Antes y ahora, a la misma escala. Gana volumen, luz, pañuelo y seis cuadros al andar.</p></div>
+<div><canvas id="giro" width="72" height="40"></canvas><p>De frente, de lado y de espaldas. El cuadro mide 24×32 píxeles y el cuerpo ocupa unos 15×25.</p></div>
+<div><canvas id="iman" width="112" height="100"></canvas><p>El campo magnético. El rojo fuerte solo se usa aquí, para que la magia oscura se reconozca al instante.</p></div>
+</div></div></section>
+<section><div class="w"><h2>Paleta de 32 colores</h2><div id="pal"></div></div></section></main>
+<script>{
+const $=i=>document.getElementById(i);
+const SALA={"muebles": [["barra", 14, 62, 98, [14, 80, 112, 18]], ["barril", 136, 46, 71, [137, 60, 18, 11]], ["anfora", 157, 47, 70, [159, 62, 12, 8]], ["barril", 296, 46, 71, [297, 60, 18, 11]], ["anfora", 281, 50, 73, [283, 66, 12, 8]], ["taburete", 34, 97, 114, [37, 106, 10, 7]], ["taburete", 82, 98, 115, [85, 107, 10, 7]], ["mesa", 20, 128, 161, [24, 136, 40, 24]], ["taburete", 70, 142, 159, [73, 151, 10, 7]], ["barril", 298, 150, 175, [299, 164, 18, 11]]], "campo": [176, 48, 144], "paletas": {"taberna": {"k": "20152b", "w0": "3b2238", "w1": "5f3340", "w2": "8a4b41", "w3": "b56c4a", "w4": "d99a5e", "m0": "4d3550", "m1": "7d5560", "m2": "b08272", "m3": "d9b48f", "s0": "2e2740", "s1": "4f4560", "s2": "7b7088", "g0": "9a5a2c", "g1": "e0a03c", "g2": "ffe08a", "a0": "1b4a5a", "a1": "2b8282", "a2": "74c9a8", "sk0": "a85a4e", "sk1": "dc9168", "sk2": "f8c796", "h0": "47233a", "h1": "7c3a3c", "h2": "b9603f", "l0": "8d7a80", "l1": "cdb99a", "l2": "f6ead0", "r0": "3a0a22", "r1": "8f0d2e", "r2": "e5173f", "r3": "ff8a7a"}, "presagio": {"k": "0f0e22", "w0": "1c1b3a", "w1": "2e2b56", "w2": "463f74", "w3": "655a92", "w4": "8d80b4", "m0": "1d2448", "m1": "2f3b68", "m2": "4a5b8c", "m3": "7888b4", "s0": "161a34", "s1": "2c3458", "s2": "515e88", "g0": "8a4a3a", "g1": "e8964a", "g2": "ffe2a0", "a0": "124058", "a1": "1e7a8c", "a2": "6fd6cf", "sk0": "8a4a62", "sk1": "c97f7c", "sk2": "f4bf9e", "h0": "2a1c40", "h1": "523058", "h2": "8a4c6c", "l0": "5a648e", "l1": "9aa6c6", "l2": "e4e9f4", "r0": "32082a", "r1": "950a38", "r2": "fa1846", "r3": "ff94a0"}, "arena": {"k": "2a1a2e", "w0": "5a3434", "w1": "875040", "w2": "b37a50", "w3": "d4a468", "w4": "ecca8c", "m0": "8a6658", "m1": "b8926c", "m2": "dcbc8a", "m3": "f4e0b4", "s0": "5b4a5c", "s1": "8c7878", "s2": "bcaa98", "g0": "a8642c", "g1": "e6a830", "g2": "fff0a0", "a0": "1c3c78", "a1": "2468a8", "a2": "6cc0d0", "sk0": "a05a48", "sk1": "cc8858", "sk2": "eebc88", "h0": "32202c", "h1": "5c3634", "h2": "8c5440", "l0": "a89484", "l1": "dccaa8", "l2": "fffaec", "r0": "400c20", "r1": "9c1028", "r2": "e01a34", "r3": "ff9078"}}};
+const D={taberna:['Taberna cálida','Noche acogedora: madera de miel, sombras moradas y turquesa. El bar es un refugio y la magia roja lo rompe.'],
+presagio:['Noche de presagio','Todo frío y azulado, con pocas luces cálidas. Más misterioso y tenso; es donde más destaca el rojo.'],
+arena:['Templo y arena','De día, con piedra clara, lapislázuli y oro. Es la más egipcia y la más luminosa.']};
+const N=['fondo','luz','campesino','tabernero','campo','campo_brillo','lampara','lampara_brillo','barra','barril','anfora','taburete','mesa'];
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let dir='taberna';const I={};
+const carga=s=>new Promise((r,x)=>{const i=new Image;i.onload=()=>r(i);i.onerror=x;i.src=s});
+async function pon(d){dir=d;for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.d===d);$('desc').textContent=D[d][1];
+$('pal').innerHTML=Object.values(SALA.paletas[d]).map(c=>`<i style="background:#${c}"></i>`).join('');
+if(!I[d]){const o={};await Promise.all(N.map(async n=>o[n]=await carga(d+'/'+n+'.png')));I[d]=o}}
+$('tabs').innerHTML=Object.entries(D).map(([k,v])=>`<button id="t-${k}" data-d="${k}">${v[0]}</button>`).join('');
+const fallo=()=>$('desc').textContent='No se han podido cargar los dibujos. Recarga la página.';
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)pon(b.dataset.d).catch(fallo)};
+const P={x:140,y:128,m:0,l:1,a:0},K=new Set,C=[...SALA.muebles.map(m=>m[4]),[216,134,32,13]];let meta=null,atasco=0;
+const T={arrowup:'u',w:'u',arrowdown:'d',s:'d',arrowleft:'l',a:'l',arrowright:'r',d:'r'};
+addEventListener('keydown',e=>{const k=T[e.key.toLowerCase()];if(!k||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key[0]==='A'&&e.key.length>1)e.preventDefault();K.add(k);meta=null});
+addEventListener('keyup',e=>K.delete(T[e.key.toLowerCase()]));addEventListener('blur',()=>K.clear());
+const S=$('sala'),va=e=>{const r=S.getBoundingClientRect();meta=[(e.clientX-r.left)/r.width*320,(e.clientY-r.top)/r.height*180]};
+S.onpointerdown=e=>{S.setPointerCapture(e.pointerId);va(e)};S.onpointermove=e=>{if(e.buttons)va(e)};
+const libre=(x,y)=>x>8&&x<312&&y>58&&y<178&&!C.some(c=>x+5>c[0]&&x-5<c[0]+c[2]&&y>c[1]&&y-4<c[1]+c[3]);
+function mueve(dt){let x=K.has('r')-K.has('l'),y=K.has('d')-K.has('u');
+if(!x&&!y&&meta){x=meta[0]-P.x;y=meta[1]-P.y;if(Math.hypot(x,y)<2){meta=null;x=y=0}}
+const n=Math.hypot(x,y);P.a=n>0;if(!n)return;x/=n;y/=n;
+if(Math.abs(x)>=Math.abs(y)*.9){P.m=1;P.l=x<0?-1:1}else P.m=y>0?0:2;
+const v=78*dt,ax=P.x,ay=P.y;if(libre(P.x+x*v,P.y))P.x+=x*v;if(libre(P.x,P.y+y*v))P.y+=y*v;
+if(meta&&Math.hypot(P.x-ax,P.y-ay)<v*.3){if(++atasco>12){meta=null;atasco=0}}else atasco=0}
+function hombre(g,o,x,y,fila,f,l=1){g.save();g.translate(Math.round(x),Math.round(y)-31);g.scale(l,1);g.drawImage(o.campesino,f*24,fila*32,24,32,-12,0,24,32);g.restore()}
+const campo=(g,i,f,x,y)=>g.drawImage(i,f%4*112,(f>>2)*112,112,112,x,y,112,112);
+let viejo=null;carga('anterior.png').then(i=>viejo=i).catch(()=>{});
+function pinta(t){const o=I[dir];if(!o)return;const g=S.getContext('2d'),f=quieto?0:Math.floor(t/90)%12,q=quieto?0:Math.floor(t/260)%4,an=Math.floor(t/95)%6;
+g.globalCompositeOperation='source-over';g.drawImage(o.fondo,0,0);
+g.fillStyle='#20152b66';const sx=Math.round(P.x),sy=Math.round(P.y);g.fillRect(sx-6,sy-2,13,3);g.fillRect(sx-4,sy-3,9,5);
+const z=SALA.muebles.map(m=>[m[3],()=>g.drawImage(o[m[0]],m[1],m[2])]);
+z.push([60,()=>g.drawImage(o.tabernero,q*24,0,24,32,62,47,24,32)],[SALA.campo[2],()=>campo(g,o.campo,f,SALA.campo[0],SALA.campo[1])],[P.y,()=>hombre(g,o,P.x,P.y,P.m+(P.a?3:0),P.a?an:q,P.m===1?P.l:1)]);
+z.sort((a,b)=>a[0]-b[0]).forEach(e=>e[1]());
+const lam=n=>[62,188].forEach((x,i)=>g.drawImage(o[n],(q+i)%4*16,0,16,22,x,6,16,22));lam('lampara');
+g.globalCompositeOperation='multiply';g.drawImage(o.luz,0,0);g.globalCompositeOperation='source-over';
+campo(g,o.campo_brillo,f,SALA.campo[0],SALA.campo[1]);lam('lampara_brillo');
+const c=i=>{const h=$(i).getContext('2d');h.clearRect(0,0,200,200);return h},paso=quieto?0:an;
+let h=c('antes');if(viejo)h.drawImage(viejo,0,0,16,24,4,12,16,24);hombre(h,o,34,35,0,q);
+h=c('giro');[0,1,2].forEach(i=>hombre(h,o,13+i*23,35,quieto?i:i+3,paso));
+h=c('iman');campo(h,o.campo,f,0,-10)}
+// escala a píxeles físicos enteros para que ningún píxel salga deforme
+function mide(){const r=devicePixelRatio||1;for(const [i,m] of [['sala',1280],['antes',290],['giro',360],['iman',336]]){const c=$(i),a=Math.min(c.parentElement.clientWidth-(i==='sala'?2*parseFloat(getComputedStyle(c.parentElement).paddingLeft):0),m);
+const k=Math.max(1,Math.floor(a*r/c.width))/r;c.style.width=c.width*k+'px';c.style.height=c.height*k+'px'}}
+addEventListener('resize',mide);mide();
+let ant=0;function bucle(t){mueve(Math.min(.05,(t-ant)/1000));ant=t;pinta(t);requestAnimationFrame(bucle)}
+pon(dir).catch(fallo);requestAnimationFrame(bucle);
+}</script></body></html>
