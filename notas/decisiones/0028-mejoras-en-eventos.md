@@ -16,6 +16,7 @@ Sin concretar.
 ## Qué implica
 
 - No hay elección de mejora al limpiar cada sala, ni cofres, ni tiendas.
+- [Cada mejora tira hacia un estilo](0038-mejoras-que-cambian-el-estilo.md).
 - Cada partida necesita suficientes eventos para que se note el cambio de estilo.
 
 ## Relacionado

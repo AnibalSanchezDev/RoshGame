@@ -16,6 +16,7 @@ El mundo gira alrededor de grandes dioses que conceden poderes. La inspiración 
 - [Poderes en anillo](../decisiones/0006-poderes-en-anillo.md): cada dios comparte sus dos poderes, cada uno con un vecino.
 - [Poderes modulares](../decisiones/0007-poderes-modulares.md), que se puedan juntar todos con todos.
 - [Un dios por partida](../decisiones/0009-un-dios-por-partida.md).
+- [Los dioses son clientes de la taberna](../decisiones/0039-dioses-en-la-taberna.md).
 - [Los cuatro primeros poderes](../decisiones/0023-primeros-poderes.md): Verbena, Recuerdo, Marea y Resaca.
 - [Solo los poderes de tu dios](../decisiones/0027-solo-los-poderes-de-tu-dios.md), sin conseguir los de otros.
 - [Aspecto de Etilio y Posfacio](../decisiones/0024-aspecto-de-etilio-y-posfacio.md).
@@ -25,7 +26,6 @@ El mundo gira alrededor de grandes dioses que conceden poderes. La inspiración 
 
 - Las mejoras de cada poder.
 - El aspecto y el carácter de Arista y Pongea.
-- Cómo se ven los dioses en la taberna.
 
 ## Relacionado
 

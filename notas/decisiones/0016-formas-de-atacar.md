@@ -15,7 +15,7 @@ El estilo debe adaptarse al jugador. Por ejemplo, un dios puede dar un báculo d
 
 ## Qué implica
 
-- Las mejoras tienen que permitir cambiar de estilo, no solo subir daño.
+- [Cada mejora tira hacia un estilo](0038-mejoras-que-cambian-el-estilo.md).
 - A Anibal también le gustarían estilos con identidad, como druida, malabarista o *slasher*. Están por definir.
 
 ## Relacionado

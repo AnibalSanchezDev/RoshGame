@@ -17,7 +17,7 @@ Sin concretar.
 
 - Los poderes se mejoran durante la partida, en [eventos al azar](0028-mejoras-en-eventos.md).
 - Cada dios tendrá mejoras pequeñas para sus dos poderes. Falta concretar cuándo se consiguen.
-- Falta decidir cómo se ven los dioses en la taberna.
+- [Los dioses son clientes de la taberna](0039-dioses-en-la-taberna.md).
 
 ## Relacionado
 

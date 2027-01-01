@@ -15,12 +15,16 @@ El combate es dinámico y depende de los [poderes que otorga cada dios](dioses-y
 - [Cómo se apunta](../decisiones/0017-como-se-apunta.md).
 - [Ataque, esquiva y dos poderes](../decisiones/0030-acciones-del-jugador.md).
 - [Cómo se recargan los poderes](../decisiones/0031-recarga-de-los-poderes.md): con el tiempo y con energía al atacar.
-- [El dios da el arma inicial](../decisiones/0010-un-unico-personaje.md) y luego se puede modificar.
+- [El dios da el arma inicial](../decisiones/0010-un-unico-personaje.md): [una jarra con Etilio y un báculo con Posfacio](../decisiones/0036-armas-iniciales.md).
+- [El arma se cambia en eventos, después de la demo](../decisiones/0037-cambio-de-arma.md).
+- [Cada mejora tira hacia un estilo](../decisiones/0038-mejoras-que-cambian-el-estilo.md).
+- [Los enemigos son vecinos sin memoria](../decisiones/0035-enemigos.md).
 
 ## Por cerrar
 
-- Qué arma da cada dios.
-- Cómo se modifica el arma durante la partida.
+- Qué armas dan Arista y Pongea.
+- Qué mejoras concretas tiene cada poder.
+- Cómo es el jefe de la demo.
 - Qué son en la práctica los estilos como druida, malabarista o *slasher*.
 - Cómo equilibrar los poderes.
 

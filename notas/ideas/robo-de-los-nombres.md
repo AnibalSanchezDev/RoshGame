@@ -9,7 +9,7 @@ tags: [idea, historia]
 
 Durante las fiestas de un pueblo, un hombre roba a la gente el conocimiento de los nombres. Lo hace con magia oscura, mediante campos magnéticos de color rojo fuerte que hacen que todos los olviden. [Se olvidan los nombres de todo](../decisiones/0018-se-olvidan-todos-los-nombres.md): gente, lugares y objetos.
 
-El jugador está en [la taberna](../decisiones/0015-la-taberna-es-el-centro.md) y [jura creer en un dios](../decisiones/0009-un-dios-por-partida.md), que le da [sus poderes](dioses-y-poderes.md). Para recuperar el conocimiento hay que desactivar los distintos campos magnéticos, [protegidos por jefes](../decisiones/0019-un-jefe-por-campo.md).
+El jugador está en [la taberna](../decisiones/0015-la-taberna-es-el-centro.md) y [jura creer en un dios](../decisiones/0009-un-dios-por-partida.md), que le da [sus poderes](dioses-y-poderes.md). [Los enemigos son vecinos sin memoria](../decisiones/0035-enemigos.md): al vencerlos, despiertan. Para recuperar el conocimiento hay que desactivar los distintos campos magnéticos, [protegidos por jefes](../decisiones/0019-un-jefe-por-campo.md).
 
 Al principio la idea era que hubiera varios campeones del pueblo. Ahora hay [un único personaje jugable](../decisiones/0010-un-unico-personaje.md).
 
@@ -23,7 +23,6 @@ Lleva un cascarón por máscara y está lleno de tatuajes con simbología. Es in
 
 - Cómo consigue la magia que la gente olvide.
 - La versión definitiva del ladrón y cómo es el combate final.
-- Cómo se ven los dioses en la taberna.
 
 ## Relacionado
 

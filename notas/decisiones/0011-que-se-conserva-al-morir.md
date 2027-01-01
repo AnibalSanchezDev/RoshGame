@@ -7,7 +7,7 @@ tags: [decision, progresion]
 
 # Qué se conserva al morir
 
-**Decisión:** de momento, al morir se conserva el 33 % de lo que se tenía. La tabernera tendrá un pequeño apartado de mejoras de ataque, vida y velocidad, o algo extra, con subidas muy pequeñas y con un tope.
+**Decisión:** de momento, al morir se conserva el 33 % de las monedas ganadas en esa partida. Lo guardado de partidas anteriores no se toca. La tabernera tendrá un pequeño apartado de mejoras de ataque, vida y velocidad, o algo extra, con subidas muy pequeñas y con un tope.
 
 ## Por qué
 
