@@ -2,7 +2,7 @@
 
 Rogue lite en pixel art visto desde arriba, hecho con **Godot 4.8** (versión normal, sin .NET).
 
-Lo decidido está en las [notas](notas/inicio.md). El piloto va por el segundo paso: moverse, esquivar, atacar y usar los poderes de Etilio y Posfacio en una sala de pruebas.
+Lo decidido está en las [notas](notas/inicio.md). El piloto va por el tercer paso: con los poderes de Etilio y Posfacio se pelea en la plaza contra tres rondas de vecinos sin memoria y contra el pregonero, el primer jefe.
 
 ## Abrirlo
 
@@ -19,7 +19,7 @@ Lo decidido está en las [notas](notas/inicio.md). El piloto va por el segundo p
 | Segundo poder | E o I | B |
 | Apuntar, en modo libre | Ratón | Stick derecho |
 
-Solo en la sala de pruebas: **1** cambia de dios, **2** cambia la forma de apuntar y **3** saca un bastón para probar golpes de cerca.
+Teclas para probar: **1** cambia de dios, **2** cambia la forma de apuntar, **3** saca un bastón para golpes de cerca y **4** va de la sala de pruebas a la plaza y vuelve. En la plaza, **5** salta a la ronda siguiente.
 
 Los poderes gastan energía (la barra naranja), que se gana acertando con el arma, y además tardan un rato en recargarse.
 
@@ -31,6 +31,8 @@ No hace falta tocar código: abre el archivo en Godot y cambia los valores en el
 - **Armas:** `datos/armas/`. Daño, empuje y duración de cada ataque. El vuelo de la jarra está en `escenas/armas/jarra.tscn`.
 - **Poderes:** `datos/poderes/`. Energía que gastan, recarga, duración y cuántos vecinos aparecen.
 - **Dioses:** `datos/dioses/`. Qué arma y qué dos poderes da cada uno.
+- **Enemigos y jefe:** `escenas/enemigos/`. Velocidad, aviso y duración de cada ataque en el nodo principal, y la vida en el nodo `Vida`.
+- **Rondas de la plaza:** la lista `RONDAS`, al principio de `scripts/salas/plaza.gd`.
 - **Estafermo:** `escenas/entrenamiento/estafermo.tscn`. Cuánto avisa antes de girar.
 
 ## Cómo se crea un poder
@@ -41,13 +43,17 @@ No hace falta tocar código: abre el archivo en Godot y cambia los valores en el
 
 Solo hace falta código nuevo, en `scripts/acciones/`, si el poder hace algo que todavía no existe.
 
+## Cambiar los dibujos de un enemigo
+
+Sustituye el PNG en `arte/enemigos/tiras/` por otro con el mismo nombre y el mismo tamaño. Si cambia el número de cuadros o la velocidad, ajústalo en su archivo de `arte/enemigos/animaciones/`, que se abre en Godot.
+
 ## Carpetas
 
 | Carpeta | Qué hay |
 |---|---|
 | `arte/` | Dibujos en PNG |
 | `datos/` | Armas, poderes y dioses |
-| `escenas/` | El jugador, las salas, los muebles y los muñecos |
+| `escenas/` | El jugador, los enemigos, las salas, los muebles y los muñecos |
 | `fuentes/` | Letra Silkscreen, con licencia libre OFL |
 | `notas/` | Decisiones e ideas |
 | `scripts/` | El código |
@@ -59,4 +65,5 @@ Con el proyecto ya importado en Godot:
 
 ```
 godot --headless --fixed-fps 60 --path . --script tests/prueba_combate.gd
+godot --headless --fixed-fps 60 --path . --script tests/prueba_enemigos.gd
 ```

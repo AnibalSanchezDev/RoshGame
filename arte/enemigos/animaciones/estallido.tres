@@ -1,0 +1,95 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://arte/enemigos/estallido.png" id="1_1xq5s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3ekm"]
+atlas = ExtResource("1_1xq5s")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhfhb"]
+atlas = ExtResource("1_1xq5s")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wequh"]
+atlas = ExtResource("1_1xq5s")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jeny3"]
+atlas = ExtResource("1_1xq5s")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ajjj"]
+atlas = ExtResource("1_1xq5s")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rhpn4"]
+atlas = ExtResource("1_1xq5s")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8pmar"]
+atlas = ExtResource("1_1xq5s")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w46bo"]
+atlas = ExtResource("1_1xq5s")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ftlyu"]
+atlas = ExtResource("1_1xq5s")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qf5p"]
+atlas = ExtResource("1_1xq5s")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6v7c2"]
+atlas = ExtResource("1_1xq5s")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6w7ms"]
+atlas = ExtResource("1_1xq5s")
+region = Rect2(704, 0, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3ekm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lhfhb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wequh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jeny3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ajjj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rhpn4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8pmar")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w46bo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ftlyu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qf5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6v7c2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6w7ms")
+}],
+"loop": 0,
+"name": &"estallido",
+"speed": 20.0
+}]

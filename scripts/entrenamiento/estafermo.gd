@@ -15,9 +15,6 @@ extends StaticBody2D
 @onready var mareo: Mareo = $Mareo
 @onready var zona_golpe: ZonaGolpe = $ZonaGolpe
 
-const CAPA_JUGADOR := 4
-const CAPA_ENEMIGOS := 8
-
 enum Estado { DESCANSO, AVISO, GIRO }
 
 var estado := Estado.DESCANSO
@@ -32,7 +29,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_tiempo += delta
 	if estado != Estado.GIRO:
-		zona_golpe.capas = CAPA_ENEMIGOS if mareo.activo else CAPA_JUGADOR
+		zona_golpe.capas = ZonaGolpe.CAPA_ENEMIGOS if mareo.activo else ZonaGolpe.CAPA_JUGADOR
 	match estado:
 		Estado.DESCANSO:
 			if mareo.activo and _tiempo >= 0.25 or _tiempo >= descanso and _jugador_cerca():
