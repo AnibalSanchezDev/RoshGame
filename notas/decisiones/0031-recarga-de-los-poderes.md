@@ -7,7 +7,7 @@ tags: [decision, combate]
 
 # Cómo se recargan los poderes
 
-**Decisión:** los poderes se recuperan con el tiempo, y atacando se gana energía para poder utilizarlos.
+**Decisión:** cada poder se recupera con el tiempo y además gasta energía, que se gana atacando.
 
 ## Por qué
 
@@ -15,7 +15,8 @@ Sin concretar.
 
 ## Qué implica
 
-- Lectura de Claude, por confirmar: hacen falta las dos cosas. Cada poder se recarga con el tiempo y además gasta energía, que se gana golpeando.
+- Para usar un poder hacen falta las dos cosas: que se haya recuperado y tener energía suficiente.
+- Faltan los números: cuánto tarda cada poder, cuánta energía gasta y cuánta da cada golpe.
 
 ## Relacionado
 

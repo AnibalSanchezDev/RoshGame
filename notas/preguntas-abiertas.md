@@ -10,7 +10,6 @@ Lo que falta por decidir. Cuando una se responde, se crea su nota en `decisiones
 ## Dioses y combate
 
 - ¿Cuándo se consiguen las mejoras pequeñas que tiene cada dios para sus poderes?
-- ¿Es correcto que un poder necesita a la vez recuperarse con el tiempo y tener energía? Ver [Cómo se recargan los poderes](decisiones/0031-recarga-de-los-poderes.md).
 - ¿Qué armas dan Arista y Pongea? ¿Qué mejoras tiene cada poder? Ver [Combate](ideas/combate.md).
 - ¿Cómo se apunta con teclado y ratón, y cuál es la opción por defecto? Ver [Cómo se apunta](decisiones/0017-como-se-apunta.md).
 - ¿Cómo son Arista y Pongea, y qué otras culturas se mezclan con la egipcia?
