@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/armas/proyectil.gd" id="1_o1sw2"]
+[ext_resource type="Texture2D" path="res://arte/armas/jarra.png" id="2_wsvxf"]
+[ext_resource type="Texture2D" path="res://arte/armas/jarra_rota.png" id="3_4obqy"]
+[ext_resource type="Script" path="res://scripts/combate/zona_golpe.gd" id="4_xwudx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_52uhe"]
+radius = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xe6hg"]
+atlas = ExtResource("3_4obqy")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1wxs"]
+atlas = ExtResource("3_4obqy")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2iemc"]
+atlas = ExtResource("3_4obqy")
+region = Rect2(80, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ucoh5"]
+atlas = ExtResource("3_4obqy")
+region = Rect2(120, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bq1s4"]
+atlas = ExtResource("3_4obqy")
+region = Rect2(160, 0, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x7t82"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xe6hg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1wxs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2iemc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ucoh5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bq1s4")
+}],
+"loop": 0,
+"name": &"romper",
+"speed": 15.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t8gun"]
+radius = 15.0
+
+[node name="Jarra" type="Area2D" unique_id=1099579451]
+collision_layer = 0
+collision_mask = 9
+monitorable = false
+script = ExtResource("1_o1sw2")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=269240047]
+position = Vector2(0, -10)
+texture = ExtResource("2_wsvxf")
+hframes = 4
+
+[node name="Forma" type="CollisionShape2D" parent="." unique_id=800786035]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_52uhe")
+
+[node name="Salpicadura" type="AnimatedSprite2D" parent="." unique_id=990514667]
+visible = false
+z_index = 1
+position = Vector2(0, -9)
+sprite_frames = SubResource("SpriteFrames_x7t82")
+animation = &"romper"
+
+[node name="ZonaGolpe" type="Area2D" parent="." unique_id=785304812]
+position = Vector2(0, -8)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("4_xwudx")
+
+[node name="Forma" type="CollisionShape2D" parent="ZonaGolpe" unique_id=223008386]
+shape = SubResource("CircleShape2D_t8gun")

@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://arte/objetos/lampara.png" id="1_exlkv"]
+[ext_resource type="Texture2D" path="res://arte/objetos/lampara_brillo.png" id="2_y8fux"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6n73"]
+atlas = ExtResource("1_exlkv")
+region = Rect2(0, 0, 16, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b28sy"]
+atlas = ExtResource("1_exlkv")
+region = Rect2(16, 0, 16, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4j3cm"]
+atlas = ExtResource("1_exlkv")
+region = Rect2(32, 0, 16, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxctl"]
+atlas = ExtResource("1_exlkv")
+region = Rect2(48, 0, 16, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vb05t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c6n73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b28sy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4j3cm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxctl")
+}],
+"loop": 1,
+"name": &"arder",
+"speed": 6.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6llyh"]
+atlas = ExtResource("2_y8fux")
+region = Rect2(0, 0, 16, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20k0t"]
+atlas = ExtResource("2_y8fux")
+region = Rect2(16, 0, 16, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vt0j"]
+atlas = ExtResource("2_y8fux")
+region = Rect2(32, 0, 16, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_untw6"]
+atlas = ExtResource("2_y8fux")
+region = Rect2(48, 0, 16, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a4a1n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6llyh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20k0t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1vt0j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_untw6")
+}],
+"loop": 1,
+"name": &"arder",
+"speed": 6.0
+}]
+
+[node name="Lampara" type="Node2D" unique_id=349017478]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=993920606]
+z_index = 40
+sprite_frames = SubResource("SpriteFrames_vb05t")
+animation = &"arder"
+autoplay = "arder"
+
+[node name="Brillo" type="AnimatedSprite2D" parent="." unique_id=335053504]
+z_index = 60
+sprite_frames = SubResource("SpriteFrames_a4a1n")
+animation = &"arder"
+autoplay = "arder"
