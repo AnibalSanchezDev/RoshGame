@@ -7,16 +7,21 @@ tags: [idea, progresion]
 
 # Monedas de devoción
 
-Al morir no hay mejoras permanentes. Con monedas de devoción se mejoran algunos poderes de cada dios o se desbloquean cosas nuevas, para conseguir combinaciones locas.
+Con monedas de devoción se mejoran algunos poderes de cada dios o se desbloquean cosas nuevas, para conseguir combinaciones locas.
+
+De momento [las monedas se conservan al morir](../decisiones/0011-que-se-conserva-al-morir.md), y la tabernera ofrece mejoras pequeñas de ataque, vida y velocidad. Al principio la idea era que no hubiera ninguna mejora permanente.
 
 ## Por cerrar
 
-- Qué se conserva al morir. Falta aclarar si lo desbloqueado con monedas dura solo la partida o se queda.
-- Qué se puede desbloquear. Anibal todavía no está seguro.
+- Si las mejoras de la tabernera se pagan con estas monedas.
+- Si lo desbloqueado con monedas también se conserva al morir.
+- Qué se puede desbloquear.
+- Cómo funciona el crafteo, si lo hay.
 
 ## Relacionado
 
 - [Dioses y poderes](dioses-y-poderes.md)
+- [Memorium](memorium.md)
 - [Combate](combate.md)
 - [Rogue lite en pixel art](../decisiones/0001-rogue-lite-en-pixel-art.md)
 - [Preguntas abiertas](../preguntas-abiertas.md)

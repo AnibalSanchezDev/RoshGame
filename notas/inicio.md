@@ -11,6 +11,22 @@ Aquí se apunta lo que se va decidiendo del juego. Esta es la nota de entrada: t
 | 3 | [Salida en Steam](decisiones/0003-salida-en-steam.md) | En principio |
 | 4 | [Vista desde arriba](decisiones/0004-vista-desde-arriba.md) | En principio |
 | 5 | [Sin plantas](decisiones/0005-sin-plantas.md) | Decidida |
+| 6 | [Poderes en anillo](decisiones/0006-poderes-en-anillo.md) | Decidida |
+| 7 | [Poderes modulares](decisiones/0007-poderes-modulares.md) | En principio |
+| 8 | [Cuatro dioses para empezar](decisiones/0008-cuatro-dioses.md) | Decidida |
+| 9 | [Un dios por partida](decisiones/0009-un-dios-por-partida.md) | En principio |
+| 10 | [Un único personaje jugable](decisiones/0010-un-unico-personaje.md) | En principio |
+| 11 | [Qué se conserva al morir](decisiones/0011-que-se-conserva-al-morir.md) | En principio |
+| 12 | [Un solo jugador](decisiones/0012-un-jugador.md) | Decidida |
+| 13 | [Zonas que se abren con llaves](decisiones/0013-zonas-por-llaves.md) | Decidida |
+| 14 | [Mapa grande generado al azar](decisiones/0014-mapa-al-azar.md) | Decidida |
+| 15 | [La taberna es el centro](decisiones/0015-la-taberna-es-el-centro.md) | Decidida |
+| 16 | [Cinco formas de atacar](decisiones/0016-formas-de-atacar.md) | Decidida |
+| 17 | [Cómo se apunta](decisiones/0017-como-se-apunta.md) | Decidida |
+| 18 | [Se olvidan todos los nombres](decisiones/0018-se-olvidan-todos-los-nombres.md) | Decidida |
+| 19 | [Un jefe protege cada campo magnético](decisiones/0019-un-jefe-por-campo.md) | Decidida |
+| 20 | [Mezcla de varias culturas](decisiones/0020-mezcla-de-culturas.md) | Decidida |
+| 21 | [Nombres de los dioses](decisiones/0021-nombres-de-los-dioses.md) | Decidida |
 
 ## Ideas en desarrollo
 
@@ -20,6 +36,7 @@ Ideas de Anibal que marcan el rumbo, pero que todavía tienen partes por cerrar.
 - [Dioses y poderes](ideas/dioses-y-poderes.md)
 - [Combate](ideas/combate.md)
 - [Monedas de devoción](ideas/monedas-de-devocion.md)
+- [Memorium](ideas/memorium.md)
 
 ## Por decidir
 
