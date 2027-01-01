@@ -15,6 +15,7 @@ Encaja con la historia: la gente ya no sabe quién es ni a quién ayudar.
 
 ## Qué implica
 
+- Los de la demo son [el danzante, el farolero y la tamborilera](0040-vecinos-de-la-demo.md).
 - Vencer a un enemigo es liberarlo, no matarlo. Los dibujos y las animaciones tienen que mostrarlo.
 
 ## Relacionado

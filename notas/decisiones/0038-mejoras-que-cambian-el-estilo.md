@@ -15,7 +15,7 @@ Con dos poderes fijos por partida, es la manera de empezar con invocaciones y ac
 
 ## Qué implica
 
-- Cada poder necesita varias mejoras de estilos distintos. Están por decidir; las del panel de diseño son ejemplos de Claude.
+- Cada poder necesita varias mejoras de estilos distintos. Las de la demo están en [Mejoras de la demo por estilo](0045-mejoras-de-la-demo.md).
 
 ## Relacionado
 

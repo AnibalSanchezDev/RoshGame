@@ -45,6 +45,17 @@ Aquí se apunta lo que se va decidiendo del juego. Esta es la nota de entrada: t
 | 37 | [El arma se cambia en eventos, después de la demo](decisiones/0037-cambio-de-arma.md) | Decidida |
 | 38 | [Cada mejora tira hacia un estilo](decisiones/0038-mejoras-que-cambian-el-estilo.md) | Decidida |
 | 39 | [Los dioses son clientes de la taberna](decisiones/0039-dioses-en-la-taberna.md) | Decidida |
+| 40 | [El danzante, el farolero y la tamborilera](decisiones/0040-vecinos-de-la-demo.md) | Decidida |
+| 41 | [El pregonero, jefe de la demo](decisiones/0041-el-pregonero.md) | Decidida |
+| 42 | [La tabernera, el herrero y la barquera](decisiones/0042-vecinos-que-ayudan.md) | Decidida |
+| 43 | [Qué entra en la primera demo](decisiones/0043-contenido-de-la-demo.md) | En principio |
+| 44 | [En qué orden se construye](decisiones/0044-orden-de-construccion.md) | En principio |
+| 45 | [Mejoras de la demo por estilo](decisiones/0045-mejoras-de-la-demo.md) | En principio |
+| 46 | [Nombres originales antes de publicar](decisiones/0046-nombres-originales.md) | En principio |
+| 47 | [Cada poder es un archivo](decisiones/0047-cada-poder-es-un-archivo.md) | En principio |
+| 48 | [Los poderes se combinan con etiquetas](decisiones/0048-combinar-con-etiquetas.md) | En principio |
+| 49 | [Partida y guardado separados](decisiones/0049-partida-y-guardado.md) | En principio |
+| 50 | [Cada sala es una escena de Godot](decisiones/0050-salas-como-escenas.md) | En principio |
 
 ## Ideas en desarrollo
 
