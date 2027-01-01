@@ -3,6 +3,8 @@ extends Area2D
 ## Objeto que vuela en línea recta y se rompe al chocar o al llegar a su alcance.
 ## Al romperse salpica: golpea a todo lo que haya cerca.
 
+signal roto
+
 @export var velocidad := 210.0
 @export var alcance := 125.0
 @export var vueltas_por_segundo := 3.0
@@ -47,6 +49,7 @@ func romper() -> void:
 	salpicadura.show()
 	salpicadura.play()
 	zona_golpe.activar(_golpe)
+	roto.emit()
 	for i in 4:
 		await get_tree().physics_frame
 	zona_golpe.desactivar()

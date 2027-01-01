@@ -40,19 +40,22 @@ func _moverse() -> void:
 	elif distancia > se_acerca_a:
 		andar_hacia(hacia.normalized())
 	else:
+		encarar(hacia.normalized())
 		animar("mareo" if esta_mareado() else "quieto")
 	if _tiempo >= entre_lanzamientos and distancia < se_acerca_a + 30.0:
 		_ha_soltado = false
+		encarar(hacia.normalized())
 		_cambiar(Estado.LANZAR, "lanzar")
 
 
 func _lanzar() -> void:
 	var nuevo: Farolillo = farolillo.instantiate()
-	nuevo.preparar(global_position + MANO, punto_objetivo(), golpe, capas_objetivo(), zona_dano)
+	var mano := MANO * Vector2(-1, 1) if sprite.flip_h else MANO
+	nuevo.preparar(global_position + mano, punto_objetivo(), golpe, capas_objetivo(), zona_dano)
 	add_sibling(nuevo)
 
 
 func _cambiar(nuevo: Estado, animacion: StringName) -> void:
 	estado = nuevo
 	_tiempo = 0.0
-	sprite.play(animacion)
+	hacer(animacion)

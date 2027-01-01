@@ -49,6 +49,7 @@ func _pensar(_delta: float) -> void:
 			if hacia.length() > 50.0:
 				andar_hacia(hacia.normalized())
 			else:
+				encarar(hacia.normalized())
 				animar("quieto")
 			if _tiempo >= paseo_duracion:
 				if _toca_embestir:
@@ -67,6 +68,7 @@ func _pensar(_delta: float) -> void:
 			# Fija la dirección un poco antes de salir.
 			if _tiempo < aviso_embestida * 0.7:
 				_direccion = global_position.direction_to(punto_objetivo())
+				encarar(_direccion)
 			if _tiempo >= aviso_embestida:
 				zona_golpe.activar(golpe_embestida)
 				_cambiar(Estado.EMBESTIDA, "embestida")
@@ -129,4 +131,4 @@ func _irse() -> void:
 func _cambiar(nuevo: Estado, animacion: StringName) -> void:
 	estado = nuevo
 	_tiempo = 0.0
-	sprite.play(animacion)
+	hacer(animacion)

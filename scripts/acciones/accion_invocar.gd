@@ -10,15 +10,31 @@ extends Accion
 @export var maximo := 0
 @export var distancia := 16.0
 
+@export_group("Mejoras")
+## Si tiene golpe, cada vecino estalla al irse.
+@export var golpe_al_irse: Golpe
+@export var estallido: PackedScene
+## Rodean al jugador y paran los golpes que le lleguen, uno cada vecino.
+@export var guardia := false
+## Vida que recupera el jugador al llamarlos.
+@export var cura := 0
+
 
 func ejecutar(quien: Node2D, origen: Vector2, direccion: Vector2, al_acertar: Callable) -> void:
 	_hacer_sitio(quien)
+	if cura > 0:
+		var jugador := quien.get_tree().get_first_node_in_group("jugador") as Jugador
+		jugador.vida.curar(cura)
 	for i in cantidad:
 		# Si son varios, se reparten alrededor.
 		var hacia := direccion.rotated(TAU * i / cantidad)
 		var vecino: Vecino = escena.instantiate()
 		vecino.position = _punto_libre(quien, origen, origen + hacia * distancia)
 		vecino.preparar(quien, golpe, duracion, al_acertar)
+		vecino.golpe_al_irse = golpe_al_irse
+		vecino.estallido = estallido
+		if guardia:
+			vecino.guardar(TAU * i / cantidad)
 		quien.add_sibling(vecino)
 
 

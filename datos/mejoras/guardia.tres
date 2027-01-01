@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="Mejora" format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/vecinos/vecino.tscn" id="1_dk5l1"]
+[ext_resource type="Script" path="res://scripts/combate/golpe.gd" id="2_8dclb"]
+[ext_resource type="Script" path="res://scripts/acciones/accion_invocar.gd" id="3_45k4s"]
+[ext_resource type="Texture2D" path="res://arte/poderes/iconos_mejoras.png" id="4_21pv3"]
+[ext_resource type="Resource" path="res://datos/poderes/verbena.tres" id="5_kdymi"]
+[ext_resource type="Script" path="res://scripts/poderes/mejora.gd" id="6_ob0pd"]
+
+[sub_resource type="Resource" id="Resource_gqhc5"]
+script = ExtResource("2_8dclb")
+empuje = 40.0
+etiquetas = Array[StringName]([&"invocado"])
+
+[sub_resource type="Resource" id="Resource_gvmnn"]
+script = ExtResource("3_45k4s")
+escena = ExtResource("1_dk5l1")
+golpe = SubResource("Resource_gqhc5")
+cantidad = 4
+duracion = 9.0
+distancia = 24.0
+guardia = true
+cura = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfu34"]
+atlas = ExtResource("4_21pv3")
+region = Rect2(16, 0, 16, 16)
+
+[resource]
+script = ExtResource("6_ob0pd")
+nombre = "Guardia de fiesta"
+descripcion = "Los vecinos te rodean, paran golpes por ti y te curan 1."
+estilo = "Invocaciones"
+icono = SubResource("AtlasTexture_vfu34")
+poder = ExtResource("5_kdymi")
+accion = SubResource("Resource_gvmnn")

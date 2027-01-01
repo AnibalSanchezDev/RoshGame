@@ -23,6 +23,11 @@ var despierto := false
 ## Cuánto más rápido va. Lo sube la tamborilera.
 var ritmo := 1.0
 
+## La animación que está haciendo, sin decir desde qué lado se ve.
+var gesto: StringName = &"quieto"
+## Hacia dónde mira: a los lados, hacia arriba o de frente.
+var mira := Vector2.DOWN
+
 var _aparece := 0.5
 var _empuje := Vector2.ZERO
 var _destello := 0.0
@@ -91,7 +96,7 @@ func punto_objetivo() -> Vector2:
 
 
 ## Camina hacia una dirección, torcido si está mareado.
-func andar_hacia(direccion: Vector2, rapidez := 1.0) -> void:
+func andar_hacia(direccion: Vector2, rapidez := 1.0, con := &"andar") -> void:
 	if esta_mareado():
 		direccion = direccion.rotated(sin(Time.get_ticks_msec() * 0.006) * 0.9)
 	# Si algo le corta el paso, lo rodea.
@@ -101,13 +106,43 @@ func andar_hacia(direccion: Vector2, rapidez := 1.0) -> void:
 			var lado := pared.orthogonal()
 			direccion = lado if lado.dot(direccion) >= 0.0 else -lado
 	velocity = (direccion + _separarse()) * velocidad * rapidez * ritmo
-	animar("andar")
+	encarar(direccion)
+	animar(con)
 
 
 ## Para andar o estar quieto: deja ver antes la animación de dolor.
-func animar(animacion: StringName) -> void:
+func animar(nuevo: StringName) -> void:
 	if _dolido <= 0.0:
-		sprite.play(animacion)
+		hacer(nuevo)
+
+
+## Pone una animación, vista desde el lado que toca si hay dibujo para eso.
+func hacer(nuevo: StringName) -> void:
+	gesto = nuevo
+	var vista := nuevo
+	if absf(mira.x) >= absf(mira.y):
+		vista = nuevo + "_lado"
+	elif mira.y < 0.0:
+		vista = nuevo + "_espaldas"
+	if not sprite.sprite_frames.has_animation(vista):
+		vista = nuevo
+	sprite.flip_h = vista.ends_with("_lado") and mira.x < 0.0
+	sprite.play(vista)
+
+
+## Se vuelve hacia una dirección sin perder el paso de la animación.
+func encarar(direccion: Vector2) -> void:
+	if direccion == Vector2.ZERO:
+		return
+	var antes := sprite.animation
+	# En diagonal se queda como estaba, para no dudar entre dos vistas.
+	if absf(absf(direccion.x) - absf(direccion.y)) > 0.25 or direccion.dot(mira) < 0.0:
+		mira = direccion
+	var cuadro := sprite.frame
+	var parte := sprite.frame_progress
+	hacer(gesto)
+	if sprite.animation != antes:
+		sprite.set_frame_and_progress(cuadro, parte)
 
 
 func _separarse() -> Vector2:
@@ -125,9 +160,9 @@ func _al_recibir_golpe(golpe: Golpe, direccion: Vector2) -> void:
 	_destello = 0.07
 	_empuje = direccion * golpe.empuje * peso_empuje
 	# No corta un aviso ni un ataque: solo se ve si estaba andando o quieto.
-	if sprite.animation in [&"andar", &"quieto", &"golpeado"]:
+	if gesto in [&"andar", &"quieto", &"golpeado"]:
 		_dolido = 0.33
-		sprite.play("golpeado")
+		hacer("golpeado")
 		sprite.set_frame_and_progress(0, 0.0)
 
 
@@ -143,8 +178,8 @@ func despertar() -> void:
 		zona_golpe.desactivar()
 	sprite.modulate.a = 1.0
 	sprite.speed_scale = 1.0
-	sprite.play("despertar")
-	sprite.animation_finished.connect(sprite.play.bind("despierto"))
+	hacer("despertar")
+	sprite.animation_finished.connect(hacer.bind("despierto"))
 	despertado.emit(self)
 	_irse()
 

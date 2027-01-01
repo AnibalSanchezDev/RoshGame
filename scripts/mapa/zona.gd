@@ -13,3 +13,6 @@ extends Resource
 @export var cuantas := 8
 ## Qué enemigos salen, de más fácil a más difícil.
 @export var encuentros: Array[Encuentro] = []
+@export var eventos: Array[PackedScene] = []
+## En cuántas calles hay un evento en vez de enemigos.
+@export var cuantos_eventos := 2

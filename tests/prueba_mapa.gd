@@ -34,10 +34,14 @@ func _probar_generador() -> void:
 		if mapa.casillas.size() != zona.cuantas:
 			problemas["número de calles"] = semilla
 		var jefes := 0
+		var eventos := 0
 		for casilla: Mapa.Casilla in mapa.casillas.values():
 			jefes += int(casilla.tipo == Mapa.Tipo.JEFE)
 			if casilla.tipo != Mapa.Tipo.INICIO and casilla.distancia == 0:
 				problemas["calle sin camino"] = semilla
+			eventos += int(casilla.evento != null)
+			if (casilla.evento != null) != (casilla.tipo == Mapa.Tipo.EVENTO) or casilla.evento and casilla.distancia < 2:
+				problemas["eventos"] = semilla
 			if (casilla.encuentro != null) != (casilla.tipo == Mapa.Tipo.CALLE):
 				problemas["encuentros"] = semilla
 			for direccion in casilla.puertas:
@@ -46,6 +50,8 @@ func _probar_generador() -> void:
 					problemas["puerta sin otro lado"] = semilla
 				if not direccion in Mapa.puertas_de(casilla.escena):
 					problemas["calle sin esa puerta"] = semilla
+		if eventos != zona.cuantos_eventos:
+			problemas["número de eventos"] = semilla
 		if jefes != 1 or mapa.jefe.puertas.size() != 1 or mapa.jefe.escena != zona.final:
 			problemas["jefe"] = semilla
 		lejos = mini(lejos, mapa.jefe.distancia)
@@ -80,6 +86,8 @@ func _probar_calles() -> void:
 		for punto: Marker2D in calle.get_node("Enemigos").get_children():
 			if not _cerca_de(punto.position, libres):
 				mal.append(punto.name)
+		if calle.has_node("Evento") and not _cerca_de(calle.get_node("Evento").position, libres):
+			mal.append("Evento")
 		for puerta in calle.puertas:
 			if not _cerca_de(puerta.entrada(), libres):
 				mal.append(puerta.name)

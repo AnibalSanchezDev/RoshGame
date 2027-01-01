@@ -52,8 +52,9 @@ func _pensar(delta: float) -> void:
 	# Sigue a los suyos para que no salgan del anillo.
 	var amigo := _amigo_cercano()
 	if amigo and global_position.distance_to(amigo.global_position) > 30.0:
-		andar_hacia(global_position.direction_to(amigo.global_position))
-	sprite.play("tocar")
+		andar_hacia(global_position.direction_to(amigo.global_position), 1.0, &"tocar")
+	else:
+		animar("tocar")
 
 
 func _amigo_cercano() -> Enemigo:
@@ -75,7 +76,7 @@ func _al_recibir_golpe(recibido: Golpe, direccion: Vector2) -> void:
 	if recibido.dano > 0:
 		_callada = pierde_ritmo
 		_dolido = 0.33
-		sprite.play("golpeado")
+		hacer("golpeado")
 
 
 func despertar() -> void:

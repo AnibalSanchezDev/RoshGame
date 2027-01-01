@@ -11,6 +11,8 @@ signal agotada
 @export var inagotable := false
 
 var invulnerable := false
+## Si devuelve true, alguien ha parado el golpe y no llega a doler.
+var parar_golpe := Callable()
 @onready var actual := maxima
 
 
@@ -18,6 +20,8 @@ var invulnerable := false
 func recibir(golpe: Golpe, direccion: Vector2) -> bool:
 	if invulnerable or actual <= 0:
 		return false
+	if golpe.dano > 0 and parar_golpe.is_valid() and parar_golpe.call():
+		return true
 	if not inagotable:
 		actual = maxi(actual - golpe.dano, 0)
 		cambiada.emit(actual, maxima)
@@ -29,6 +33,12 @@ func recibir(golpe: Golpe, direccion: Vector2) -> bool:
 
 func llenar() -> void:
 	actual = maxima
+	cambiada.emit(actual, maxima)
+
+
+## Quita vida sin que cuente como un golpe.
+func pagar(cuanto: int) -> void:
+	actual = maxi(actual - cuanto, 1)
 	cambiada.emit(actual, maxima)
 
 

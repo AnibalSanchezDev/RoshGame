@@ -15,8 +15,13 @@ extends CharacterBody2D
 var quien: Node2D
 var golpe: Golpe
 var se_va := false
+var golpe_al_irse: Golpe
+var estallido: PackedScene
+## Da vueltas alrededor del jugador y le para los golpes.
+var guardia := false
 
 var _al_acertar: Callable
+var _vuelta := 0.0
 var _queda := 4.0
 var _objetivo: ZonaDano
 var _espera_busqueda := 0.0
@@ -30,6 +35,11 @@ func preparar(nuevo_quien: Node2D, nuevo_golpe: Golpe, duracion: float, al_acert
 	golpe = nuevo_golpe
 	_queda = duracion
 	_al_acertar = al_acertar
+
+
+func guardar(angulo: float) -> void:
+	guardia = true
+	_vuelta = angulo
 
 
 func _ready() -> void:
@@ -54,7 +64,12 @@ func _physics_process(delta: float) -> void:
 
 	var destino := Vector2.ZERO
 	var cerca := 0.0
-	if _objetivo:
+	if guardia:
+		var protegido := get_tree().get_first_node_in_group("jugador") as Node2D
+		_vuelta += delta * 1.8
+		destino = protegido.global_position + Vector2.from_angle(_vuelta) * Vector2(26, 18)
+		cerca = 2.0
+	elif _objetivo:
 		destino = _objetivo.global_position + Vector2(0, 8)
 		cerca = alcance
 	else:
@@ -69,8 +84,10 @@ func _physics_process(delta: float) -> void:
 	velocity += _separarse() * 60.0
 	move_and_slide()
 	_pintar(hacia, distancia > cerca)
-	if _objetivo and distancia <= cerca + 2.0 and _espera_golpe <= 0.0:
-		_golpear(hacia)
+	if _objetivo and _espera_golpe <= 0.0:
+		var al_objetivo := _objetivo.global_position + Vector2(0, 8) - global_position
+		if al_objetivo.length() <= alcance + 2.0:
+			_golpear(al_objetivo.normalized())
 
 
 func _golpear(hacia: Vector2) -> void:
@@ -115,7 +132,16 @@ func irse() -> void:
 	se_va = true
 	anillo.hide()
 	sprite.hide()
+	if golpe_al_irse:
+		_estallar()
 	confeti.show()
 	confeti.play()
 	await confeti.animation_finished
 	queue_free()
+
+
+func _estallar() -> void:
+	var traca: Estallido = estallido.instantiate()
+	traca.position = position
+	traca.preparar(golpe_al_irse, _al_acertar)
+	add_sibling.call_deferred(traca)

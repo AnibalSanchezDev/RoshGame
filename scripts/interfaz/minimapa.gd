@@ -9,6 +9,7 @@ const VISITADA := Color("7888b4")
 const VISTA := Color("3f4a78")
 const ACTUAL := Color("ffe2a0")
 const JEFE := Color("fa1846")
+const EVENTO := Color("6fd6cf")
 
 var mapa: Mapa:
 	set(valor):
@@ -50,3 +51,5 @@ func _draw() -> void:
 		draw_rect(Rect2(sitio, CASILLA), color)
 		if casilla.tipo == Mapa.Tipo.JEFE:
 			draw_rect(Rect2(sitio + Vector2(3, 2), Vector2(3, 3)), JEFE)
+		elif casilla.tipo == Mapa.Tipo.EVENTO and not casilla.evento_hecho:
+			draw_rect(Rect2(sitio + Vector2(3, 2), Vector2(3, 3)), FONDO if casilla == actual else EVENTO)

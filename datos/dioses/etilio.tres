@@ -1,9 +1,13 @@
 [gd_resource type="Resource" script_class="Dios" format=3]
 
 [ext_resource type="Resource" path="res://datos/armas/jarra.tres" id="1_8grgf"]
+[ext_resource type="Script" path="res://scripts/poderes/mejora.gd" id="2_aq7l7"]
 [ext_resource type="Script" path="res://scripts/poderes/poder.gd" id="2_ux4nh"]
 [ext_resource type="Resource" path="res://datos/poderes/verbena.tres" id="3_f3bkm"]
+[ext_resource type="Resource" path="res://datos/mejoras/traca.tres" id="3_trj0v"]
+[ext_resource type="Resource" path="res://datos/mejoras/ronda.tres" id="4_gw2ra"]
 [ext_resource type="Resource" path="res://datos/poderes/resaca.tres" id="4_t0lpm"]
+[ext_resource type="Resource" path="res://datos/mejoras/resacon.tres" id="5_05smy"]
 [ext_resource type="Script" path="res://scripts/dioses/dios.gd" id="5_aq7l7"]
 
 [resource]
@@ -12,3 +16,4 @@ nombre = "Etilio"
 color = Color(0.9098039, 0.5882353, 0.2901961, 1)
 arma = ExtResource("1_8grgf")
 poderes = Array[ExtResource("2_ux4nh")]([ExtResource("3_f3bkm"), ExtResource("4_t0lpm")])
+mejoras = Array[ExtResource("2_aq7l7")]([ExtResource("3_trj0v"), ExtResource("4_gw2ra"), ExtResource("5_05smy")])

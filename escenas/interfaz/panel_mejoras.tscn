@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interfaz/panel_mejoras.gd" id="1_8sjgs"]
+[ext_resource type="FontFile" path="res://fuentes/silkscreen.woff2" id="2_vk67l"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/tarjeta_mejora.tscn" id="3_3qhow"]
+
+[node name="PanelMejoras" type="CanvasLayer" unique_id=707684724]
+process_mode = 3
+layer = 5
+script = ExtResource("1_8sjgs")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1807017566]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05882353, 0.05490196, 0.13333334, 0.82)
+
+[node name="Titulo" type="Label" parent="." unique_id=1637773368]
+offset_top = 8.0
+offset_right = 320.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("2_vk67l")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 0.8862745, 0.627451, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "J Elegir    Espacio Salir"
+horizontal_alignment = 1
+
+[node name="Texto" type="Label" parent="." unique_id=900045813]
+offset_top = 19.0
+offset_right = 320.0
+offset_bottom = 42.0
+theme_override_fonts/font = ExtResource("2_vk67l")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.6039216, 0.6509804, 0.7764706, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "J Elegir    Espacio Salir"
+horizontal_alignment = 1
+
+[node name="Ayuda" type="Label" parent="." unique_id=2131469745]
+offset_top = 163.0
+offset_right = 320.0
+offset_bottom = 186.0
+theme_override_fonts/font = ExtResource("2_vk67l")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.6039216, 0.6509804, 0.7764706, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.05490196, 0.13333334, 1)
+theme_override_constants/outline_size = 2
+text = "J Elegir    Espacio Salir"
+horizontal_alignment = 1
+
+[node name="Tarjetas" type="HBoxContainer" parent="." unique_id=688748421]
+offset_top = 38.0
+offset_right = 320.0
+offset_bottom = 150.0
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Tarjeta1" parent="Tarjetas" unique_id=1241002516 instance=ExtResource("3_3qhow")]
+layout_mode = 2
+
+[node name="Tarjeta2" parent="Tarjetas" unique_id=971093942 instance=ExtResource("3_3qhow")]
+layout_mode = 2
+
+[node name="Tarjeta3" parent="Tarjetas" unique_id=65064686 instance=ExtResource("3_3qhow")]
+layout_mode = 2
